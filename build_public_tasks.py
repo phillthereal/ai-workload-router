@@ -79,8 +79,13 @@ def _page(dataset: str, page: int) -> list[Any]:
     return rows
 
 
-def sample(dataset: str, n: int, convert: Callable[[Row, int], Optional[Task]]) -> list[Task]:
-    """First n rows, in seeded random order, that `convert` accepts."""
+def sample(dataset: str, n: int, convert: Callable[[Row, int], Optional[Task]],
+           allow_short: bool = False) -> list[Task]:
+    """First n rows, in seeded random order, that `convert` accepts.
+
+    With `allow_short` (opt-in, --allow-short-ifeval) a dataset that runs out returns what it has
+    and prints the shortfall; without it the build stops, as always.
+    """
     check_pin(dataset)
     total = _get(_rows_url(dataset, 0, 1))["num_rows_total"]
     order = list(range(total))
@@ -96,6 +101,9 @@ def sample(dataset: str, n: int, convert: Callable[[Row, int], Optional[Task]]) 
         task = convert(pages[page][index % PAGE]["row"], index)
         if task:
             tasks.append(task)
+    if allow_short:
+        print(f"SHORTFALL: {dataset} has only {len(tasks)} usable rows, {n - len(tasks)} short of {n}")
+        return tasks
     raise SystemExit(f"{dataset} has too few usable rows")
 
 
@@ -173,7 +181,7 @@ def build() -> tuple[list[Task], list[Task]]:
     return mixed + mmlu[:24], hard_set() + mmlu[24:]
 
 
-def build_fresh(batch: int = 1) -> list[Task]:
+def build_fresh(batch: int = 1, allow_short_ifeval: bool = False) -> list[Task]:
     """Unused batch `batch` of 300 tasks, next in each dataset's seeded order, same type shares."""
     with (ROOT / "data" / "public" / "banking77" / "test.csv").open(newline="") as f:
         rows = list(csv.DictReader(f))
@@ -183,7 +191,7 @@ def build_fresh(batch: int = 1) -> list[Task]:
     fresh = [banking(rows[i]["text"], rows[i]["category"], categories, i)
              for i in order[96 * batch:96 * (batch + 1)]]
     fresh += sample("rajpurkar/squad_v2", 84 * (batch + 1), squad)[84 * batch:]
-    fresh += sample("google/IFEval", 72 * (batch + 1), ifeval)[72 * batch:]
+    fresh += sample("google/IFEval", 72 * (batch + 1), ifeval, allow_short_ifeval)[72 * batch:]
     fresh += sample("openai/gsm8k", 24 * (batch + 1), gsm8k)[24 * batch:]
     return fresh + sample("TIGER-Lab/MMLU-Pro", 54 + 24 * batch, mmlu_pro)[30 + 24 * batch:]
 
@@ -191,12 +199,13 @@ def build_fresh(batch: int = 1) -> list[Task]:
 def main() -> None:
     """Write both task files, or with --fresh[=N] only that batch's task file."""
     fresh = next((a for a in sys.argv[1:] if a.startswith("--fresh")), None)
-    args = [a for a in sys.argv[1:] if not a.startswith("--fresh")]
+    short = "--allow-short-ifeval" in sys.argv[1:]
+    args = [a for a in sys.argv[1:] if not a.startswith("--fresh") and a != "--allow-short-ifeval"]
     out = Path(args[0]) if args else ROOT / "data" / "public" / "benchmark"
     out.mkdir(parents=True, exist_ok=True)
     if fresh:
         batch = int(fresh.partition("=")[2] or 1)
-        data = {"version": 2, "tasks": build_fresh(batch)}
+        data = {"version": 2, "tasks": build_fresh(batch, short)}
         path = out / f"tasks_public_fresh{'' if batch == 1 else batch}.json"
         path.write_text(json.dumps(data, indent=1, ensure_ascii=False) + "\n")
         print(f"{path}: {len(data['tasks'])} tasks")
