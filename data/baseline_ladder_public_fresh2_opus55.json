@@ -1,0 +1,181 @@
+{
+  "status": "LIVE",
+  "router_run_group": "20261125T100819-172ebd73",
+  "baseline_run_group": "20261125T115253-edfcede0",
+  "frontier_model": "claude-opus-4-8",
+  "display_names": {
+    "claude-opus-5-5": "Claude Opus 5.5",
+    "claude-opus-4-8": "Claude Opus 4.8"
+  },
+  "effort_note": "Each single model runs the way the router's default rule calls it: Claude Haiku 5.5 and Claude Sonnet 5.5 with thinking off, the others (and Opus 4.8) with no effort config, so those arms are not handicapped by thinking under the 1,024-token cap. Exception: claude-opus-5-5 (adaptive thinking, effort medium) cannot be run without thinking, so it thinks, has an 8,192-token output ceiling and its cost includes thinking tokens. It is not like-for-like with the no-thinking arms, and truncated counts are not comparable across arms with different ceilings.",
+  "arms": [
+    {
+      "name": "single:claude-opus-5-5",
+      "kind": "single",
+      "total_cost": 3.289304,
+      "mean_quality": 0.9093333333333333,
+      "cost_cut_vs_frontier_pct": -81.53793510715212,
+      "quality_kept_vs_frontier_pct": 102.65286923800565,
+      "n": 300,
+      "run_group": "20261125T115253-edfcede0",
+      "truncated": 38,
+      "effort": "medium"
+    },
+    {
+      "name": "frontier:claude-opus-4-8",
+      "kind": "frontier",
+      "total_cost": 1.81191,
+      "mean_quality": 0.8858333333333334,
+      "cost_cut_vs_frontier_pct": 0.0,
+      "quality_kept_vs_frontier_pct": 100.0,
+      "n": 300,
+      "run_group": "20261125T100819-172ebd73",
+      "truncated": 10,
+      "effort": "none"
+    },
+    {
+      "name": "router",
+      "kind": "router",
+      "total_cost": 0.24040785,
+      "mean_quality": 0.8718333333333333,
+      "cost_cut_vs_frontier_pct": 86.731799592695,
+      "quality_kept_vs_frontier_pct": 98.41956726246472,
+      "n": 300,
+      "run_group": "20261125T100819-172ebd73",
+      "truncated": 6,
+      "effort": "per rule"
+    },
+    {
+      "name": "random",
+      "kind": "random",
+      "total_cost": 2.550607,
+      "mean_quality": 0.8975833333333333,
+      "cost_cut_vs_frontier_pct": -40.768967553576054,
+      "quality_kept_vs_frontier_pct": 101.32643461900281,
+      "n": 300,
+      "run_group": null,
+      "truncated": null,
+      "effort": null
+    },
+    {
+      "name": "oracle:match-frontier",
+      "kind": "oracle",
+      "total_cost": 1.769725,
+      "mean_quality": 0.8891666666666667,
+      "cost_cut_vs_frontier_pct": 2.328206147104432,
+      "quality_kept_vs_frontier_pct": 100.37629350893698,
+      "n": 300,
+      "run_group": null,
+      "truncated": null,
+      "effort": null
+    },
+    {
+      "name": "oracle:best-answer",
+      "kind": "oracle",
+      "total_cost": 2.313835,
+      "mean_quality": 0.9533333333333334,
+      "cost_cut_vs_frontier_pct": -27.701431086533006,
+      "quality_kept_vs_frontier_pct": 107.61994355597366,
+      "n": 300,
+      "run_group": null,
+      "truncated": null,
+      "effort": null
+    }
+  ],
+  "no_skill_hull": [
+    {
+      "model": "claude-opus-4-8",
+      "cost": 1.81191,
+      "quality": 0.8858333333333334
+    },
+    {
+      "model": "claude-opus-5-5",
+      "cost": 3.289304,
+      "quality": 0.9093333333333333
+    }
+  ],
+  "router_vs_no_skill": null,
+  "versus_single": {
+    "router_cost": 0.24040785,
+    "router_quality": 0.8718333333333333,
+    "models": {
+      "claude-opus-5-5": {
+        "cost": 3.289304,
+        "quality": 0.9093333333333333,
+        "quality_diff": -0.0375,
+        "lo": -0.08416666666666667,
+        "hi": 0.0085,
+        "cost_diff": -3.04889615,
+        "verdict": "cheaper-but-worse",
+        "quality_call": "not-separable"
+      },
+      "claude-opus-4-8": {
+        "cost": 1.81191,
+        "quality": 0.8858333333333334,
+        "quality_diff": -0.014,
+        "lo": -0.052,
+        "hi": 0.022666666666666665,
+        "cost_diff": -1.57150215,
+        "verdict": "cheaper-but-worse",
+        "quality_call": "not-separable"
+      }
+    },
+    "best_at_router_price": null,
+    "n": 300
+  },
+  "oracle_match_frontier": {
+    "cost": 1.769725,
+    "quality": 0.8891666666666667,
+    "wins": {
+      "claude-opus-4-8": 246,
+      "claude-opus-5-5": 54
+    }
+  },
+  "oracle_best_answer": {
+    "cost": 2.313835,
+    "quality": 0.9533333333333334,
+    "wins": {
+      "claude-opus-4-8": 213,
+      "claude-opus-5-5": 87
+    }
+  },
+  "quality_by_task_type": {
+    "single:claude-opus-5-5": {
+      "classification": 0.90625,
+      "extraction": 0.8928571428571429,
+      "reasoning": 0.9375,
+      "short_generation": 0.9138888888888889
+    },
+    "frontier:claude-opus-4-8": {
+      "classification": 0.8229166666666666,
+      "extraction": 0.8928571428571429,
+      "reasoning": 0.9583333333333334,
+      "short_generation": 0.9131944444444444
+    },
+    "router": {
+      "classification": 0.8333333333333334,
+      "extraction": 0.8928571428571429,
+      "reasoning": 0.9166666666666666,
+      "short_generation": 0.8687499999999999
+    },
+    "random": {
+      "classification": 0.8645833333333334,
+      "extraction": 0.8928571428571429,
+      "reasoning": 0.9479166666666666,
+      "short_generation": 0.9135416666666667
+    },
+    "oracle:match-frontier": {
+      "classification": 0.8333333333333334,
+      "extraction": 0.8928571428571429,
+      "reasoning": 0.9583333333333334,
+      "short_generation": 0.9131944444444444
+    },
+    "oracle:best-answer": {
+      "classification": 0.9479166666666666,
+      "extraction": 0.9404761904761905,
+      "reasoning": 0.9583333333333334,
+      "short_generation": 0.9722222222222222
+    }
+  },
+  "what_this_shows": "No single model costs as little as the router ($0.2404). Claude Opus 5.5, the best-scoring model that costs more than the router ($3.2893 vs $0.2404): their quality cannot be told apart (0.909 vs 0.872; router minus Claude Opus 5.5: -0.037, 99% range -0.084 to +0.009). The router is cheaper than every single model, so no coin toss between models matches its cost."
+}

@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="540" viewBox="0 0 880 540" role="img" aria-labelledby="cqc-title cqc-desc" font-family='-apple-system, "Segoe UI", Helvetica, Arial, sans-serif'>
+<title id="cqc-title">On this task set, one cheap model matched the router at a sixth of its cost</title>
+<desc id="cqc-desc">Scatter of cost against mean quality for 9 arms on 300 tasks. Claude Haiku 5.5 cost $0.0396 and scored 0.867. GPT-4o mini cost $0.0310 and scored 0.792. DeepSeek Chat cost $0.0687 and scored 0.819. Claude Sonnet 5.5 cost $0.8690 and scored 0.882. Claude Opus 4.8 cost $1.8119 and scored 0.886. Router (default rule) cost $0.2404 and scored 0.872. Random pick cost $0.5640 and scored 0.849. Oracle: cheapest model as good as Opus cost $0.0684 and scored 0.921. Oracle: best answer cost $0.0717 and scored 0.951.</desc>
+<rect x="0.5" y="0.5" width="879" height="539" rx="8" ry="8" fill="#fcfcfb" stroke="#e6e5e0" stroke-width="1"/>
+<text x="28" y="38" font-size="18" font-weight="600" fill="#0b0b0b" text-anchor="start">On this task set, one cheap model matched the router at a sixth of its cost</text>
+<text x="28" y="60" font-size="13" fill="#52514e" text-anchor="start">300 public tasks, real API calls, 25 Nov 2026. Up is better, left is cheaper. Cost axis is logarithmic.</text>
+<line x1="126.5" y1="88" x2="126.5" y2="452" stroke="#e6e5e0" stroke-width="1"/>
+<text x="126.5" y="470" font-size="12" fill="#52514e" text-anchor="middle">$0.03</text>
+<line x1="276.4" y1="88" x2="276.4" y2="452" stroke="#e6e5e0" stroke-width="1"/>
+<text x="276.4" y="470" font-size="12" fill="#52514e" text-anchor="middle">$0.10</text>
+<line x1="413.2" y1="88" x2="413.2" y2="452" stroke="#e6e5e0" stroke-width="1"/>
+<text x="413.2" y="470" font-size="12" fill="#52514e" text-anchor="middle">$0.30</text>
+<line x1="563.2" y1="88" x2="563.2" y2="452" stroke="#e6e5e0" stroke-width="1"/>
+<text x="563.2" y="470" font-size="12" fill="#52514e" text-anchor="middle">$1.00</text>
+<line x1="700" y1="88" x2="700" y2="452" stroke="#e6e5e0" stroke-width="1"/>
+<text x="700" y="470" font-size="12" fill="#52514e" text-anchor="middle">$3.00</text>
+<line x1="76" y1="452" x2="700" y2="452" stroke="#e6e5e0" stroke-width="1"/>
+<text x="66" y="456" font-size="12" fill="#52514e" text-anchor="end">0.76</text>
+<line x1="76" y1="385.8" x2="700" y2="385.8" stroke="#e6e5e0" stroke-width="1"/>
+<text x="66" y="389.8" font-size="12" fill="#52514e" text-anchor="end">0.80</text>
+<line x1="76" y1="319.6" x2="700" y2="319.6" stroke="#e6e5e0" stroke-width="1"/>
+<text x="66" y="323.6" font-size="12" fill="#52514e" text-anchor="end">0.84</text>
+<line x1="76" y1="253.5" x2="700" y2="253.5" stroke="#e6e5e0" stroke-width="1"/>
+<text x="66" y="257.5" font-size="12" fill="#52514e" text-anchor="end">0.88</text>
+<line x1="76" y1="187.3" x2="700" y2="187.3" stroke="#e6e5e0" stroke-width="1"/>
+<text x="66" y="191.3" font-size="12" fill="#52514e" text-anchor="end">0.92</text>
+<line x1="76" y1="121.1" x2="700" y2="121.1" stroke="#e6e5e0" stroke-width="1"/>
+<text x="66" y="125.1" font-size="12" fill="#52514e" text-anchor="end">0.96</text>
+<line x1="76" y1="452" x2="700" y2="452" stroke="#e6e5e0" stroke-width="1"/>
+<line x1="76" y1="88" x2="76" y2="452" stroke="#e6e5e0" stroke-width="1"/>
+<text x="388" y="494" font-size="12" fill="#52514e" text-anchor="middle">Cost of answering all 300 tasks (list prices, log scale)</text>
+<text x="22" y="270" font-size="12" fill="#52514e" text-anchor="middle" transform="rotate(-90 22 270)">Mean quality score (0 to 1)</text>
+<polyline points="130.5,398.2 161.1,274.6 545.7,250.4 637.2,243.8" fill="none" stroke="#8a8985" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="395.7" y="284.5" font-size="11" fill="#52514e" text-anchor="start">no-skill line: a coin toss between two models</text>
+<path d="M385.7 202.6V330.5M381.7 202.6H389.7M381.7 330.5H389.7" fill="none" stroke="#2a78d6" stroke-width="1.5"/>
+<circle cx="161.1" cy="274.6" r="5" fill="#52514e" stroke="#fcfcfb" stroke-width="2"/>
+<circle cx="130.5" cy="398.2" r="5" fill="#52514e" stroke="#fcfcfb" stroke-width="2"/>
+<circle cx="229.7" cy="355.2" r="5" fill="#52514e" stroke="#fcfcfb" stroke-width="2"/>
+<circle cx="545.7" cy="250.4" r="5" fill="#52514e" stroke="#fcfcfb" stroke-width="2"/>
+<circle cx="637.2" cy="243.8" r="5" fill="#52514e" stroke="#fcfcfb" stroke-width="2"/>
+<circle cx="385.7" cy="267" r="7" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/>
+<circle cx="491.9" cy="304.4" r="5" fill="#fcfcfb" stroke="#52514e" stroke-width="2"/>
+<circle cx="229.1" cy="186.2" r="5" fill="#fcfcfb" stroke="#eb6834" stroke-width="2"/>
+<circle cx="235" cy="136" r="5" fill="#fcfcfb" stroke="#eb6834" stroke-width="2"/>
+<text x="171.1" y="290.6" font-size="12" fill="#52514e" text-anchor="start">Claude Haiku 5.5 · $0.040 · 0.867</text>
+<text x="140.5" y="402.2" font-size="12" fill="#52514e" text-anchor="start">GPT-4o mini · $0.031 · 0.792</text>
+<text x="239.7" y="371.2" font-size="12" fill="#52514e" text-anchor="start">DeepSeek Chat · $0.069 · 0.819</text>
+<text x="545.7" y="270.4" font-size="12" fill="#52514e" text-anchor="middle">Claude Sonnet 5.5 · $0.87 · 0.882</text>
+<text x="627.2" y="231.8" font-size="12" fill="#52514e" text-anchor="end">Claude Opus 4.8 · $1.81 · 0.886</text>
+<text x="373.7" y="253" font-size="12" font-weight="600" fill="#0b0b0b" text-anchor="end">Router (default rule) · $0.24 · 0.872</text>
+<text x="491.9" y="324.4" font-size="12" fill="#52514e" text-anchor="middle">Random pick · $0.56 · 0.849</text>
+<text x="239.1" y="190.2" font-size="12" fill="#52514e" text-anchor="start">Oracle: cheapest model as good as Opus · $0.068 · 0.921</text>
+<text x="245" y="140" font-size="12" fill="#52514e" text-anchor="start">Oracle: best answer · $0.072 · 0.951</text>
+<circle cx="724" cy="96" r="5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/>
+<text x="738" y="100" font-size="12" fill="#52514e" text-anchor="start">Router</text>
+<circle cx="724" cy="116" r="5" fill="#52514e" stroke="#fcfcfb" stroke-width="2"/>
+<text x="738" y="120" font-size="12" fill="#52514e" text-anchor="start">One model for every</text>
+<text x="738" y="134" font-size="12" fill="#52514e" text-anchor="start">task</text>
+<circle cx="724" cy="150" r="5" fill="#fcfcfb" stroke="#52514e" stroke-width="2"/>
+<text x="738" y="154" font-size="12" fill="#52514e" text-anchor="start">Random pick</text>
+<circle cx="724" cy="170" r="5" fill="#fcfcfb" stroke="#eb6834" stroke-width="2"/>
+<text x="738" y="174" font-size="12" fill="#52514e" text-anchor="start">Oracle (a ceiling,</text>
+<text x="738" y="188" font-size="12" fill="#52514e" text-anchor="start">not achievable)</text>
+<line x1="714" y1="204" x2="734" y2="204" stroke="#8a8985" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="738" y="208" font-size="12" fill="#52514e" text-anchor="start">No-skill line</text>
+<text x="716" y="240" font-size="11" fill="#52514e" text-anchor="start">Blue bar: 99% range of the</text>
+<text x="716" y="254" font-size="11" fill="#52514e" text-anchor="start">router's lead over the</text>
+<text x="716" y="268" font-size="11" fill="#52514e" text-anchor="start">no-skill line</text>
+<text x="28" y="524" font-size="11" fill="#52514e" text-anchor="start">Source: data/baseline_ladder_public_fresh2.json · run groups 20261125T100819-172ebd73 and 20261125T112519-7e7a0b1a</text>
+</svg>

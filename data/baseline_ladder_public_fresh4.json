@@ -1,0 +1,195 @@
+{
+  "status": "LIVE",
+  "router_run_group": "20261125T115927-4ae66304",
+  "baseline_run_group": "20261125T122431-113f9706",
+  "frontier_model": "claude-opus-4-8",
+  "display_names": {
+    "claude-haiku-5-5": "Claude Haiku 5.5",
+    "claude-opus-4-8": "Claude Opus 4.8"
+  },
+  "effort_note": "Each single model runs the way the router's default rule calls it: Claude Haiku 5.5 and Claude Sonnet 5.5 with thinking off, the others (and Opus 4.8) with no effort config, so no baseline is handicapped by thinking under the 1,024-token cap.",
+  "arms": [
+    {
+      "name": "single:claude-haiku-5-5",
+      "kind": "single",
+      "total_cost": 0.0424094,
+      "mean_quality": 0.776,
+      "cost_cut_vs_frontier_pct": 97.78239328172266,
+      "quality_kept_vs_frontier_pct": 91.76192353173039,
+      "n": 300,
+      "run_group": "20261125T122431-113f9706",
+      "truncated": 17,
+      "effort": "off"
+    },
+    {
+      "name": "frontier:claude-opus-4-8",
+      "kind": "frontier",
+      "total_cost": 1.912395,
+      "mean_quality": 0.8456666666666667,
+      "cost_cut_vs_frontier_pct": 0.0,
+      "quality_kept_vs_frontier_pct": 100.0,
+      "n": 300,
+      "run_group": "20261125T115927-4ae66304",
+      "truncated": 8,
+      "effort": "none"
+    },
+    {
+      "name": "router",
+      "kind": "router",
+      "total_cost": 0.2513701,
+      "mean_quality": 0.8331666666666666,
+      "cost_cut_vs_frontier_pct": 86.85574371403398,
+      "quality_kept_vs_frontier_pct": 98.5218762317698,
+      "n": 300,
+      "run_group": "20261125T115927-4ae66304",
+      "truncated": 4,
+      "effort": "per rule"
+    },
+    {
+      "name": "random",
+      "kind": "random",
+      "total_cost": 0.9774022,
+      "mean_quality": 0.8108333333333333,
+      "cost_cut_vs_frontier_pct": 48.89119664086133,
+      "quality_kept_vs_frontier_pct": 95.8809617658652,
+      "n": 300,
+      "run_group": null,
+      "truncated": null,
+      "effort": null
+    },
+    {
+      "name": "oracle:match-frontier",
+      "kind": "oracle",
+      "total_cost": 0.5551906,
+      "mean_quality": 0.8795000000000001,
+      "cost_cut_vs_frontier_pct": 70.96883227575893,
+      "quality_kept_vs_frontier_pct": 104.0007883326764,
+      "n": 300,
+      "run_group": null,
+      "truncated": null,
+      "effort": null
+    },
+    {
+      "name": "oracle:best-answer",
+      "kind": "oracle",
+      "total_cost": 0.5551906,
+      "mean_quality": 0.8795000000000001,
+      "cost_cut_vs_frontier_pct": 70.96883227575893,
+      "quality_kept_vs_frontier_pct": 104.0007883326764,
+      "n": 300,
+      "run_group": null,
+      "truncated": null,
+      "effort": null
+    }
+  ],
+  "no_skill_hull": [
+    {
+      "model": "claude-haiku-5-5",
+      "cost": 0.0424094,
+      "quality": 0.776
+    },
+    {
+      "model": "claude-opus-4-8",
+      "cost": 1.912395,
+      "quality": 0.8456666666666667
+    }
+  ],
+  "router_vs_no_skill": {
+    "a": "claude-haiku-5-5",
+    "b": "claude-opus-4-8",
+    "p": 0.8882554496676338,
+    "a_cost": 0.0424094,
+    "b_cost": 1.912395,
+    "router_cost": 0.2513701,
+    "router_quality": 0.8331666666666666,
+    "mix_quality": 0.7837848703398216,
+    "diff": 0.049381796326845154,
+    "lo": 0.008581339467712125,
+    "hi": 0.09001843699580717,
+    "quality_call": "router-better",
+    "n": 300
+  },
+  "versus_single": {
+    "router_cost": 0.2513701,
+    "router_quality": 0.8331666666666666,
+    "models": {
+      "claude-haiku-5-5": {
+        "cost": 0.0424094,
+        "quality": 0.776,
+        "quality_diff": 0.057166666666666664,
+        "lo": 0.013,
+        "hi": 0.101,
+        "cost_diff": 0.2089607,
+        "verdict": "dearer-but-better",
+        "quality_call": "router-better"
+      },
+      "claude-opus-4-8": {
+        "cost": 1.912395,
+        "quality": 0.8456666666666667,
+        "quality_diff": -0.0125,
+        "lo": -0.05316666666666667,
+        "hi": 0.02666666666666667,
+        "cost_diff": -1.6610249000000001,
+        "verdict": "cheaper-but-worse",
+        "quality_call": "not-separable"
+      }
+    },
+    "best_at_router_price": "claude-haiku-5-5",
+    "n": 300
+  },
+  "oracle_match_frontier": {
+    "cost": 0.5551906,
+    "quality": 0.8795000000000001,
+    "wins": {
+      "claude-haiku-5-5": 252,
+      "claude-opus-4-8": 48
+    }
+  },
+  "oracle_best_answer": {
+    "cost": 0.5551906,
+    "quality": 0.8795000000000001,
+    "wins": {
+      "claude-haiku-5-5": 252,
+      "claude-opus-4-8": 48
+    }
+  },
+  "quality_by_task_type": {
+    "single:claude-haiku-5-5": {
+      "classification": 0.6666666666666666,
+      "extraction": 0.8214285714285714,
+      "reasoning": 0.9166666666666666,
+      "short_generation": 0.7749999999999999
+    },
+    "frontier:claude-opus-4-8": {
+      "classification": 0.71875,
+      "extraction": 0.8928571428571429,
+      "reasoning": 0.9166666666666666,
+      "short_generation": 0.9125000000000001
+    },
+    "router": {
+      "classification": 0.6979166666666666,
+      "extraction": 0.8928571428571429,
+      "reasoning": 0.9166666666666666,
+      "short_generation": 0.8881944444444445
+    },
+    "random": {
+      "classification": 0.6927083333333334,
+      "extraction": 0.8571428571428571,
+      "reasoning": 0.9166666666666666,
+      "short_generation": 0.84375
+    },
+    "oracle:match-frontier": {
+      "classification": 0.7604166666666666,
+      "extraction": 0.9166666666666666,
+      "reasoning": 0.9375,
+      "short_generation": 0.9562499999999999
+    },
+    "oracle:best-answer": {
+      "classification": 0.7604166666666666,
+      "extraction": 0.9166666666666666,
+      "reasoning": 0.9375,
+      "short_generation": 0.9562499999999999
+    }
+  },
+  "what_this_shows": "No single model was at least as good as the router at the same or lower cost: every one that costs no more scored lower, with the 99% range of the difference entirely above 0. Claude Opus 4.8, the best-scoring model that costs more than the router ($1.9124 vs $0.2514): their quality cannot be told apart (0.846 vs 0.833; router minus Claude Opus 4.8: -0.013, 99% range -0.053 to +0.027). At the same cost, a coin toss between Claude Haiku 5.5 and Claude Opus 4.8 scores 0.784 against the router's 0.833: the router scored higher (router minus the coin toss: +0.049, 99% range +0.009 to +0.090)."
+}
