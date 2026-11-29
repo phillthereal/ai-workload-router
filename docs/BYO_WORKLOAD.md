@@ -18,7 +18,7 @@ awr bench my_prompts.jsonl --dry-run
 
 Without an install (`pip install -e .` provides the `awr` command), use `PYTHONPATH=src python -m router.cli bench ...` from the repo root. With neither `AWR_FORCE_MOCK=1` nor `--max-spend`, the command prints the dry run and exits non-zero.
 
-**What has been run.** `awr bench` has only been run in mock mode. The live path is covered by stubbed tests only; no paid run has been made with it, so no live result from it exists.
+**What has been run.** The live path was exercised once, on 25 Nov 2026, on 4 prompts with answer keys (real spend $0.0060; see [`LIVE_SMOKE.md`](LIVE_SMOKE.md)). That shows it runs end to end. It is a smoke test, not a measurement: with 4 rows the ranges mean nothing and the command gave no verdict. Everything else about it is covered by stubbed tests and mock runs.
 
 The dry run on the fixture, as printed by the tool (every dollar figure below is the list-price worst case, reserve or minimum cap it computes for that fixture, not a cost anyone paid):
 
@@ -34,7 +34,7 @@ List-price worst case (every call writes 1,024 output tokens, prices from config
 A live run with --workers 1 needs --max-spend of at least $0.5987.
 Planned score sources for a live run: 2 reference, 3 judge (1 with your rubric).
 Mode: mock (AWR_FORCE_MOCK=1). Every answer is simulated and scored by the offline mock judge, so every row will be 'simulated'. Nothing is paid.
-The live path of awr bench has been exercised by stubbed tests only; no paid run has been made with it.
+The live path of awr bench has been exercised live once, on 4 rows, on 25 Nov 2026; see docs/LIVE_SMOKE.md.
 ```
 
 Sections 1 to 8 are the reference for what the command does.
@@ -81,7 +81,7 @@ Sections 1 to 8 are the reference for what the command does.
 - Report: `data/byo/benchmark_report_byo_<stem>_<run_group>.md`, or `..._byo_simulated_<stem>_<run_group>.md` for a mock run. `<stem>` is the input name cut to `[A-Za-z0-9_-]{1,40}`. A subfolder can never equal a `run_benchmark._report_path` result, and the run group means a rerun never overwrites an earlier report. `data/byo/` is in `.gitignore` so a private workload is not committed by accident.
 - `--out PATH`: must end in `.md`, must not exist, and must not resolve inside the repo's `data/` folder except under `data/byo/`. The path is resolved, then its existing ancestors are compared with `data/` and `data/byo/` by inode, so a different spelling on a case-insensitive file system (`DATA/x.md`), `..` or a symlink cannot get round the check.
 - Before any call the report path is claimed: the folder is created and the file opened with mode `x` holding the line `run in progress`. An unwritable or taken path is refused while the run is still free. A stop deletes the placeholder, so "No report written" stays true; a finished run replaces it with the report.
-- Every report and the console output end with: "The live path of awr bench has been exercised by stubbed tests only; no paid run has been made with it." (`byo.STUBBED_ONLY_NOTE`, to be removed after the first approved paid run).
+- Every report and the console output end with: "The live path of awr bench has been exercised live once, on 4 rows, on 25 Nov 2026; see docs/LIVE_SMOKE.md." (`byo.STUBBED_ONLY_NOTE`; reworded after the T22 smoke run, and it should change again if a larger run is made).
 - Run log: a separate SQLite file, `data/byo/runs_byo.db` *(chosen)*, never `data/runs.db`, so BYO rows cannot become learned-policy evidence or enter `analyze.py` and the published tables. `run_group` is `byo-<timestamp>-<hex8>`; strategy names stay `router` / `frontier_only` so `build_report(run_group, db_path=...)` works unchanged.
 - `prompt_text` is not stored and `response_text` is stored empty, since answers can quote the prompt. Both arms use `Router(use_cache=False)` and the judge gets a `use_cache` keyword (default `True`, threaded through `score` to `get_adapter`), so nothing from the file lands in `.cache/`.
 
@@ -107,6 +107,6 @@ Sections 1 to 8 are the reference for what the command does.
 - Stubbed live path: `--max-spend` under `AWR_FORCE_MOCK` refused; neither mode refused after the dry run; worst case above the cap refused with zero adapter calls; the estimator matches a hand-worked row; preflight covers Haiku 5.5 and Sonnet 5.5; a simulated answer raises `RunStopped`; a judge reply that is prose raises `JudgeError`; both end in `STOPPED` with no report, and a stop removes the placeholder. Patching `_check_real` or `_TASK_RESERVE_USD` on `run_benchmark` still reaches its run.
 - Unchanged: the existing suite, `tests/test_analyze.py` after the stats move, and `scripts/check.sh`.
 - Scoring coverage: a mock run scores every row with the mock judge, so the reference scorers (`final_answer`, `exact_match`) and the strict real-judge path are exercised row by row through `byo.score_row`, and the full mock run is exercised end to end. No offline test runs the reference scorer inside a full run.
-- The live path is covered by stubbed tests only. No paid call was made in building or testing this command, and no paid run has been made with it; the report and README must say so until a paid run is approved.
+- The live path is covered by stubbed tests. No paid call was made in building or testing this command. One paid smoke run (4 rows, 25 Nov 2026) was made afterwards; the report and README say so and link `LIVE_SMOKE.md`.
 
 Decisions on the draft's open questions: the run log is the separate `data/byo/runs_byo.db`, never `data/runs.db`; mock runs score every row with the mock judge, as described above.

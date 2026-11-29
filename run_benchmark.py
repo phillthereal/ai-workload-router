@@ -47,11 +47,11 @@ from router import db  # noqa: E402
 from router.adapters import SpendMeter, get_adapter  # noqa: E402
 from router.api import (  # noqa: E402
     CascadePolicy, FrontierOnlyPolicy, JuryPolicy, LearnedPolicy, ProviderError,
-    Router, RulesPolicy, default_policy, jev_log_fields,
+    HARD_VOTE_MODEL, Router, RulesPolicy, default_policy, jev_log_fields,
 )
 from router.benchmark import guards  # noqa: E402
 from router.benchmark.guards import (  # noqa: E402,F401  (re-exported: tests reach them through this module)
-    _TASK_RESERVE_USD, RunStopped, _check_real, _spend_cap,
+    _RETRY_TASK_RESERVE_USD, _TASK_RESERVE_USD, RunStopped, _check_real, _spend_cap,
 )
 from router.benchmark.tasks import load_tasks  # noqa: E402
 from router.lookup import public_lookup  # noqa: E402
@@ -171,13 +171,15 @@ _PV = "v2"
 # below) live in router.benchmark.guards so `awr bench` can share them. These two thin
 # wrappers pass this module's `score`, `_check_real`, `_TASK_RESERVE_USD` and `get_adapter`,
 # so patching any of those names here still reaches the run, as it did before the move.
-def _run_tasks(router, tasks, workers: int, max_spend: Optional[float]):
+def _run_tasks(router, tasks, workers: int, max_spend: Optional[float], retry: bool = False):
     """Yield (task, result, quality) in task order, answering `workers` tasks at a time.
 
     The spend check runs before each batch and reserves room for the whole
     batch, so a parallel run stops under the cap just as a serial one does.
+    With `retry` (--retry-truncated) a task can cost more, so the reserve is larger.
     """
-    return guards._run_tasks(router, tasks, workers, max_spend, reserve=_TASK_RESERVE_USD,
+    reserve = _RETRY_TASK_RESERVE_USD if retry else _TASK_RESERVE_USD
+    return guards._run_tasks(router, tasks, workers, max_spend, reserve=reserve,
                              scorer=score, checker=_check_real)
 
 
@@ -187,7 +189,12 @@ def _preflight(roster_name: str) -> None:
 
 
 def _is_default_run(args: argparse.Namespace) -> bool:
-    """A plain run gets the router's default. Any routing flag keeps that flag's own meaning."""
+    """A plain run gets the router's default. Any routing flag keeps that flag's own meaning.
+
+    --hard-vote, --haiku-classification and --retry-truncated are options ON TOP of whatever policy the other flags pick,
+    so they do not make a run non-default here: a run with only those flags is the default policy
+    with the option on (its report gets its own filename through the 'hardvote'/'retry' tags).
+    """
     return (args.strategy == "router" and args.roster == DEFAULT_ROSTER and not args.effort_policy
             and not (args.classic or args.classify or args.learned or args.lookup
                      or args.agree_on or args.frontier_on or args.consensus_on))
@@ -202,16 +209,39 @@ def _build_policy(args: argparse.Namespace, tasks: list[dict]):
     if args.learned:
         return LearnedPolicy(use_labels=not args.classify, prompt_version=_PV)
     if _is_default_run(args):
-        return default_policy(_PV, public_lookup(t["prompt"] for t in tasks))
+        return default_policy(_PV, public_lookup(t["prompt"] for t in tasks), hard_vote=args.hard_vote,
+                              haiku_classification=args.haiku_classification)
     return RulesPolicy(use_labels=not args.classify, prompt_version=_PV,
                        agree_on=tuple(args.agree_on), frontier_on=tuple(args.frontier_on),
                        consensus_on=tuple(args.consensus_on),
-                       lookup=public_lookup(t["prompt"] for t in tasks) if args.lookup else None)
+                       lookup=public_lookup(t["prompt"] for t in tasks) if args.lookup else None,
+                       hard_vote=args.hard_vote, haiku_classification=args.haiku_classification)
 
 
-def _policy_report_path(roster, all_real, policy, effort_policy, tasks) -> Path:
-    """_report_path with the run-shape tags taken from the policy's report_tags()."""
-    return _report_path(roster, all_real, policy.report_tags(), effort_policy, policy.name, tasks)
+def _policy_report_path(roster, all_real, policy, effort_policy, tasks, retry: bool = False) -> Path:
+    """_report_path with the run-shape tags taken from the policy's report_tags().
+
+    `retry` (--retry-truncated) is a Router option, not a policy one, so its tag comes after
+    the policy's tags.
+    """
+    tags = policy.report_tags() + (["retry"] if retry else [])
+    return _report_path(roster, all_real, tags, effort_policy, policy.name, tasks)
+
+
+def _retry_and_vote_lines(name: str, traces: list[tuple[str, list[str]]]) -> list[str]:
+    """Counts printed after a run with --retry-truncated or --hard-vote, from (task id, trace) pairs."""
+    events = [(t, e) for t, trace in traces for e in trace]
+    retries = [(t, e) for t, e in events if e.startswith("retry: ")]
+    lines = [f"{name}: truncation retries {len(retries)} "
+             f"({sum(': Answer: line' in e for _, e in retries)} with an Answer: line, "
+             f"{sum('cut off again' in e for _, e in retries)} cut off again)"
+             + (f" on {', '.join(sorted({t for t, _ in retries}))}" if retries else "")]
+    votes = [t for t, e in events if e.startswith("hard vote: ") or e.endswith("(hard vote)")]
+    to_sonnet = [t for t, e in events if e.startswith("hard vote: ")]
+    if votes:
+        lines.append(f"{name}: hard vote asked on {len(votes)} tasks, sent {len(to_sonnet)} to the decider"
+                     + (f" ({', '.join(to_sonnet)})" if to_sonnet else ""))
+    return lines
 
 
 def _build_parser() -> argparse.ArgumentParser:
@@ -370,6 +400,33 @@ def _build_parser() -> argparse.ArgumentParser:
             "judge fallback, or provider failure. A stopped run writes no report."
         ),
     )
+    parser.add_argument(
+        "--retry-truncated",
+        action="store_true",
+        help=(
+            "Opt-in, both arms: an answer cut off at the 1,024-token ceiling is asked once more "
+            "at 4,096 tokens. The cut-off answer is still charged (routing cost in the router "
+            "arm, answer cost in the frontier-only arm). Off by default."
+        ),
+    )
+    parser.add_argument(
+        "--hard-vote",
+        action="store_true",
+        help=(
+            "Opt-in: on a reasoning task the free lookup predicts hard, Haiku 5.5 and DeepSeek "
+            "agreeing is not enough; GPT-4o mini must agree too, or Sonnet 5.5 decides. "
+            "Off by default. (--strategy router, not with --learned.)"
+        ),
+    )
+    parser.add_argument(
+        "--haiku-classification",
+        action="store_true",
+        help=(
+            "Opt-in: a task typed classification is answered by Haiku 5.5 alone (thinking off) instead "
+            "of the GPT-4o mini + DeepSeek agreement check with Opus on disagreement. Off by default. "
+            "(--strategy router, not with --learned.)"
+        ),
+    )
     return parser
 
 
@@ -389,6 +446,17 @@ def _run(argv: Optional[list[str]] = None) -> None:
         parser.error("--workers must be at least 1, and 1 with --learned")
     if args.max_spend is not None and force_mock():
         parser.error("--max-spend is for live runs; unset AWR_FORCE_MOCK")
+    if args.hard_vote:
+        # The vote only fires inside _consensus on reasoning, and is cast by the roster's budget model.
+        consensus = ("reasoning", "extraction") if _is_default_run(args) else tuple(args.consensus_on)
+        if args.strategy != "router" or args.learned:
+            parser.error("--hard-vote needs --strategy router without --learned")
+        if "reasoning" not in consensus:
+            parser.error("--hard-vote needs reasoning in the consensus rule (the default, or --consensus-on reasoning)")
+        if ROSTERS[args.roster].budget != HARD_VOTE_MODEL:
+            parser.error(f"--hard-vote needs a roster whose budget model is {HARD_VOTE_MODEL}")
+    if args.haiku_classification and (args.strategy != "router" or args.learned):
+        parser.error("--haiku-classification needs --strategy router without --learned")
     effort_policy = _parse_effort_policy(args.effort_policy)
 
     tasks = load_tasks(args.tasks)
@@ -405,18 +473,23 @@ def _run(argv: Optional[list[str]] = None) -> None:
     if capped:
         _preflight(args.roster)
     fallbacks = truncated = 0
+    option_lines: list[str] = []
     for pol in (policy, FrontierOnlyPolicy()):
+        # --retry-truncated applies to BOTH arms, so the baseline is measured under the same setting.
         router = Router(
             pol, roster_name=args.roster, effort_policy=effort_policy,
-            allow_mock_fallback=not capped,
+            allow_mock_fallback=not capped, retry_truncated=args.retry_truncated,
         )
         # `run_group` is the chronological cutoff for the learned policy: a
         # task only sees evidence strictly earlier than the run it is part of.
         router.before_run_group(run_group)
-        for task, result, quality in _run_tasks(router, tasks, args.workers, args.max_spend):
+        traces: list[tuple[str, list[str]]] = []
+        for task, result, quality in _run_tasks(router, tasks, args.workers, args.max_spend,
+                                                args.retry_truncated):
             response = result.response
             fallbacks += result.classifier_fell_back
             truncated += response.truncated
+            traces.append((task["id"], result.trace))
 
             db.log_run(
                 run_group=run_group,
@@ -430,6 +503,8 @@ def _run(argv: Optional[list[str]] = None) -> None:
                 model=result.model,
                 input_tokens=response.input_tokens,
                 output_tokens=response.output_tokens,
+                # With --retry-truncated, frontier-only cost_usd includes a discarded cut-off answer,
+                # while the token columns hold the retry only.
                 cost_usd=result.answer_cost_usd,
                 latency_ms=result.latency_ms or response.latency_ms,
                 quality_score=quality,
@@ -444,13 +519,18 @@ def _run(argv: Optional[list[str]] = None) -> None:
                 learned_evidence=result.learned_evidence,
                 **jev_log_fields(result),
             )
+        if args.retry_truncated or args.hard_vote:
+            option_lines += _retry_and_vote_lines(pol.name, traces)
 
     report = build_report(run_group, experimental_strategy=args.strategy)
     print_report(report)
 
-    out_path = _policy_report_path(args.roster, report.all_real, policy, effort_policy, args.tasks)
+    out_path = _policy_report_path(args.roster, report.all_real, policy, effort_policy, args.tasks,
+                                   retry=args.retry_truncated)
     out_path.write_text(format_report_markdown(report))
     print(f"\nFull report written to {out_path}")
+    for line in option_lines:
+        print(line)
     print(f"Real spend ${SpendMeter.usd:.4f}, classifier fallbacks {fallbacks}, truncated answers {truncated}")
     if not report.all_real:
         print(

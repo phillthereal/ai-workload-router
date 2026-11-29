@@ -21,6 +21,12 @@ from ..scoring import score
 # run pass only what is left of the budget.
 _TASK_RESERVE_USD = 0.10
 
+# With --retry-truncated one Opus 4.8 task ($5/M in, $25/M out) can cost, at list prices:
+# a cut-off answer, 1,024 out = $0.0256; its retry, 4,096 out = $0.1024; the two prompts,
+# about 2,000 in each = $0.02; a judge call reading a ~4,000-token answer, about 5,000 in
+# = $0.025 plus a few output tokens. About $0.173 in all, so the reserve is $0.20.
+_RETRY_TASK_RESERVE_USD = 0.20
+
 
 def _spend_cap(raw: str) -> float:
     """argparse type for --max-spend: a finite cap that can cover at least one task."""
