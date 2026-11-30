@@ -70,3 +70,28 @@ Hard caps: $3.00 for arm (a) and $0.50 for arm (b). Expected about $2.30 and $0.
 - Only the 96 Banking77 tasks differ between the arms, and they are one kind of classification (77 banking intents). The result says little about other classification work.
 - Public tasks. The models may have seen them in training.
 - The same file is used by [the learned-router test](LEARNED_ROUTER_TEST.md). Both plans were fixed before any model answered it.
+
+## Result (30 Nov 2026)
+
+**The setting stays opt-in. It failed rule 3 by a small margin.**
+
+Both arms ran once, with no stop and no restart. Run groups: default rule `20261130T080056-28a98709`, with the setting on `20261130T081124-db52c63f`. Real spend $1.7752 and $0.0111, $1.7863 in all. No classifier fallback; 4 answers hit the 1,024-token limit in each arm. Full table: [`data/t40_haiku_default_20261130T080056-28a98709_20261130T081124-db52c63f.md`](../data/t40_haiku_default_20261130T080056-28a98709_20261130T081124-db52c63f.md).
+
+| Arm | Cost | % cheaper than Opus 4.8 (net) | Quality kept |
+|---|---|---|---|
+| Default rule | $0.2232 | 83.9% [78.1, 88.5] | 100.1% [95.0, 105.4] |
+| Setting on | $0.0773 | 94.4% [92.9, 95.5] | 99.2% [93.5, 105.0] |
+
+Opus 4.8 alone cost $1.3851 on these tasks. Ranges are 99%.
+
+| Rule | Needed | Got | |
+|---|---|---|---|
+| 1. Bar against Opus 4.8, setting on | at least 40% cheaper and 95% kept | 94.4% and 99.2% | passed |
+| 2. Cost against the default rule | at most 60% | 34.6% [24.1, 49.6] | passed |
+| 3. Quality against the default rule, low end of the 99% range | above -0.03 | -0.034 (difference -0.0075, range -0.034 to +0.015) | **failed** |
+
+What happened on the 96 classification tasks, the only ones that changed: Haiku 5.5 alone was right where the default rule was wrong on 2, wrong where it was right on 4, and the same on 90. Mean quality 0.740 against 0.760. The other 169 tasks tied, as they had to.
+
+Read plainly: the setting cut the router's cost to about a third and the measured quality loss is small (under one point overall), but this test cannot rule out a loss of more than three points, and that was the rule. The earlier test on `fresh6` went the other way (+0.020). Two tests, opposite signs, both inside each other's ranges: the honest summary is "much cheaper, quality about the same, not shown to be safe as a default". The default rule is unchanged.
+
+Both arms scored lower on classification here (0.760) than on earlier files, and so did Opus (0.760). That is this batch of Banking77 messages, not the setting.

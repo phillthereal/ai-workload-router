@@ -1,0 +1,70 @@
+{
+ "n": 265,
+ "default": {
+  "cost": 0.2232042,
+  "baseline_cost": 1.385075,
+  "mean_quality": 0.8333962264150944,
+  "baseline_quality": 0.8324528301886792,
+  "cheaper_pct": 83.88504593614063,
+  "cheaper_lo": 78.14365376212183,
+  "cheaper_hi": 88.54992348622051,
+  "kept_pct": 100.11332728921126,
+  "kept_lo": 95.00903342366756,
+  "kept_hi": 105.40288775034934,
+  "bar_passed": true
+ },
+ "option": {
+  "cost": 0.0773098,
+  "baseline_cost": 1.385075,
+  "mean_quality": 0.8258490566037736,
+  "baseline_quality": 0.8324528301886792,
+  "cheaper_pct": 94.41836723643124,
+  "cheaper_lo": 92.91015790896104,
+  "cheaper_hi": 95.542934154794,
+  "kept_pct": 99.20670897552131,
+  "kept_lo": 93.49796103307658,
+  "kept_hi": 105.01216545012167,
+  "bar_passed": true
+ },
+ "diff_all": {
+  "n": 265,
+  "default_quality": 0.8333962264150944,
+  "option_quality": 0.8258490566037736,
+  "diff": -0.007547169811320755,
+  "diff_lo": -0.033962264150943396,
+  "diff_hi": 0.01509433962264151,
+  "default_cost": 0.2232042,
+  "option_cost": 0.0773098,
+  "better": 2,
+  "worse": 4,
+  "same": 259
+ },
+ "diff_classification": {
+  "n": 96,
+  "default_quality": 0.7604166666666666,
+  "option_quality": 0.7395833333333334,
+  "diff": -0.020833333333333332,
+  "diff_lo": -0.09375,
+  "diff_hi": 0.041666666666666664,
+  "default_cost": 0.1568069,
+  "option_cost": 0.0109125,
+  "better": 2,
+  "worse": 4,
+  "same": 90
+ },
+ "cost_ratio": 0.34636355409082803,
+ "cost_ratio_lo": 0.24140408421896184,
+ "cost_ratio_hi": 0.49567226207138804,
+ "default_cost": 0.2232042,
+ "option_cost": 0.0773098,
+ "routes": {
+  "changed": 96,
+  "changed_classification": 96,
+  "changed_other": 0,
+  "classification_labelled": 96,
+  "classification_answered_by_haiku": 96,
+  "classification_not_answered_by_haiku": 0,
+  "other_answered_by_haiku_in_option_not_default": 0
+ },
+ "status": "LIVE"
+}
