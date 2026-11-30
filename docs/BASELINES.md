@@ -93,6 +93,10 @@ By task type, mean quality for Haiku / router / Opus: classification 0.667 / 0.6
 
 **What I can and cannot say now.** On one set of 300 tasks Haiku alone matched the router. On another it lost by a clear margin. Each arm ran once on each set. So "one cheap model is enough" is not established, and neither is "the router beats the best cheap model". The honest reading is that Haiku alone is much cheaper and sometimes as good, and that the router's extra cost bought quality on one set of two. The chart above shows the older set only.
 
+## A third data point: 265 new tasks (30 Nov 2026)
+
+The same question on a third file, `tasks_public_fresh7.json`: 265 tasks, not 300 (IFEval ran out; short writing is 14% of it), so it is not directly comparable with the two above. Fresh2: Haiku alone matched the router. Fresh4: the router clearly beat Haiku. Fresh7: the default rule led Haiku 5.5 alone and DeepSeek alone by about 4.5 points (0.833 against 0.788 for both), but the low end of the 99% range is at zero in both cases, so the lead is borderline, not clear. It matched Opus 4.8 alone (0.833 against 0.832) at 16% of its cost. Single-model run group `20261130T081206-5474ee66`; full ladder in [`data/baseline_ladder_public_fresh7.md`](../data/baseline_ladder_public_fresh7.md). Three sets, three answers, one run each; the question is still not settled. The same run also tested a learned selector, which did not pass ([`LEARNED_ROUTER_TEST.md`](LEARNED_ROUTER_TEST.md)).
+
 ## Caveats
 
 - **One run.** Each arm ran once. The 99% ranges cover the choice of tasks, not run-to-run variation in the

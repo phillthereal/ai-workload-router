@@ -10,7 +10,7 @@ The current result is the router's default rule: on 300 public tasks it was 86.7
 
 Cost cut is net of routing cost. It is compared with sending every task to Claude Opus 4.8. The ranges in brackets are 95% ranges from [`ANALYSIS.md`](ANALYSIS.md), or from `BENCHMARK_PLAN.md` for R13 and R14. R15 onward are 99% ranges (from the README and the reports). Where no range is shown, the source has none. Quality is the router's quality as a share of frontier-only quality.
 
-Task sets: easy is `data/tasks.json` (25 tasks), hard is `data/tasks_hard.json` (10 tasks), held-out is `data/tasks_v3.json` (14 tasks). In `data/public/benchmark/`, public mixed is `tasks_public.json` (300 tasks), public hard is `tasks_public_hard.json` (40 tasks: the 10 hard tasks and 30 from MMLU-Pro) and public fresh is `tasks_public_fresh2.json` (300 tasks) and fresh4 is `tasks_public_fresh4.json` (300 tasks, the held-out exam).
+Task sets: easy is `data/tasks.json` (25 tasks), hard is `data/tasks_hard.json` (10 tasks), held-out is `data/tasks_v3.json` (14 tasks). In `data/public/benchmark/`, public mixed is `tasks_public.json` (300 tasks), public hard is `tasks_public_hard.json` (40 tasks: the 10 hard tasks and 30 from MMLU-Pro) and public fresh is `tasks_public_fresh2.json` (300 tasks) and fresh4 is `tasks_public_fresh4.json` (300 tasks, the held-out exam), and fresh7 is `tasks_public_fresh7.json` (**265 tasks**, not 300: IFEval ran out, and short writing is 14% of it).
 
 | ID | Run | Roster | Method | Task set | Cost cut [range] | Quality vs frontier-only | Report |
 |---|---|---|---|---|---|---|---|
@@ -37,6 +37,8 @@ Task sets: easy is `data/tasks.json` (25 tasks), hard is `data/tasks_hard.json` 
 | R21 | `20261125T112840-8d981be2` | same | Default + `--retry-truncated` | Public hard | 76.2% [52.8, 93.8] | 89.7% [75.0, 100.0] | [report](../data/benchmark_report_cross_vendor_classified_agree_consensus_lookup_retry_public_hard.md) |
 | R22 | `20261125T113027-522b9f94` | same | Default + `--retry-truncated --hard-vote` | Public hard | 68.7% [43.9, 88.8] | 92.3% [79.5, 100.0] | [report](../data/benchmark_report_cross_vendor_classified_agree_consensus_lookup_hardvote_retry_public_hard.md) |
 | R23 | router `20261125T100819-172ebd73`, Opus 5.5 `20261125T115253-edfcede0` | same as R17 | Default rule against Opus 5.5 alone (thinking on; not like-for-like) | Public fresh (same 300 as R17) | 92.7% [89.5, 95.1] | 95.9% [90.9, 101.0] | [report](../data/baseline_ladder_public_fresh2_opus55.md) |
+| R24 | `20261130T080056-28a98709` | cross_vendor, plus Haiku 5.5 and Sonnet 5.5 | Default rule, arm (a) of the Haiku-default test | Public fresh7 (265 tasks) | 83.9% [78.1, 88.5] | 100.1% [95.0, 105.4] | [report](../data/t40_haiku_default_20261130T080056-28a98709_20261130T081124-db52c63f.md) |
+| R25 | `20261130T081124-db52c63f` | same | Default + `--haiku-classification` (opt-in), arm (b) | Public fresh7 (same 265 as R24) | 94.4% [92.9, 95.5] | 99.2% [93.5, 105.0] | [report](../data/t40_haiku_default_20261130T080056-28a98709_20261130T081124-db52c63f.md) |
 
 Notes on single runs:
 
@@ -56,7 +58,9 @@ Notes on single runs:
 - R19: exploratory, cannot replace R18. The vote changed no score (asked on 21 tasks, 4 sent to Sonnet); the retry raised both arms' quality, all-Opus's more. Real spend $0.4167.
 - R20 to R22: all three on the 40-task hard set, none met the 95% quality bar. R20 is not an exact replay of R16 (90.8%): one short-writing answer was judged again and scored 1.0 instead of 0.5. The hard set was used when the rule was picked, so these were not untouched data. Real spend $0.0044, $0.0928 and $0.0231. See [`HARD_TASK_RULE.md`](HARD_TASK_RULE.md).
 - R23: Opus 5.5 cannot run without thinking, so it ran with adaptive thinking and an 8,192-token ceiling and cost $3.2893 against Opus 4.8's $1.8119; its mean quality was 0.909 against 0.886. The router's quality kept against Opus 4.8 on the same run group is 98.4% [94.2, 102.6]. See [`CURRENT_FRONTIER.md`](CURRENT_FRONTIER.md).
+- R24 and R25: the Haiku-default test, 30 Nov 2026, 265 tasks, so not directly comparable with the 300-task rows. R24 cost $0.2232 and R25 $0.0773 against Opus 4.8 alone at $1.3851. The setting cost 34.6% of the default rule [24.1, 49.6]; the quality difference was -0.0075 (99% range -0.034 to +0.015). The pass rule needed the low end above -0.03, so it failed and the setting stays opt-in. Real spend $0.0111 for R25 on top of $1.7752 for R24, $1.7863 in all. See [`HAIKU_DEFAULT_TEST.md`](HAIKU_DEFAULT_TEST.md).
 - The single-model comparison (Haiku 5.5, Sonnet 5.5, GPT-4o mini, DeepSeek Chat, a random pick, two oracles) is not a router-versus-Opus row, so it has no R number. Single-model run group `20261125T112519-7e7a0b1a`. Haiku 5.5 alone on the held-out tasks: run group `20261125T122431-113f9706`. See [`BASELINES.md`](BASELINES.md).
+- The learned-router test (30 Nov 2026) is not a router-versus-Opus row either. Its single-model run group is `20261130T081206-5474ee66` (real spend $1.1778), scored with R24's default-rule and Opus rows on the same 265 tasks. Reports: [`learned_router_test_public_fresh7.md`](../data/learned_router_test_public_fresh7.md) and [`baseline_ladder_public_fresh7.md`](../data/baseline_ladder_public_fresh7.md). See [`LEARNED_ROUTER_TEST.md`](LEARNED_ROUTER_TEST.md).
 
 PR numbers below are GitHub numbers (#2 to #15).
 
@@ -421,5 +425,15 @@ After the rerun (R17) I asked four harder questions and wrote down the answers a
 - **Both switches stay opt-in and off by default.** Choosing a default on the strength of a test set would be tuning on that test set, and the evidence was thin anyway. The retry helped the all-Opus baseline more than the router (hard set: quality kept fell from 92.1% to 89.7%; held-out exploratory arm: 98.5% to 98.2%). The vote rescued one hard-set task and added $0.022976 to the router's cost per 40 tasks, and changed no score on the held-out set. The retry is a fairer way to score long answers, which is why it exists as an option.
 - **The Haiku finding changed no code.** It changes what I claim. I do not know yet whether a signal that beats Haiku-alone exists, or whether the right default is one cheap model with escalation. Neither has been tried.
 - **Real API spend for the wave: $9.0912.** That is $8.7501 for the five write-ups below plus $0.3411 for the later Haiku check on the held-out tasks. The $8.7501 is the sum of: $0.0125 (live smoke), $0.1203 (hard-task runs), $1.8058 (baselines), $3.7346 (Opus 5.5, including its $0.3155 pilot) and $3.0769 (held-out exam, both arms).
+
+## 30 Nov 2026: Wave 5, two tests on 265 new tasks
+
+Two plans were fixed before any model answered the new file (`tasks_public_fresh7.json`, 265 tasks, not 300). Both results are unfavourable to a change. Ranges are 99%.
+
+**Decision: the Haiku-for-classification setting stays opt-in.** On R24 and R25 the setting cut cost to 34.6% of the default rule, and quality was -0.0075 lower (range -0.034 to +0.015). The rule fixed beforehand needed the low end above -0.03, so it failed by a small margin. The earlier test on `fresh6` had gone the other way (+0.020), so two tests with opposite signs, each inside the other's range: much cheaper, quality about the same, not shown to be safe as a default. The default rule is unchanged. Plan and result: [`HAIKU_DEFAULT_TEST.md`](HAIKU_DEFAULT_TEST.md).
+
+**Decision: no learned router is adopted.** The primary selector (a per-task logistic regression) cost $0.1232 for mean quality 0.822 against $0.2232 and 0.833 for the default rule: 55.2% of the cost, quality -0.011 (range -0.050 to +0.027), which fails the -0.03 rule. It beat Haiku 5.5 alone ($0.0307, 0.788) by +0.035 [+0.002, +0.072] but not clearly DeepSeek alone ($0.0530, 0.788), +0.034 [-0.021, +0.093]. The simple per-type table did as well ($0.0689, 0.820). Nothing becomes the default. Plan and result: [`LEARNED_ROUTER_TEST.md`](LEARNED_ROUTER_TEST.md).
+
+**What it says about the default rule.** On this file the default rule led Haiku and DeepSeek alone by about 4.5 points with the low end of the 99% range at zero, so borderline, and matched Opus 4.8 alone (0.833 against 0.832) at 16% of its cost. It is a third data point on [the single-model question](BASELINES.md), not a replacement for the 300-task figures.
 
 **Warning: do not rebuild the lookup from every fresh file.** `src/router/lookup_tasks.json` has no generator in the repo. Anyone who rebuilds it from every `tasks_public_fresh*.json` file would put the held-out exam (`tasks_public_fresh4.json`) into the lookup and leak it into the free task-type predictions. `tasks_public_fresh4.json` must stay out.
