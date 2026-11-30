@@ -1,0 +1,325 @@
+{
+ "cv": {
+  "fold_seeds": [
+   1000,
+   1001,
+   1002,
+   1003,
+   1004
+  ],
+  "folds": 10,
+  "repeats": 5,
+  "stratified_by": "task_type label of the training file"
+ },
+ "decision_rule": "cheapest choice (type_mean_cost for the predicted type) whose estimate is >= best - delta",
+ "experiment": "T41 learned router",
+ "features": {
+  "definitions": {
+   "hard": "1 if the lookup's predicted difficulty is 'hard'",
+   "lk_mean7": "mean similarity of the 7 nearest lookup neighbours",
+   "lk_top1": "similarity of the nearest lookup neighbour",
+   "lk_type": "the free lookup's predicted task type (k=7 TF-IDF neighbours vote); one-hot, classification is the base",
+   "lk_type_share": "share of the 7 neighbours whose type is the most common one",
+   "log_chars": "ln(number of characters in the prompt)",
+   "n_digits": "ln(1 + number of digits 0-9 in the prompt)",
+   "opts": "1 if the prompt has at least one lettered option line (^[A-J]. )",
+   "scaling": "every continuous feature is standardised with the training mean and population sd (sd 0 -> 1)",
+   "type x length": "each type's one-hot times standardised log_chars"
+  },
+  "vector": [
+   "intercept",
+   "type=extraction",
+   "type=reasoning",
+   "type=short_generation",
+   "hard",
+   "z:log_chars",
+   "z:lk_top1",
+   "z:lk_mean7",
+   "z:lk_type_share",
+   "z:n_digits",
+   "z:opts",
+   "type=classification x z:log_chars",
+   "type=extraction x z:log_chars",
+   "type=reasoning x z:log_chars",
+   "type=short_generation x z:log_chars"
+  ]
+ },
+ "lookup": {
+  "k": 7,
+  "test": "public_lookup(exclude_prompts=<the test file's prompts>): all 1,200 rows for fresh7",
+  "training": "public_lookup(exclude_prompts=<the training task's own file>)"
+ },
+ "plan": "docs/LEARNED_ROUTER_TEST.md",
+ "primary": {
+  "choices": [
+   "deepseek-chat",
+   "claude-haiku-5-5",
+   "gpt-4o-mini",
+   "claude-sonnet-5-5",
+   "default_rule"
+  ],
+  "delta": 0.02,
+  "fit": {
+   "iterations": 200,
+   "l2": 1.0,
+   "l2_on_intercept": false,
+   "label": "quality score in [0, 1]",
+   "learning_rate": 1.0,
+   "random_seed": null,
+   "start": "all weights 0"
+  },
+  "kind": "logistic regression per choice",
+  "scale": {
+   "lk_mean7": [
+    0.4099411015848258,
+    0.3407254147467958
+   ],
+   "lk_top1": [
+    0.49429426928695275,
+    0.3246498549191376
+   ],
+   "lk_type_share": [
+    0.9382822615451014,
+    0.1146575048239643
+   ],
+   "log_chars": [
+    6.582006105187794,
+    0.9188495128768683
+   ],
+   "n_digits": [
+    1.0643829528432736,
+    1.3340744681183163
+   ],
+   "opts": [
+    0.14803625377643503,
+    0.35513591953542795
+   ]
+  },
+  "train_tasks": 331,
+  "trained_on": "pool A",
+  "type_mean_cost": {
+   "classification": {
+    "claude-haiku-5-5": 0.00011658969072164949,
+    "claude-sonnet-5-5": 0.0025161237113402062,
+    "deepseek-chat": 0.00019481752577319586,
+    "default_rule": 0.0015762938144329897,
+    "gpt-4o-mini": 7.621855670103093e-05
+   },
+   "extraction": {
+    "claude-haiku-5-5": 6.299506172839506e-05,
+    "claude-sonnet-5-5": 0.0012616296296296297,
+    "deepseek-chat": 8.415925925925926e-05,
+    "default_rule": 0.00029219135802469135,
+    "gpt-4o-mini": 3.8744444444444444e-05
+   },
+   "reasoning": {
+    "claude-haiku-5-5": 0.00012365432098765432,
+    "claude-sonnet-5-5": 0.0024444444444444444,
+    "deepseek-chat": 0.0003063629629629629,
+    "default_rule": 0.0009067802469135801,
+    "gpt-4o-mini": 0.00015023518518518517
+   },
+   "short_generation": {
+    "claude-haiku-5-5": 0.0002491972222222222,
+    "claude-sonnet-5-5": 0.005908666666666666,
+    "deepseek-chat": 0.00040041666666666665,
+    "default_rule": 0.00040041666666666665,
+    "gpt-4o-mini": 0.00019773125
+   }
+  },
+  "type_mean_quality": {
+   "classification": {
+    "claude-haiku-5-5": 0.843298969072165,
+    "claude-sonnet-5-5": 0.852577319587629,
+    "deepseek-chat": 0.7835051546391752,
+    "default_rule": 0.8350515463917526,
+    "gpt-4o-mini": 0.7628865979381443
+   },
+   "extraction": {
+    "claude-haiku-5-5": 0.8765432098765432,
+    "claude-sonnet-5-5": 0.9135802469135802,
+    "deepseek-chat": 0.8024691358024691,
+    "default_rule": 0.8888888888888888,
+    "gpt-4o-mini": 0.7901234567901234
+   },
+   "reasoning": {
+    "claude-haiku-5-5": 0.8888888888888888,
+    "claude-sonnet-5-5": 0.9259259259259259,
+    "deepseek-chat": 0.8148148148148148,
+    "default_rule": 0.9012345679012346,
+    "gpt-4o-mini": 0.7407407407407407
+   },
+   "short_generation": {
+    "claude-haiku-5-5": 0.8523611111111111,
+    "claude-sonnet-5-5": 0.8451388888888889,
+    "deepseek-chat": 0.8687499999999999,
+    "default_rule": 0.8687499999999999,
+    "gpt-4o-mini": 0.8715277777777778
+   }
+  },
+  "weights": {
+   "claude-haiku-5-5": [
+    1.778763028812917,
+    0.11434962123082175,
+    1.0586602489997843,
+    0.14677140630600677,
+    -0.08001601766240274,
+    -0.01356709027844109,
+    0.4092351924652018,
+    -0.4991964921502538,
+    0.018093121968123276,
+    -0.33208861103472875,
+    -0.4292419103935296,
+    -0.246866563146121,
+    0.05539378130577026,
+    -0.17761813739718885,
+    0.35552382895909834
+   ],
+   "claude-sonnet-5-5": [
+    1.8474713007630055,
+    0.22741781302248382,
+    0.7980963901413523,
+    0.09986272533637278,
+    0.3348843970393629,
+    -0.05047727000865383,
+    0.14223766280074582,
+    -0.2392845308579952,
+    0.021632224380252415,
+    0.13623055646070545,
+    -0.4780790657257428,
+    0.07293840466569863,
+    -0.06545233711771829,
+    -0.43018542382482733,
+    0.372222086268193
+   ],
+   "deepseek-chat": [
+    1.47865280855815,
+    -0.08812307520583612,
+    0.6285875712639756,
+    0.3398337801877097,
+    0.2741827858560161,
+    -0.0811739751967442,
+    -0.1568450684342281,
+    -0.1728112176984459,
+    0.0718958251473317,
+    -0.3786483072679986,
+    -0.4967564321629448,
+    -0.14033450278010173,
+    -0.25315462129278804,
+    -0.08421584292158614,
+    0.3965309917977321
+   ],
+   "default_rule": [
+    1.9344094571135375,
+    0.20754187207762326,
+    0.8999745146527461,
+    0.10869908938785199,
+    0.2927166245558179,
+    -0.19952531094644319,
+    0.10455694375847373,
+    -0.36800034486187017,
+    0.14869354972816265,
+    -0.3176779160644795,
+    -0.5638035436955018,
+    -0.1945851988619867,
+    -0.4018563368311569,
+    -0.24002874537244914,
+    0.6369449701191501
+   ],
+   "gpt-4o-mini": [
+    1.2851570594854174,
+    0.08189961169704145,
+    0.2574911261456585,
+    0.42694746737795264,
+    0.23529757334303375,
+    -0.11631432288390867,
+    -0.18230871438513888,
+    0.08457612846952442,
+    0.10481645993408728,
+    -0.16555349241309741,
+    -0.3984469123840829,
+    -0.18934755113113663,
+    -0.1783487762755808,
+    0.026124648192672604,
+    0.22525735633013624
+   ]
+  }
+ },
+ "secondary": {
+  "choices": [
+   "deepseek-chat",
+   "claude-haiku-5-5",
+   "gpt-4o-mini",
+   "default_rule"
+  ],
+  "delta": 0.0,
+  "kind": "per-type table",
+  "min_common": 30,
+  "table": {
+   "classification": "claude-haiku-5-5",
+   "extraction": "default_rule",
+   "reasoning": "default_rule",
+   "short_generation": "gpt-4o-mini"
+  },
+  "tasks_per_choice": {
+   "classification": {
+    "claude-haiku-5-5": 385,
+    "deepseek-chat": 385,
+    "default_rule": 385,
+    "gpt-4o-mini": 385
+   },
+   "extraction": {
+    "claude-haiku-5-5": 249,
+    "deepseek-chat": 165,
+    "default_rule": 331,
+    "gpt-4o-mini": 165
+   },
+   "reasoning": {
+    "claude-haiku-5-5": 273,
+    "deepseek-chat": 272,
+    "default_rule": 231,
+    "gpt-4o-mini": 128
+   },
+   "short_generation": {
+    "claude-haiku-5-5": 146,
+    "deepseek-chat": 292,
+    "default_rule": 293,
+    "gpt-4o-mini": 73
+   }
+  },
+  "train_tasks": 1371,
+  "trained_on": "wide pool",
+  "type_mean_cost": {
+   "classification": {
+    "claude-haiku-5-5": 0.00011351480519480521,
+    "deepseek-chat": 0.00019290545454545452,
+    "default_rule": 0.0015103323376623376,
+    "gpt-4o-mini": 7.462168831168832e-05
+   },
+   "extraction": {
+    "claude-haiku-5-5": 6.527349397590361e-05,
+    "deepseek-chat": 8.488363636363635e-05,
+    "default_rule": 0.000306680664652568,
+    "gpt-4o-mini": 3.877272727272727e-05
+   },
+   "reasoning": {
+    "claude-haiku-5-5": 0.00010614102564102564,
+    "deepseek-chat": 0.00023981139705882352,
+    "default_rule": 0.0006823640692640692,
+    "gpt-4o-mini": 0.000131834765625
+   },
+   "short_generation": {
+    "claude-haiku-5-5": 0.0002676541095890411,
+    "deepseek-chat": 0.0004197318493150685,
+    "default_rule": 0.00041846211604095563,
+    "gpt-4o-mini": 0.00019589383561643834
+   }
+  }
+ },
+ "training_data": {
+  "path": "data/learned_router_training.csv",
+  "pool_a_tasks": 331,
+  "sha256": "c8ab2ce02dc13cde7223259b951702ea1895e31ceaa267a6d5fb607b8a6f2add",
+  "wide_tasks": 1371
+ }
+}

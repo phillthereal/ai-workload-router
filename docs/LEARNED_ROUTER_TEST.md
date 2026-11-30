@@ -54,6 +54,14 @@ Fixed now.
 
 "The learned router works" needs both 1 and 2. Passing 1 alone means it is a cheaper stand-in for the default rule that a single cheap model matches. Nothing becomes the default on this test.
 
+## Added after training, before any model answered the test file
+
+The selectors were trained and their picks on the test file were computed (free, no model call) and committed with this note: `data/learned_router_model.json`, `data/learned_router_picks_public_fresh7.json`. Nothing else in this plan was changed. (A later estimate for the 265-task file puts the expected spend nearer $1.20 to $1.50.)
+
+- Primary picks on the 265 tasks: Haiku 5.5 on 152, Sonnet 5.5 on 50, the default rule on 32, GPT-4o mini on 25, DeepSeek on 6.
+- Secondary picks: the default rule on 129, Haiku 5.5 on 96, GPT-4o mini on 40.
+- A correction to my odds: the primary sends about a fifth of the tasks to Sonnet, and in cross-validation it cost 76% of the default rule. Rule 1 needs 60% or less. I wrote the 76% figure into this plan and still gave rule 1 about a 50% chance; that was too generous. On cost alone the primary will more likely fail rule 1 than pass it. I am leaving the 60% bar where it is: it is the bar the earlier tests used, and moving it now to fit the design would defeat the point of fixing it first.
+
 ## Budget
 
 Hard cap $3.00, approved by the owner on 29 Nov 2026. Expected about $1.60, nearly all of it Sonnet's answers and the Opus judge on short writing.
