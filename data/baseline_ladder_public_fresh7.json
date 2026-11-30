@@ -1,0 +1,293 @@
+{
+  "status": "LIVE",
+  "router_run_group": "20261130T080056-28a98709",
+  "baseline_run_group": "20261130T081206-5474ee66",
+  "frontier_model": "claude-opus-4-8",
+  "display_names": {
+    "claude-haiku-5-5": "Claude Haiku 5.5",
+    "gpt-4o-mini": "GPT-4o mini",
+    "deepseek-chat": "DeepSeek Chat",
+    "claude-sonnet-5-5": "Claude Sonnet 5.5",
+    "claude-opus-4-8": "Claude Opus 4.8"
+  },
+  "effort_note": "Each single model runs the way the router's default rule calls it: Claude Haiku 5.5 and Claude Sonnet 5.5 with thinking off, the others (and Opus 4.8) with no effort config, so no baseline is handicapped by thinking under the 1,024-token cap.",
+  "arms": [
+    {
+      "name": "single:claude-haiku-5-5",
+      "kind": "single",
+      "total_cost": 0.030671,
+      "mean_quality": 0.7875471698113207,
+      "cost_cut_vs_frontier_pct": 97.78560727758425,
+      "quality_kept_vs_frontier_pct": 94.60562103354488,
+      "n": 265,
+      "run_group": "20261130T081206-5474ee66",
+      "truncated": 3,
+      "effort": "off"
+    },
+    {
+      "name": "single:gpt-4o-mini",
+      "kind": "single",
+      "total_cost": 0.0244767,
+      "mean_quality": 0.7256603773584906,
+      "cost_cut_vs_frontier_pct": 98.23282493727777,
+      "quality_kept_vs_frontier_pct": 87.17135086128741,
+      "n": 265,
+      "run_group": "20261130T081206-5474ee66",
+      "truncated": 1,
+      "effort": "none"
+    },
+    {
+      "name": "single:deepseek-chat",
+      "kind": "single",
+      "total_cost": 0.0529761,
+      "mean_quality": 0.7881132075471697,
+      "cost_cut_vs_frontier_pct": 96.17521794848655,
+      "quality_kept_vs_frontier_pct": 94.67361740707162,
+      "n": 265,
+      "run_group": "20261130T081206-5474ee66",
+      "truncated": 4,
+      "effort": "none"
+    },
+    {
+      "name": "single:claude-sonnet-5-5",
+      "kind": "single",
+      "total_cost": 0.64985,
+      "mean_quality": 0.8528301886792453,
+      "cost_cut_vs_frontier_pct": 53.08196307059184,
+      "quality_kept_vs_frontier_pct": 102.44786944696284,
+      "n": 265,
+      "run_group": "20261130T081206-5474ee66",
+      "truncated": 9,
+      "effort": "off"
+    },
+    {
+      "name": "frontier:claude-opus-4-8",
+      "kind": "frontier",
+      "total_cost": 1.385075,
+      "mean_quality": 0.8324528301886792,
+      "cost_cut_vs_frontier_pct": 0.0,
+      "quality_kept_vs_frontier_pct": 100.0,
+      "n": 265,
+      "run_group": "20261130T080056-28a98709",
+      "truncated": 4,
+      "effort": "none"
+    },
+    {
+      "name": "router",
+      "kind": "router",
+      "total_cost": 0.2232042,
+      "mean_quality": 0.8333962264150944,
+      "cost_cut_vs_frontier_pct": 83.88504593614063,
+      "quality_kept_vs_frontier_pct": 100.11332728921126,
+      "n": 265,
+      "run_group": "20261130T080056-28a98709",
+      "truncated": 4,
+      "effort": "per rule"
+    },
+    {
+      "name": "random",
+      "kind": "random",
+      "total_cost": 0.42860976,
+      "mean_quality": 0.797320754716981,
+      "cost_cut_vs_frontier_pct": 69.05512264678808,
+      "quality_kept_vs_frontier_pct": 95.77969174977335,
+      "n": 265,
+      "run_group": null,
+      "truncated": null,
+      "effort": null
+    },
+    {
+      "name": "oracle:match-frontier",
+      "kind": "oracle",
+      "total_cost": 0.07018535000000001,
+      "mean_quality": 0.8666037735849057,
+      "cost_cut_vs_frontier_pct": 94.93274010432647,
+      "quality_kept_vs_frontier_pct": 104.10244786944698,
+      "n": 265,
+      "run_group": null,
+      "truncated": null,
+      "effort": null
+    },
+    {
+      "name": "oracle:best-answer",
+      "kind": "oracle",
+      "total_cost": 0.08266705,
+      "mean_quality": 0.920377358490566,
+      "cost_cut_vs_frontier_pct": 94.03158312726748,
+      "quality_kept_vs_frontier_pct": 110.56210335448775,
+      "n": 265,
+      "run_group": null,
+      "truncated": null,
+      "effort": null
+    }
+  ],
+  "no_skill_hull": [
+    {
+      "model": "gpt-4o-mini",
+      "cost": 0.0244767,
+      "quality": 0.7256603773584906
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "cost": 0.030671,
+      "quality": 0.7875471698113207
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "cost": 0.64985,
+      "quality": 0.8528301886792453
+    }
+  ],
+  "router_vs_no_skill": {
+    "a": "claude-haiku-5-5",
+    "b": "claude-sonnet-5-5",
+    "p": 0.6890508237520976,
+    "a_cost": 0.030671,
+    "b_cost": 0.64985,
+    "router_cost": 0.2232042,
+    "router_quality": 0.8333962264150944,
+    "mix_quality": 0.8078468707512781,
+    "diff": 0.025549355663816182,
+    "lo": -0.01377361994902135,
+    "hi": 0.06583059064183196,
+    "quality_call": "not-separable",
+    "n": 265
+  },
+  "versus_single": {
+    "router_cost": 0.2232042,
+    "router_quality": 0.8333962264150944,
+    "models": {
+      "claude-haiku-5-5": {
+        "cost": 0.030671,
+        "quality": 0.7875471698113207,
+        "quality_diff": 0.045849056603773586,
+        "lo": 0.000377358490566039,
+        "hi": 0.09301886792452829,
+        "cost_diff": 0.1925332,
+        "verdict": "dearer-but-better",
+        "quality_call": "router-better"
+      },
+      "gpt-4o-mini": {
+        "cost": 0.0244767,
+        "quality": 0.7256603773584906,
+        "quality_diff": 0.10773584905660377,
+        "lo": 0.052830188679245285,
+        "hi": 0.16433962264150942,
+        "cost_diff": 0.1987275,
+        "verdict": "dearer-but-better",
+        "quality_call": "router-better"
+      },
+      "deepseek-chat": {
+        "cost": 0.0529761,
+        "quality": 0.7881132075471697,
+        "quality_diff": 0.045283018867924525,
+        "lo": 0.0,
+        "hi": 0.09433962264150944,
+        "cost_diff": 0.1702281,
+        "verdict": "dearer-but-better",
+        "quality_call": "not-separable"
+      },
+      "claude-sonnet-5-5": {
+        "cost": 0.64985,
+        "quality": 0.8528301886792453,
+        "quality_diff": -0.019433962264150943,
+        "lo": -0.06547169811320755,
+        "hi": 0.024150943396226414,
+        "cost_diff": -0.4266458000000001,
+        "verdict": "cheaper-but-worse",
+        "quality_call": "not-separable"
+      },
+      "claude-opus-4-8": {
+        "cost": 1.385075,
+        "quality": 0.8324528301886792,
+        "quality_diff": 0.0009433962264150948,
+        "lo": -0.04188679245283019,
+        "hi": 0.04377358490566038,
+        "cost_diff": -1.1618708,
+        "verdict": "dominates",
+        "quality_call": "not-separable"
+      }
+    },
+    "best_at_router_price": "deepseek-chat",
+    "n": 265
+  },
+  "oracle_match_frontier": {
+    "cost": 0.07018535000000001,
+    "quality": 0.8666037735849057,
+    "wins": {
+      "claude-haiku-5-5": 56,
+      "claude-opus-4-8": 6,
+      "claude-sonnet-5-5": 4,
+      "deepseek-chat": 6,
+      "gpt-4o-mini": 193
+    }
+  },
+  "oracle_best_answer": {
+    "cost": 0.08266705,
+    "quality": 0.920377358490566,
+    "wins": {
+      "claude-haiku-5-5": 59,
+      "claude-opus-4-8": 6,
+      "claude-sonnet-5-5": 10,
+      "deepseek-chat": 12,
+      "gpt-4o-mini": 178
+    }
+  },
+  "quality_by_task_type": {
+    "single:claude-haiku-5-5": {
+      "classification": 0.7395833333333334,
+      "extraction": 0.7738095238095238,
+      "reasoning": 0.9375,
+      "short_generation": 0.7486486486486487
+    },
+    "single:gpt-4o-mini": {
+      "classification": 0.6979166666666666,
+      "extraction": 0.6666666666666666,
+      "reasoning": 0.7708333333333334,
+      "short_generation": 0.8729729729729729
+    },
+    "single:deepseek-chat": {
+      "classification": 0.7604166666666666,
+      "extraction": 0.6785714285714286,
+      "reasoning": 0.9583333333333334,
+      "short_generation": 0.8878378378378379
+    },
+    "single:claude-sonnet-5-5": {
+      "classification": 0.8020833333333334,
+      "extraction": 0.8571428571428571,
+      "reasoning": 0.9583333333333334,
+      "short_generation": 0.8378378378378378
+    },
+    "frontier:claude-opus-4-8": {
+      "classification": 0.7604166666666666,
+      "extraction": 0.8214285714285714,
+      "reasoning": 0.9583333333333334,
+      "short_generation": 0.8810810810810811
+    },
+    "router": {
+      "classification": 0.7604166666666666,
+      "extraction": 0.8333333333333334,
+      "reasoning": 0.9375,
+      "short_generation": 0.8878378378378379
+    },
+    "random": {
+      "classification": 0.7520833333333333,
+      "extraction": 0.7595238095238096,
+      "reasoning": 0.9166666666666666,
+      "short_generation": 0.8456756756756757
+    },
+    "oracle:match-frontier": {
+      "classification": 0.8020833333333334,
+      "extraction": 0.8452380952380952,
+      "reasoning": 0.9583333333333334,
+      "short_generation": 0.9635135135135134
+    },
+    "oracle:best-answer": {
+      "classification": 0.8645833333333334,
+      "extraction": 0.9404761904761905,
+      "reasoning": 0.9583333333333334,
+      "short_generation": 0.9702702702702702
+    }
+  },
+  "what_this_shows": "DeepSeek Chat alone cost less ($0.0530 vs $0.2232) and its quality cannot be told apart from the router's on these 265 tasks (router minus DeepSeek Chat: +0.045, 99% range +0.000 to +0.094). Claude Sonnet 5.5, the best-scoring model that costs more than the router ($0.6499 vs $0.2232): their quality cannot be told apart (0.853 vs 0.833; router minus Claude Sonnet 5.5: -0.019, 99% range -0.065 to +0.024). At the same cost, a coin toss between Claude Haiku 5.5 and Claude Sonnet 5.5 scores 0.808 against the router's 0.833: their quality cannot be told apart (router minus the coin toss: +0.026, 99% range -0.014 to +0.066)."
+}

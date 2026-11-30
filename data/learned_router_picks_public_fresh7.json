@@ -1,0 +1,1614 @@
+{
+ "counts": {
+  "primary": {
+   "claude-haiku-5-5": 152,
+   "claude-sonnet-5-5": 50,
+   "deepseek-chat": 6,
+   "default_rule": 32,
+   "gpt-4o-mini": 25
+  },
+  "secondary": {
+   "claude-haiku-5-5": 96,
+   "claude-sonnet-5-5": 0,
+   "deepseek-chat": 0,
+   "default_rule": 129,
+   "gpt-4o-mini": 40
+  }
+ },
+ "lookup_rows": 1200,
+ "model_sha256": "c04f6043941ff591422650f736f3c2c408f2432052bd0daf1960ae006736dcef",
+ "picks": [
+  {
+   "id": "b77-2032",
+   "lk_type": "classification",
+   "primary": "claude-haiku-5-5",
+   "secondary": "claude-haiku-5-5"
+  },
+  {
+   "id": "b77-1225",
+   "lk_type": "classification",
+   "primary": "claude-haiku-5-5",
+   "secondary": "claude-haiku-5-5"
+  },
+  {
+   "id": "b77-1869",
+   "lk_type": "classification",
+   "primary": "claude-sonnet-5-5",
+   "secondary": "claude-haiku-5-5"
+  },
+  {
+   "id": "b77-2502",
+   "lk_type": "classification",
+   "primary": "claude-haiku-5-5",
+   "secondary": "claude-haiku-5-5"
+  },
+  {
+   "id": "b77-2793",
+   "lk_type": "classification",
+   "primary": "claude-haiku-5-5",
+   "secondary": "claude-haiku-5-5"
+  },
+  {
+   "id": "b77-1792",
+   "lk_type": "classification",
+   "primary": "claude-haiku-5-5",
+   "secondary": "claude-haiku-5-5"
+  },
+  {
+   "id": "b77-633",
+   "lk_type": "classification",
+   "primary": "claude-haiku-5-5",
+   "secondary": "claude-haiku-5-5"
+  },
+  {
+   "id": "b77-336",
+   "lk_type": "classification",
+   "primary": "claude-haiku-5-5",
+   "secondary": "claude-haiku-5-5"
+  },
+  {
+   "id": "b77-1265",
+   "lk_type": "classification",
+   "primary": "claude-haiku-5-5",
+   "secondary": "claude-haiku-5-5"
+  },
+  {
+   "id": "b77-2170",
+   "lk_type": "classification",
+   "primary": "claude-haiku-5-5",
+   "secondary": "claude-haiku-5-5"
+  },
+  {
+   "id": "b77-491",
+   "lk_type": "classification",
+   "primary": "claude-haiku-5-5",
+   "secondary": "claude-haiku-5-5"
+  },
+  {
+   "id": "b77-428",
+   "lk_type": "classification",
+   "primary": "claude-haiku-5-5",
+   "secondary": "claude-haiku-5-5"
+  },
+  {
+   "id": "b77-2985",
+   "lk_type": "classification",
+   "primary": "claude-haiku-5-5",
+   "secondary": "claude-haiku-5-5"
+  },
+  {
+   "id": "b77-2570",
+   "lk_type": "classification",
+   "primary": "claude-haiku-5-5",
+   "secondary": "claude-haiku-5-5"
+  },
+  {
+   "id": "b77-1606",
+   "lk_type": "classification",
+   "primary": "claude-haiku-5-5",
+   "secondary": "claude-haiku-5-5"
+  },
+  {
+   "id": "b77-1415",
+   "lk_type": "classification",
+   "primary": "claude-haiku-5-5",
+   "secondary": "claude-haiku-5-5"
+  },
+  {
+   "id": "b77-259",
+   "lk_type": "classification",
+   "primary": "claude-haiku-5-5",
+   "secondary": "claude-haiku-5-5"
+  },
+  {
+   "id": "b77-1358",
+   "lk_type": "classification",
+   "primary": "claude-haiku-5-5",
+   "secondary": "claude-haiku-5-5"
+  },
+  {
+   "id": "b77-1863",
+   "lk_type": "classification",
+   "primary": "claude-haiku-5-5",
+   "secondary": "claude-haiku-5-5"
+  },
+  {
+   "id": "b77-1144",
+   "lk_type": "classification",
+   "primary": "claude-haiku-5-5",
+   "secondary": "claude-haiku-5-5"
+  },
+  {
+   "id": "b77-2772",
+   "lk_type": "classification",
+   "primary": "claude-haiku-5-5",
+   "secondary": "claude-haiku-5-5"
+  },
+  {
+   "id": "b77-2878",
+   "lk_type": "classification",
+   "primary": "claude-haiku-5-5",
+   "secondary": "claude-haiku-5-5"
+  },
+  {
+   "id": "b77-1902",
+   "lk_type": "classification",
+   "primary": "claude-haiku-5-5",
+   "secondary": "claude-haiku-5-5"
+  },
+  {
+   "id": "b77-812",
+   "lk_type": "classification",
+   "primary": "claude-haiku-5-5",
+   "secondary": "claude-haiku-5-5"
+  },
+  {
+   "id": "b77-2734",
+   "lk_type": "classification",
+   "primary": "claude-haiku-5-5",
+   "secondary": "claude-haiku-5-5"
+  },
+  {
+   "id": "b77-1941",
+   "lk_type": "classification",
+   "primary": "claude-haiku-5-5",
+   "secondary": "claude-haiku-5-5"
+  },
+  {
+   "id": "b77-2959",
+   "lk_type": "classification",
+   "primary": "claude-haiku-5-5",
+   "secondary": "claude-haiku-5-5"
+  },
+  {
+   "id": "b77-3078",
+   "lk_type": "classification",
+   "primary": "claude-haiku-5-5",
+   "secondary": "claude-haiku-5-5"
+  },
+  {
+   "id": "b77-1388",
+   "lk_type": "classification",
+   "primary": "claude-haiku-5-5",
+   "secondary": "claude-haiku-5-5"
+  },
+  {
+   "id": "b77-1935",
+   "lk_type": "classification",
+   "primary": "claude-haiku-5-5",
+   "secondary": "claude-haiku-5-5"
+  },
+  {
+   "id": "b77-2409",
+   "lk_type": "classification",
+   "primary": "claude-haiku-5-5",
+   "secondary": "claude-haiku-5-5"
+  },
+  {
+   "id": "b77-2224",
+   "lk_type": "classification",
+   "primary": "claude-haiku-5-5",
+   "secondary": "claude-haiku-5-5"
+  },
+  {
+   "id": "b77-170",
+   "lk_type": "classification",
+   "primary": "claude-sonnet-5-5",
+   "secondary": "claude-haiku-5-5"
+  },
+  {
+   "id": "b77-731",
+   "lk_type": "classification",
+   "primary": "claude-haiku-5-5",
+   "secondary": "claude-haiku-5-5"
+  },
+  {
+   "id": "b77-1027",
+   "lk_type": "classification",
+   "primary": "claude-haiku-5-5",
+   "secondary": "claude-haiku-5-5"
+  },
+  {
+   "id": "b77-3042",
+   "lk_type": "classification",
+   "primary": "claude-haiku-5-5",
+   "secondary": "claude-haiku-5-5"
+  },
+  {
+   "id": "b77-2137",
+   "lk_type": "classification",
+   "primary": "claude-haiku-5-5",
+   "secondary": "claude-haiku-5-5"
+  },
+  {
+   "id": "b77-1146",
+   "lk_type": "classification",
+   "primary": "claude-haiku-5-5",
+   "secondary": "claude-haiku-5-5"
+  },
+  {
+   "id": "b77-2798",
+   "lk_type": "classification",
+   "primary": "claude-haiku-5-5",
+   "secondary": "claude-haiku-5-5"
+  },
+  {
+   "id": "b77-2260",
+   "lk_type": "classification",
+   "primary": "claude-haiku-5-5",
+   "secondary": "claude-haiku-5-5"
+  },
+  {
+   "id": "b77-763",
+   "lk_type": "classification",
+   "primary": "claude-haiku-5-5",
+   "secondary": "claude-haiku-5-5"
+  },
+  {
+   "id": "b77-2064",
+   "lk_type": "classification",
+   "primary": "claude-haiku-5-5",
+   "secondary": "claude-haiku-5-5"
+  },
+  {
+   "id": "b77-1456",
+   "lk_type": "classification",
+   "primary": "claude-haiku-5-5",
+   "secondary": "claude-haiku-5-5"
+  },
+  {
+   "id": "b77-1900",
+   "lk_type": "classification",
+   "primary": "claude-haiku-5-5",
+   "secondary": "claude-haiku-5-5"
+  },
+  {
+   "id": "b77-2192",
+   "lk_type": "classification",
+   "primary": "claude-haiku-5-5",
+   "secondary": "claude-haiku-5-5"
+  },
+  {
+   "id": "b77-1151",
+   "lk_type": "classification",
+   "primary": "claude-haiku-5-5",
+   "secondary": "claude-haiku-5-5"
+  },
+  {
+   "id": "b77-1244",
+   "lk_type": "classification",
+   "primary": "claude-haiku-5-5",
+   "secondary": "claude-haiku-5-5"
+  },
+  {
+   "id": "b77-493",
+   "lk_type": "classification",
+   "primary": "claude-haiku-5-5",
+   "secondary": "claude-haiku-5-5"
+  },
+  {
+   "id": "b77-2071",
+   "lk_type": "classification",
+   "primary": "claude-haiku-5-5",
+   "secondary": "claude-haiku-5-5"
+  },
+  {
+   "id": "b77-2910",
+   "lk_type": "classification",
+   "primary": "claude-haiku-5-5",
+   "secondary": "claude-haiku-5-5"
+  },
+  {
+   "id": "b77-312",
+   "lk_type": "classification",
+   "primary": "claude-haiku-5-5",
+   "secondary": "claude-haiku-5-5"
+  },
+  {
+   "id": "b77-1028",
+   "lk_type": "classification",
+   "primary": "claude-haiku-5-5",
+   "secondary": "claude-haiku-5-5"
+  },
+  {
+   "id": "b77-2442",
+   "lk_type": "classification",
+   "primary": "claude-haiku-5-5",
+   "secondary": "claude-haiku-5-5"
+  },
+  {
+   "id": "b77-2084",
+   "lk_type": "classification",
+   "primary": "claude-haiku-5-5",
+   "secondary": "claude-haiku-5-5"
+  },
+  {
+   "id": "b77-1831",
+   "lk_type": "classification",
+   "primary": "claude-haiku-5-5",
+   "secondary": "claude-haiku-5-5"
+  },
+  {
+   "id": "b77-1747",
+   "lk_type": "classification",
+   "primary": "claude-haiku-5-5",
+   "secondary": "claude-haiku-5-5"
+  },
+  {
+   "id": "b77-2961",
+   "lk_type": "classification",
+   "primary": "claude-haiku-5-5",
+   "secondary": "claude-haiku-5-5"
+  },
+  {
+   "id": "b77-619",
+   "lk_type": "classification",
+   "primary": "claude-haiku-5-5",
+   "secondary": "claude-haiku-5-5"
+  },
+  {
+   "id": "b77-175",
+   "lk_type": "classification",
+   "primary": "claude-sonnet-5-5",
+   "secondary": "claude-haiku-5-5"
+  },
+  {
+   "id": "b77-2677",
+   "lk_type": "classification",
+   "primary": "claude-haiku-5-5",
+   "secondary": "claude-haiku-5-5"
+  },
+  {
+   "id": "b77-2473",
+   "lk_type": "classification",
+   "primary": "claude-haiku-5-5",
+   "secondary": "claude-haiku-5-5"
+  },
+  {
+   "id": "b77-1551",
+   "lk_type": "classification",
+   "primary": "claude-haiku-5-5",
+   "secondary": "claude-haiku-5-5"
+  },
+  {
+   "id": "b77-1506",
+   "lk_type": "classification",
+   "primary": "claude-haiku-5-5",
+   "secondary": "claude-haiku-5-5"
+  },
+  {
+   "id": "b77-304",
+   "lk_type": "classification",
+   "primary": "claude-haiku-5-5",
+   "secondary": "claude-haiku-5-5"
+  },
+  {
+   "id": "b77-913",
+   "lk_type": "classification",
+   "primary": "claude-haiku-5-5",
+   "secondary": "claude-haiku-5-5"
+  },
+  {
+   "id": "b77-721",
+   "lk_type": "classification",
+   "primary": "claude-haiku-5-5",
+   "secondary": "claude-haiku-5-5"
+  },
+  {
+   "id": "b77-2588",
+   "lk_type": "classification",
+   "primary": "claude-haiku-5-5",
+   "secondary": "claude-haiku-5-5"
+  },
+  {
+   "id": "b77-316",
+   "lk_type": "classification",
+   "primary": "claude-haiku-5-5",
+   "secondary": "claude-haiku-5-5"
+  },
+  {
+   "id": "b77-305",
+   "lk_type": "classification",
+   "primary": "claude-haiku-5-5",
+   "secondary": "claude-haiku-5-5"
+  },
+  {
+   "id": "b77-1722",
+   "lk_type": "classification",
+   "primary": "claude-haiku-5-5",
+   "secondary": "claude-haiku-5-5"
+  },
+  {
+   "id": "b77-1159",
+   "lk_type": "classification",
+   "primary": "claude-haiku-5-5",
+   "secondary": "claude-haiku-5-5"
+  },
+  {
+   "id": "b77-303",
+   "lk_type": "classification",
+   "primary": "claude-haiku-5-5",
+   "secondary": "claude-haiku-5-5"
+  },
+  {
+   "id": "b77-2320",
+   "lk_type": "classification",
+   "primary": "claude-haiku-5-5",
+   "secondary": "claude-haiku-5-5"
+  },
+  {
+   "id": "b77-124",
+   "lk_type": "classification",
+   "primary": "claude-haiku-5-5",
+   "secondary": "claude-haiku-5-5"
+  },
+  {
+   "id": "b77-1122",
+   "lk_type": "classification",
+   "primary": "claude-haiku-5-5",
+   "secondary": "claude-haiku-5-5"
+  },
+  {
+   "id": "b77-1141",
+   "lk_type": "classification",
+   "primary": "claude-haiku-5-5",
+   "secondary": "claude-haiku-5-5"
+  },
+  {
+   "id": "b77-426",
+   "lk_type": "classification",
+   "primary": "claude-haiku-5-5",
+   "secondary": "claude-haiku-5-5"
+  },
+  {
+   "id": "b77-218",
+   "lk_type": "classification",
+   "primary": "claude-haiku-5-5",
+   "secondary": "claude-haiku-5-5"
+  },
+  {
+   "id": "b77-764",
+   "lk_type": "classification",
+   "primary": "claude-haiku-5-5",
+   "secondary": "claude-haiku-5-5"
+  },
+  {
+   "id": "b77-2950",
+   "lk_type": "classification",
+   "primary": "claude-haiku-5-5",
+   "secondary": "claude-haiku-5-5"
+  },
+  {
+   "id": "b77-2899",
+   "lk_type": "classification",
+   "primary": "claude-haiku-5-5",
+   "secondary": "claude-haiku-5-5"
+  },
+  {
+   "id": "b77-2076",
+   "lk_type": "classification",
+   "primary": "claude-haiku-5-5",
+   "secondary": "claude-haiku-5-5"
+  },
+  {
+   "id": "b77-1853",
+   "lk_type": "classification",
+   "primary": "claude-haiku-5-5",
+   "secondary": "claude-haiku-5-5"
+  },
+  {
+   "id": "b77-2202",
+   "lk_type": "classification",
+   "primary": "claude-haiku-5-5",
+   "secondary": "claude-haiku-5-5"
+  },
+  {
+   "id": "b77-1734",
+   "lk_type": "classification",
+   "primary": "claude-haiku-5-5",
+   "secondary": "claude-haiku-5-5"
+  },
+  {
+   "id": "b77-1679",
+   "lk_type": "classification",
+   "primary": "claude-haiku-5-5",
+   "secondary": "claude-haiku-5-5"
+  },
+  {
+   "id": "b77-2941",
+   "lk_type": "classification",
+   "primary": "claude-haiku-5-5",
+   "secondary": "claude-haiku-5-5"
+  },
+  {
+   "id": "b77-2770",
+   "lk_type": "classification",
+   "primary": "claude-haiku-5-5",
+   "secondary": "claude-haiku-5-5"
+  },
+  {
+   "id": "b77-1183",
+   "lk_type": "classification",
+   "primary": "claude-haiku-5-5",
+   "secondary": "claude-haiku-5-5"
+  },
+  {
+   "id": "b77-360",
+   "lk_type": "classification",
+   "primary": "claude-haiku-5-5",
+   "secondary": "claude-haiku-5-5"
+  },
+  {
+   "id": "b77-345",
+   "lk_type": "classification",
+   "primary": "claude-haiku-5-5",
+   "secondary": "claude-haiku-5-5"
+  },
+  {
+   "id": "b77-2444",
+   "lk_type": "classification",
+   "primary": "claude-haiku-5-5",
+   "secondary": "claude-haiku-5-5"
+  },
+  {
+   "id": "b77-2177",
+   "lk_type": "classification",
+   "primary": "claude-haiku-5-5",
+   "secondary": "claude-haiku-5-5"
+  },
+  {
+   "id": "b77-1643",
+   "lk_type": "classification",
+   "primary": "claude-haiku-5-5",
+   "secondary": "claude-haiku-5-5"
+  },
+  {
+   "id": "b77-2119",
+   "lk_type": "classification",
+   "primary": "claude-haiku-5-5",
+   "secondary": "claude-haiku-5-5"
+  },
+  {
+   "id": "b77-2394",
+   "lk_type": "classification",
+   "primary": "claude-haiku-5-5",
+   "secondary": "claude-haiku-5-5"
+  },
+  {
+   "id": "squad-6296",
+   "lk_type": "extraction",
+   "primary": "claude-sonnet-5-5",
+   "secondary": "default_rule"
+  },
+  {
+   "id": "squad-11295",
+   "lk_type": "extraction",
+   "primary": "claude-haiku-5-5",
+   "secondary": "default_rule"
+  },
+  {
+   "id": "squad-78",
+   "lk_type": "extraction",
+   "primary": "default_rule",
+   "secondary": "default_rule"
+  },
+  {
+   "id": "squad-2788",
+   "lk_type": "extraction",
+   "primary": "claude-haiku-5-5",
+   "secondary": "default_rule"
+  },
+  {
+   "id": "squad-8526",
+   "lk_type": "short_generation",
+   "primary": "claude-haiku-5-5",
+   "secondary": "gpt-4o-mini"
+  },
+  {
+   "id": "squad-4303",
+   "lk_type": "extraction",
+   "primary": "default_rule",
+   "secondary": "default_rule"
+  },
+  {
+   "id": "squad-4164",
+   "lk_type": "extraction",
+   "primary": "claude-sonnet-5-5",
+   "secondary": "default_rule"
+  },
+  {
+   "id": "squad-4243",
+   "lk_type": "extraction",
+   "primary": "default_rule",
+   "secondary": "default_rule"
+  },
+  {
+   "id": "squad-8980",
+   "lk_type": "extraction",
+   "primary": "claude-haiku-5-5",
+   "secondary": "default_rule"
+  },
+  {
+   "id": "squad-921",
+   "lk_type": "extraction",
+   "primary": "default_rule",
+   "secondary": "default_rule"
+  },
+  {
+   "id": "squad-3219",
+   "lk_type": "extraction",
+   "primary": "claude-haiku-5-5",
+   "secondary": "default_rule"
+  },
+  {
+   "id": "squad-32",
+   "lk_type": "extraction",
+   "primary": "claude-haiku-5-5",
+   "secondary": "default_rule"
+  },
+  {
+   "id": "squad-2040",
+   "lk_type": "extraction",
+   "primary": "claude-sonnet-5-5",
+   "secondary": "default_rule"
+  },
+  {
+   "id": "squad-6051",
+   "lk_type": "extraction",
+   "primary": "claude-haiku-5-5",
+   "secondary": "default_rule"
+  },
+  {
+   "id": "squad-9062",
+   "lk_type": "extraction",
+   "primary": "claude-haiku-5-5",
+   "secondary": "default_rule"
+  },
+  {
+   "id": "squad-979",
+   "lk_type": "extraction",
+   "primary": "claude-sonnet-5-5",
+   "secondary": "default_rule"
+  },
+  {
+   "id": "squad-8584",
+   "lk_type": "extraction",
+   "primary": "default_rule",
+   "secondary": "default_rule"
+  },
+  {
+   "id": "squad-5943",
+   "lk_type": "extraction",
+   "primary": "default_rule",
+   "secondary": "default_rule"
+  },
+  {
+   "id": "squad-4143",
+   "lk_type": "extraction",
+   "primary": "claude-sonnet-5-5",
+   "secondary": "default_rule"
+  },
+  {
+   "id": "squad-10109",
+   "lk_type": "extraction",
+   "primary": "claude-haiku-5-5",
+   "secondary": "default_rule"
+  },
+  {
+   "id": "squad-3406",
+   "lk_type": "extraction",
+   "primary": "default_rule",
+   "secondary": "default_rule"
+  },
+  {
+   "id": "squad-5500",
+   "lk_type": "extraction",
+   "primary": "claude-haiku-5-5",
+   "secondary": "default_rule"
+  },
+  {
+   "id": "squad-9984",
+   "lk_type": "extraction",
+   "primary": "claude-haiku-5-5",
+   "secondary": "default_rule"
+  },
+  {
+   "id": "squad-10429",
+   "lk_type": "extraction",
+   "primary": "claude-sonnet-5-5",
+   "secondary": "default_rule"
+  },
+  {
+   "id": "squad-8800",
+   "lk_type": "extraction",
+   "primary": "claude-haiku-5-5",
+   "secondary": "default_rule"
+  },
+  {
+   "id": "squad-5701",
+   "lk_type": "extraction",
+   "primary": "default_rule",
+   "secondary": "default_rule"
+  },
+  {
+   "id": "squad-7633",
+   "lk_type": "extraction",
+   "primary": "claude-haiku-5-5",
+   "secondary": "default_rule"
+  },
+  {
+   "id": "squad-2133",
+   "lk_type": "extraction",
+   "primary": "default_rule",
+   "secondary": "default_rule"
+  },
+  {
+   "id": "squad-7409",
+   "lk_type": "extraction",
+   "primary": "claude-sonnet-5-5",
+   "secondary": "default_rule"
+  },
+  {
+   "id": "squad-1874",
+   "lk_type": "extraction",
+   "primary": "claude-haiku-5-5",
+   "secondary": "default_rule"
+  },
+  {
+   "id": "squad-10518",
+   "lk_type": "extraction",
+   "primary": "default_rule",
+   "secondary": "default_rule"
+  },
+  {
+   "id": "squad-7860",
+   "lk_type": "extraction",
+   "primary": "claude-sonnet-5-5",
+   "secondary": "default_rule"
+  },
+  {
+   "id": "squad-8810",
+   "lk_type": "extraction",
+   "primary": "claude-haiku-5-5",
+   "secondary": "default_rule"
+  },
+  {
+   "id": "squad-3207",
+   "lk_type": "extraction",
+   "primary": "claude-sonnet-5-5",
+   "secondary": "default_rule"
+  },
+  {
+   "id": "squad-8575",
+   "lk_type": "extraction",
+   "primary": "default_rule",
+   "secondary": "default_rule"
+  },
+  {
+   "id": "squad-3913",
+   "lk_type": "extraction",
+   "primary": "claude-haiku-5-5",
+   "secondary": "default_rule"
+  },
+  {
+   "id": "squad-2159",
+   "lk_type": "extraction",
+   "primary": "claude-sonnet-5-5",
+   "secondary": "default_rule"
+  },
+  {
+   "id": "squad-2042",
+   "lk_type": "extraction",
+   "primary": "claude-sonnet-5-5",
+   "secondary": "default_rule"
+  },
+  {
+   "id": "squad-9568",
+   "lk_type": "extraction",
+   "primary": "claude-haiku-5-5",
+   "secondary": "default_rule"
+  },
+  {
+   "id": "squad-1495",
+   "lk_type": "extraction",
+   "primary": "default_rule",
+   "secondary": "default_rule"
+  },
+  {
+   "id": "squad-7937",
+   "lk_type": "extraction",
+   "primary": "default_rule",
+   "secondary": "default_rule"
+  },
+  {
+   "id": "squad-4425",
+   "lk_type": "extraction",
+   "primary": "claude-sonnet-5-5",
+   "secondary": "default_rule"
+  },
+  {
+   "id": "squad-1361",
+   "lk_type": "extraction",
+   "primary": "claude-sonnet-5-5",
+   "secondary": "default_rule"
+  },
+  {
+   "id": "squad-6665",
+   "lk_type": "extraction",
+   "primary": "claude-sonnet-5-5",
+   "secondary": "default_rule"
+  },
+  {
+   "id": "squad-9167",
+   "lk_type": "extraction",
+   "primary": "claude-sonnet-5-5",
+   "secondary": "default_rule"
+  },
+  {
+   "id": "squad-1447",
+   "lk_type": "extraction",
+   "primary": "claude-sonnet-5-5",
+   "secondary": "default_rule"
+  },
+  {
+   "id": "squad-283",
+   "lk_type": "extraction",
+   "primary": "default_rule",
+   "secondary": "default_rule"
+  },
+  {
+   "id": "squad-8118",
+   "lk_type": "extraction",
+   "primary": "claude-haiku-5-5",
+   "secondary": "default_rule"
+  },
+  {
+   "id": "squad-6311",
+   "lk_type": "extraction",
+   "primary": "claude-sonnet-5-5",
+   "secondary": "default_rule"
+  },
+  {
+   "id": "squad-1544",
+   "lk_type": "extraction",
+   "primary": "claude-haiku-5-5",
+   "secondary": "default_rule"
+  },
+  {
+   "id": "squad-11600",
+   "lk_type": "extraction",
+   "primary": "claude-haiku-5-5",
+   "secondary": "default_rule"
+  },
+  {
+   "id": "squad-7384",
+   "lk_type": "extraction",
+   "primary": "claude-sonnet-5-5",
+   "secondary": "default_rule"
+  },
+  {
+   "id": "squad-11780",
+   "lk_type": "extraction",
+   "primary": "claude-sonnet-5-5",
+   "secondary": "default_rule"
+  },
+  {
+   "id": "squad-9213",
+   "lk_type": "extraction",
+   "primary": "claude-haiku-5-5",
+   "secondary": "default_rule"
+  },
+  {
+   "id": "squad-2432",
+   "lk_type": "extraction",
+   "primary": "claude-sonnet-5-5",
+   "secondary": "default_rule"
+  },
+  {
+   "id": "squad-2639",
+   "lk_type": "extraction",
+   "primary": "claude-sonnet-5-5",
+   "secondary": "default_rule"
+  },
+  {
+   "id": "squad-11330",
+   "lk_type": "extraction",
+   "primary": "claude-haiku-5-5",
+   "secondary": "default_rule"
+  },
+  {
+   "id": "squad-4570",
+   "lk_type": "extraction",
+   "primary": "default_rule",
+   "secondary": "default_rule"
+  },
+  {
+   "id": "squad-5076",
+   "lk_type": "extraction",
+   "primary": "claude-haiku-5-5",
+   "secondary": "default_rule"
+  },
+  {
+   "id": "squad-11550",
+   "lk_type": "extraction",
+   "primary": "claude-haiku-5-5",
+   "secondary": "default_rule"
+  },
+  {
+   "id": "squad-3348",
+   "lk_type": "extraction",
+   "primary": "claude-sonnet-5-5",
+   "secondary": "default_rule"
+  },
+  {
+   "id": "squad-8479",
+   "lk_type": "extraction",
+   "primary": "claude-sonnet-5-5",
+   "secondary": "default_rule"
+  },
+  {
+   "id": "squad-2949",
+   "lk_type": "extraction",
+   "primary": "claude-haiku-5-5",
+   "secondary": "default_rule"
+  },
+  {
+   "id": "squad-5205",
+   "lk_type": "extraction",
+   "primary": "default_rule",
+   "secondary": "default_rule"
+  },
+  {
+   "id": "squad-3546",
+   "lk_type": "extraction",
+   "primary": "default_rule",
+   "secondary": "default_rule"
+  },
+  {
+   "id": "squad-791",
+   "lk_type": "extraction",
+   "primary": "default_rule",
+   "secondary": "default_rule"
+  },
+  {
+   "id": "squad-1160",
+   "lk_type": "extraction",
+   "primary": "claude-sonnet-5-5",
+   "secondary": "default_rule"
+  },
+  {
+   "id": "squad-3909",
+   "lk_type": "extraction",
+   "primary": "claude-haiku-5-5",
+   "secondary": "default_rule"
+  },
+  {
+   "id": "squad-4623",
+   "lk_type": "extraction",
+   "primary": "claude-sonnet-5-5",
+   "secondary": "default_rule"
+  },
+  {
+   "id": "squad-10031",
+   "lk_type": "extraction",
+   "primary": "claude-haiku-5-5",
+   "secondary": "default_rule"
+  },
+  {
+   "id": "squad-3853",
+   "lk_type": "extraction",
+   "primary": "claude-haiku-5-5",
+   "secondary": "default_rule"
+  },
+  {
+   "id": "squad-8089",
+   "lk_type": "extraction",
+   "primary": "default_rule",
+   "secondary": "default_rule"
+  },
+  {
+   "id": "squad-1353",
+   "lk_type": "reasoning",
+   "primary": "claude-sonnet-5-5",
+   "secondary": "default_rule"
+  },
+  {
+   "id": "squad-2486",
+   "lk_type": "extraction",
+   "primary": "claude-haiku-5-5",
+   "secondary": "default_rule"
+  },
+  {
+   "id": "squad-2033",
+   "lk_type": "extraction",
+   "primary": "claude-haiku-5-5",
+   "secondary": "default_rule"
+  },
+  {
+   "id": "squad-1891",
+   "lk_type": "extraction",
+   "primary": "default_rule",
+   "secondary": "default_rule"
+  },
+  {
+   "id": "squad-8878",
+   "lk_type": "extraction",
+   "primary": "claude-sonnet-5-5",
+   "secondary": "default_rule"
+  },
+  {
+   "id": "squad-1524",
+   "lk_type": "extraction",
+   "primary": "default_rule",
+   "secondary": "default_rule"
+  },
+  {
+   "id": "squad-8317",
+   "lk_type": "extraction",
+   "primary": "default_rule",
+   "secondary": "default_rule"
+  },
+  {
+   "id": "squad-1832",
+   "lk_type": "extraction",
+   "primary": "default_rule",
+   "secondary": "default_rule"
+  },
+  {
+   "id": "squad-3128",
+   "lk_type": "extraction",
+   "primary": "claude-sonnet-5-5",
+   "secondary": "default_rule"
+  },
+  {
+   "id": "squad-9779",
+   "lk_type": "extraction",
+   "primary": "claude-sonnet-5-5",
+   "secondary": "default_rule"
+  },
+  {
+   "id": "squad-3688",
+   "lk_type": "extraction",
+   "primary": "claude-haiku-5-5",
+   "secondary": "default_rule"
+  },
+  {
+   "id": "squad-10859",
+   "lk_type": "extraction",
+   "primary": "claude-sonnet-5-5",
+   "secondary": "default_rule"
+  },
+  {
+   "id": "ifeval-318",
+   "lk_type": "short_generation",
+   "primary": "gpt-4o-mini",
+   "secondary": "gpt-4o-mini"
+  },
+  {
+   "id": "ifeval-90",
+   "lk_type": "short_generation",
+   "primary": "gpt-4o-mini",
+   "secondary": "gpt-4o-mini"
+  },
+  {
+   "id": "ifeval-32",
+   "lk_type": "short_generation",
+   "primary": "gpt-4o-mini",
+   "secondary": "gpt-4o-mini"
+  },
+  {
+   "id": "ifeval-537",
+   "lk_type": "short_generation",
+   "primary": "claude-haiku-5-5",
+   "secondary": "gpt-4o-mini"
+  },
+  {
+   "id": "ifeval-487",
+   "lk_type": "short_generation",
+   "primary": "gpt-4o-mini",
+   "secondary": "gpt-4o-mini"
+  },
+  {
+   "id": "ifeval-54",
+   "lk_type": "short_generation",
+   "primary": "deepseek-chat",
+   "secondary": "gpt-4o-mini"
+  },
+  {
+   "id": "ifeval-121",
+   "lk_type": "short_generation",
+   "primary": "gpt-4o-mini",
+   "secondary": "gpt-4o-mini"
+  },
+  {
+   "id": "ifeval-278",
+   "lk_type": "short_generation",
+   "primary": "gpt-4o-mini",
+   "secondary": "gpt-4o-mini"
+  },
+  {
+   "id": "ifeval-437",
+   "lk_type": "short_generation",
+   "primary": "gpt-4o-mini",
+   "secondary": "gpt-4o-mini"
+  },
+  {
+   "id": "ifeval-375",
+   "lk_type": "short_generation",
+   "primary": "gpt-4o-mini",
+   "secondary": "gpt-4o-mini"
+  },
+  {
+   "id": "ifeval-526",
+   "lk_type": "short_generation",
+   "primary": "deepseek-chat",
+   "secondary": "gpt-4o-mini"
+  },
+  {
+   "id": "ifeval-445",
+   "lk_type": "short_generation",
+   "primary": "deepseek-chat",
+   "secondary": "gpt-4o-mini"
+  },
+  {
+   "id": "ifeval-421",
+   "lk_type": "short_generation",
+   "primary": "claude-haiku-5-5",
+   "secondary": "gpt-4o-mini"
+  },
+  {
+   "id": "ifeval-182",
+   "lk_type": "short_generation",
+   "primary": "gpt-4o-mini",
+   "secondary": "gpt-4o-mini"
+  },
+  {
+   "id": "ifeval-490",
+   "lk_type": "short_generation",
+   "primary": "deepseek-chat",
+   "secondary": "gpt-4o-mini"
+  },
+  {
+   "id": "ifeval-459",
+   "lk_type": "short_generation",
+   "primary": "gpt-4o-mini",
+   "secondary": "gpt-4o-mini"
+  },
+  {
+   "id": "ifeval-275",
+   "lk_type": "short_generation",
+   "primary": "gpt-4o-mini",
+   "secondary": "gpt-4o-mini"
+  },
+  {
+   "id": "ifeval-183",
+   "lk_type": "short_generation",
+   "primary": "gpt-4o-mini",
+   "secondary": "gpt-4o-mini"
+  },
+  {
+   "id": "ifeval-57",
+   "lk_type": "short_generation",
+   "primary": "gpt-4o-mini",
+   "secondary": "gpt-4o-mini"
+  },
+  {
+   "id": "ifeval-507",
+   "lk_type": "short_generation",
+   "primary": "deepseek-chat",
+   "secondary": "gpt-4o-mini"
+  },
+  {
+   "id": "ifeval-132",
+   "lk_type": "short_generation",
+   "primary": "gpt-4o-mini",
+   "secondary": "gpt-4o-mini"
+  },
+  {
+   "id": "ifeval-291",
+   "lk_type": "short_generation",
+   "primary": "gpt-4o-mini",
+   "secondary": "gpt-4o-mini"
+  },
+  {
+   "id": "ifeval-405",
+   "lk_type": "short_generation",
+   "primary": "gpt-4o-mini",
+   "secondary": "gpt-4o-mini"
+  },
+  {
+   "id": "ifeval-484",
+   "lk_type": "short_generation",
+   "primary": "claude-haiku-5-5",
+   "secondary": "gpt-4o-mini"
+  },
+  {
+   "id": "ifeval-439",
+   "lk_type": "short_generation",
+   "primary": "gpt-4o-mini",
+   "secondary": "gpt-4o-mini"
+  },
+  {
+   "id": "ifeval-155",
+   "lk_type": "short_generation",
+   "primary": "gpt-4o-mini",
+   "secondary": "gpt-4o-mini"
+  },
+  {
+   "id": "ifeval-391",
+   "lk_type": "short_generation",
+   "primary": "gpt-4o-mini",
+   "secondary": "gpt-4o-mini"
+  },
+  {
+   "id": "ifeval-106",
+   "lk_type": "short_generation",
+   "primary": "claude-haiku-5-5",
+   "secondary": "gpt-4o-mini"
+  },
+  {
+   "id": "ifeval-110",
+   "lk_type": "short_generation",
+   "primary": "claude-haiku-5-5",
+   "secondary": "gpt-4o-mini"
+  },
+  {
+   "id": "ifeval-164",
+   "lk_type": "short_generation",
+   "primary": "gpt-4o-mini",
+   "secondary": "gpt-4o-mini"
+  },
+  {
+   "id": "ifeval-317",
+   "lk_type": "short_generation",
+   "primary": "gpt-4o-mini",
+   "secondary": "gpt-4o-mini"
+  },
+  {
+   "id": "ifeval-46",
+   "lk_type": "short_generation",
+   "primary": "gpt-4o-mini",
+   "secondary": "gpt-4o-mini"
+  },
+  {
+   "id": "ifeval-522",
+   "lk_type": "short_generation",
+   "primary": "deepseek-chat",
+   "secondary": "gpt-4o-mini"
+  },
+  {
+   "id": "ifeval-513",
+   "lk_type": "short_generation",
+   "primary": "gpt-4o-mini",
+   "secondary": "gpt-4o-mini"
+  },
+  {
+   "id": "ifeval-269",
+   "lk_type": "short_generation",
+   "primary": "claude-haiku-5-5",
+   "secondary": "gpt-4o-mini"
+  },
+  {
+   "id": "ifeval-196",
+   "lk_type": "short_generation",
+   "primary": "gpt-4o-mini",
+   "secondary": "gpt-4o-mini"
+  },
+  {
+   "id": "ifeval-247",
+   "lk_type": "short_generation",
+   "primary": "gpt-4o-mini",
+   "secondary": "gpt-4o-mini"
+  },
+  {
+   "id": "gsm-71",
+   "lk_type": "reasoning",
+   "primary": "claude-haiku-5-5",
+   "secondary": "default_rule"
+  },
+  {
+   "id": "gsm-1206",
+   "lk_type": "reasoning",
+   "primary": "claude-haiku-5-5",
+   "secondary": "default_rule"
+  },
+  {
+   "id": "gsm-908",
+   "lk_type": "reasoning",
+   "primary": "claude-haiku-5-5",
+   "secondary": "default_rule"
+  },
+  {
+   "id": "gsm-545",
+   "lk_type": "reasoning",
+   "primary": "claude-haiku-5-5",
+   "secondary": "default_rule"
+  },
+  {
+   "id": "gsm-1246",
+   "lk_type": "reasoning",
+   "primary": "claude-haiku-5-5",
+   "secondary": "default_rule"
+  },
+  {
+   "id": "gsm-536",
+   "lk_type": "reasoning",
+   "primary": "claude-haiku-5-5",
+   "secondary": "default_rule"
+  },
+  {
+   "id": "gsm-339",
+   "lk_type": "reasoning",
+   "primary": "claude-haiku-5-5",
+   "secondary": "default_rule"
+  },
+  {
+   "id": "gsm-917",
+   "lk_type": "reasoning",
+   "primary": "claude-haiku-5-5",
+   "secondary": "default_rule"
+  },
+  {
+   "id": "gsm-293",
+   "lk_type": "reasoning",
+   "primary": "claude-haiku-5-5",
+   "secondary": "default_rule"
+  },
+  {
+   "id": "gsm-19",
+   "lk_type": "reasoning",
+   "primary": "claude-haiku-5-5",
+   "secondary": "default_rule"
+  },
+  {
+   "id": "gsm-272",
+   "lk_type": "reasoning",
+   "primary": "default_rule",
+   "secondary": "default_rule"
+  },
+  {
+   "id": "gsm-210",
+   "lk_type": "reasoning",
+   "primary": "claude-haiku-5-5",
+   "secondary": "default_rule"
+  },
+  {
+   "id": "gsm-397",
+   "lk_type": "reasoning",
+   "primary": "default_rule",
+   "secondary": "default_rule"
+  },
+  {
+   "id": "gsm-78",
+   "lk_type": "reasoning",
+   "primary": "default_rule",
+   "secondary": "default_rule"
+  },
+  {
+   "id": "gsm-403",
+   "lk_type": "reasoning",
+   "primary": "default_rule",
+   "secondary": "default_rule"
+  },
+  {
+   "id": "gsm-348",
+   "lk_type": "reasoning",
+   "primary": "default_rule",
+   "secondary": "default_rule"
+  },
+  {
+   "id": "gsm-537",
+   "lk_type": "short_generation",
+   "primary": "claude-sonnet-5-5",
+   "secondary": "gpt-4o-mini"
+  },
+  {
+   "id": "gsm-205",
+   "lk_type": "reasoning",
+   "primary": "claude-sonnet-5-5",
+   "secondary": "default_rule"
+  },
+  {
+   "id": "gsm-299",
+   "lk_type": "reasoning",
+   "primary": "claude-haiku-5-5",
+   "secondary": "default_rule"
+  },
+  {
+   "id": "gsm-13",
+   "lk_type": "reasoning",
+   "primary": "claude-haiku-5-5",
+   "secondary": "default_rule"
+  },
+  {
+   "id": "gsm-1103",
+   "lk_type": "reasoning",
+   "primary": "claude-haiku-5-5",
+   "secondary": "default_rule"
+  },
+  {
+   "id": "gsm-895",
+   "lk_type": "reasoning",
+   "primary": "claude-haiku-5-5",
+   "secondary": "default_rule"
+  },
+  {
+   "id": "gsm-801",
+   "lk_type": "short_generation",
+   "primary": "claude-sonnet-5-5",
+   "secondary": "gpt-4o-mini"
+  },
+  {
+   "id": "gsm-965",
+   "lk_type": "reasoning",
+   "primary": "claude-haiku-5-5",
+   "secondary": "default_rule"
+  },
+  {
+   "id": "mmlu-7366",
+   "lk_type": "reasoning",
+   "primary": "default_rule",
+   "secondary": "default_rule"
+  },
+  {
+   "id": "mmlu-5525",
+   "lk_type": "reasoning",
+   "primary": "claude-haiku-5-5",
+   "secondary": "default_rule"
+  },
+  {
+   "id": "mmlu-9143",
+   "lk_type": "reasoning",
+   "primary": "claude-sonnet-5-5",
+   "secondary": "default_rule"
+  },
+  {
+   "id": "mmlu-6799",
+   "lk_type": "reasoning",
+   "primary": "claude-sonnet-5-5",
+   "secondary": "default_rule"
+  },
+  {
+   "id": "mmlu-1482",
+   "lk_type": "reasoning",
+   "primary": "claude-sonnet-5-5",
+   "secondary": "default_rule"
+  },
+  {
+   "id": "mmlu-7536",
+   "lk_type": "reasoning",
+   "primary": "default_rule",
+   "secondary": "default_rule"
+  },
+  {
+   "id": "mmlu-5493",
+   "lk_type": "reasoning",
+   "primary": "claude-haiku-5-5",
+   "secondary": "default_rule"
+  },
+  {
+   "id": "mmlu-2742",
+   "lk_type": "reasoning",
+   "primary": "claude-haiku-5-5",
+   "secondary": "default_rule"
+  },
+  {
+   "id": "mmlu-3798",
+   "lk_type": "reasoning",
+   "primary": "claude-sonnet-5-5",
+   "secondary": "default_rule"
+  },
+  {
+   "id": "mmlu-5899",
+   "lk_type": "reasoning",
+   "primary": "default_rule",
+   "secondary": "default_rule"
+  },
+  {
+   "id": "mmlu-4317",
+   "lk_type": "reasoning",
+   "primary": "claude-sonnet-5-5",
+   "secondary": "default_rule"
+  },
+  {
+   "id": "mmlu-5665",
+   "lk_type": "extraction",
+   "primary": "claude-haiku-5-5",
+   "secondary": "default_rule"
+  },
+  {
+   "id": "mmlu-6987",
+   "lk_type": "reasoning",
+   "primary": "claude-haiku-5-5",
+   "secondary": "default_rule"
+  },
+  {
+   "id": "mmlu-9868",
+   "lk_type": "reasoning",
+   "primary": "claude-sonnet-5-5",
+   "secondary": "default_rule"
+  },
+  {
+   "id": "mmlu-720",
+   "lk_type": "reasoning",
+   "primary": "claude-sonnet-5-5",
+   "secondary": "default_rule"
+  },
+  {
+   "id": "mmlu-701",
+   "lk_type": "reasoning",
+   "primary": "claude-sonnet-5-5",
+   "secondary": "default_rule"
+  },
+  {
+   "id": "mmlu-5279",
+   "lk_type": "reasoning",
+   "primary": "default_rule",
+   "secondary": "default_rule"
+  },
+  {
+   "id": "mmlu-8564",
+   "lk_type": "reasoning",
+   "primary": "claude-sonnet-5-5",
+   "secondary": "default_rule"
+  },
+  {
+   "id": "mmlu-1475",
+   "lk_type": "reasoning",
+   "primary": "claude-sonnet-5-5",
+   "secondary": "default_rule"
+  },
+  {
+   "id": "mmlu-9790",
+   "lk_type": "reasoning",
+   "primary": "claude-sonnet-5-5",
+   "secondary": "default_rule"
+  },
+  {
+   "id": "mmlu-792",
+   "lk_type": "reasoning",
+   "primary": "claude-sonnet-5-5",
+   "secondary": "default_rule"
+  },
+  {
+   "id": "mmlu-7620",
+   "lk_type": "reasoning",
+   "primary": "claude-haiku-5-5",
+   "secondary": "default_rule"
+  },
+  {
+   "id": "mmlu-3754",
+   "lk_type": "reasoning",
+   "primary": "claude-sonnet-5-5",
+   "secondary": "default_rule"
+  },
+  {
+   "id": "mmlu-11740",
+   "lk_type": "reasoning",
+   "primary": "claude-sonnet-5-5",
+   "secondary": "default_rule"
+  }
+ ],
+ "tasks": "tasks_public_fresh7.json",
+ "tasks_sha256": "86008ee7afe18ced812595af63a2e25733c218ec02c94347394604e3cf2a4b9c"
+}

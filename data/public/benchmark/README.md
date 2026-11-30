@@ -9,6 +9,7 @@ Built by `python build_public_tasks.py`, with a fixed seed. It stops if a datase
 | `tasks_public_fresh4.json` | The held-out exam: 300 tasks, built 25 Nov 2026 as the next unused batch (Banking77 96, SQuAD v2 84, IFEval 72, GSM8K 24, MMLU-Pro 24). Frozen before the hard-task tuning and run once; see [the plan](../../../docs/HELD_OUT_EXAM.md) |
 | `tasks_public_fresh5.json` | The Haiku-for-classification test: 300 tasks, built 25 Nov 2026 as the next unused batch (Banking77 96, SQuAD v2 84, IFEval 72, GSM8K 24, MMLU-Pro 24). Frozen before any run; see [the plan](../../../docs/HAIKU_CLASSIFICATION_TEST.md) |
 | `tasks_public_fresh6.json` | The Haiku-for-classification-only test: 300 tasks, built 25 Nov 2026 as the next unused batch (same shares). Frozen before any run; see [the plan](../../../docs/HAIKU_CLASSIFICATION_ONLY_TEST.md) |
+| `tasks_public_fresh7.json` | The Haiku-default test and the learned-router test: 265 tasks, built 29 Nov 2026 as the next unused batch (Banking77 96, SQuAD v2 84, GSM8K 24, MMLU-Pro 24, and the last 37 unused IFEval rows; IFEval is now used up). Frozen before any run; see [the Haiku-default plan](../../../docs/HAIKU_DEFAULT_TEST.md) and [the learned-router plan](../../../docs/LEARNED_ROUTER_TEST.md) |
 
 | Source | Used for | Licence on its dataset card | Credit |
 |---|---|---|---|
@@ -24,4 +25,4 @@ Prompts were reformatted to ask for a final `Answer:` line, and each task record
 
 Difficulty labels here are assigned per source, not per task. The router never sees them, because the benchmark runs with `--classify`.
 
-**Do not use `tasks_public_fresh4.json` to build the router's lookup.** `src/router/lookup_tasks.json` has no generator, and rebuilding it from every `tasks_public_fresh*.json` file would leak the held-out exam into the lookup. Keep fresh4 out. The same goes for `tasks_public_fresh5.json`: it is a frozen test set, so keep it out of the lookup too, and `tasks_public_fresh6.json` likewise.
+**Do not use `tasks_public_fresh4.json` to build the router's lookup.** `src/router/lookup_tasks.json` has no generator, and rebuilding it from every `tasks_public_fresh*.json` file would leak the held-out exam into the lookup. Keep fresh4 out. The same goes for `tasks_public_fresh5.json`: it is a frozen test set, so keep it out of the lookup too, and `tasks_public_fresh6.json` and `tasks_public_fresh7.json` likewise.

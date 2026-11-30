@@ -116,3 +116,5 @@ Built on 26 Nov 2026, with no paid call:
 - It is off by default. Reports from a run with it on get `haikucls` in their file name.
 
 One difference from the test: the test split tasks by the file's own labels, and this setting uses the type the router itself predicts (the free lookup). So the setting as built has only been checked offline with fake models (`tests/test_haiku_classification_option.py`). It has not had a paid run of its own.
+
+**Update, 30 Nov 2026:** the setting as built has since had a paid run of its own, and it was tested as a possible default on 265 other new tasks. It cost 34.6% of the default rule with a quality difference of -0.0075 (99% range -0.034 to +0.015), failed the rule fixed beforehand, and stays opt-in. See [`HAIKU_DEFAULT_TEST.md`](HAIKU_DEFAULT_TEST.md).
