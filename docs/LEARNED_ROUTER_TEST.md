@@ -108,7 +108,7 @@ What the numbers say, plainly:
 
 - The primary selector sits between the cheap single models and the default rule: about half the default rule's cost, about one point lower in quality, and the test cannot rule out a five-point loss.
 - The simple per-type table did almost as well as the fitted model (0.820 against 0.822) at just over half its cost. The fitting bought nothing measurable. That matches what the cross-validation showed and what the 2026 studies report.
-- On this file the default rule clearly earned its cost over the cheap single models: Haiku 5.5 and DeepSeek alone both scored 0.788 against its 0.833. That is the same picture as the held-out exam (`fresh4`) and the opposite of `fresh2`, where Haiku alone matched it.
+- On this file the default rule led the cheap single models by about 4.5 points: Haiku 5.5 and DeepSeek alone both scored 0.788 against its 0.833. The low end of the 99% range sits at zero in both cases (+0.000 to +0.093 and +0.000 to +0.094), so the lead is borderline, not clear. It points the same way as the held-out exam (`fresh4`) and the opposite way to `fresh2`, where Haiku alone matched it.
 - The default rule matched Opus 4.8 alone (0.833 against 0.832) at 16% of its cost. Sonnet 5.5 alone scored highest (0.853) at 47% of Opus's cost.
 - The oracle picked GPT-4o mini on 196 of 265 tasks. Most tasks are answered correctly by the cheapest model; nobody knows in advance which ones, and that is the whole difficulty.
 
