@@ -4,7 +4,11 @@
 
 **[Read the case study →](https://phillthereal.github.io/ai-workload-router/case-study.html)** (the benchmark story, with charts) · **[Do you even need a router? →](https://phillthereal.github.io/ai-workload-router/calculator.html)** (an interactive calculator that will tell you when the answer is no) · License: MIT
 
-A portfolio project that sends each LLM task to the cheapest model that can still do it well, and records what that cost and what it did to quality. On 300 public tasks with real API calls, the default rule cut cost by **86.4%** at **98.7%** of the quality of Claude Opus 4.8. With 99% certainty it saves at least 80.8% and keeps at least 95.1%, so it **meets the 95% quality target** ([report](data/benchmark_report_cross_vendor_classified_agree_consensus_lookup_public_fresh2.md)). The first version missed that target, at 84.1% saved and 91.8% quality ([report](data/benchmark_report_cross_vendor_classified_public.md)). On the 40-task hard set alone it kept 90.8% of quality, so it misses the bar on hard work ([report](data/benchmark_report_cross_vendor_classified_agree_consensus_lookup_public_hard.md)). It is a personal project and has not served any customer or company traffic.
+A portfolio project that sends each LLM task to the cheapest model that can still do it well, and records what that cost and what it did to quality. The cleanest number is from a held-out exam: on 300 public tasks that no rule was ever tuned on, with real API calls, the default rule was **86.9%** cheaper than sending everything to Claude Opus 4.8 and kept **98.5%** of its quality (run on 25 Nov 2026, [report](data/benchmark_report_cross_vendor_classified_agree_consensus_lookup_public_fresh4.md), [details](docs/HELD_OUT_EXAM.md)). The 95% quality bar is met on the average, but the low end of the 99% range is 93.9%, so I cannot say with 99% certainty that it passes. Two runs of the same rule on an older set of 300 tasks agree: 86.7% and 98.4% on 25 Nov ([report](data/benchmark_report_cross_vendor_classified_agree_consensus_lookup_public_fresh2.md)), and 86.4% and 98.7% on 5 Nov ([report](data/benchmark_report_cross_vendor_classified_agree_consensus_lookup_public_fresh2_20261105.md)). **But Opus is not the only alternative, and against a cheaper one the router does not win.** On those older 300 tasks, Claude Haiku 5.5 on its own cost $0.0396 and scored 0.867, while the router cost $0.2404 and scored 0.872. I cannot tell the two apart on quality (the 99% range of the difference is -0.038 to +0.048), and Haiku costs about a sixth as much. So on these tasks the router beats "everything to Opus" but not "everything to Haiku" ([comparison](docs/BASELINES.md)). **That did not repeat on the held-out exam tasks.** There, Haiku 5.5 alone scored 0.776 at $0.0424 and the router 0.833 at $0.2514, and the router was clearly ahead (99% range of the difference +0.013 to +0.101; run group `20261125T122431-113f9706`, [report](data/baseline_ladder_public_fresh4.md)). So the two task sets disagree, and I cannot claim either "the router beats Haiku" or "Haiku is enough" in general. It also still falls short on hard work: 90.9% of quality kept on the 24 hard tasks in the older 300, and 90.8% on a separate 40-task hard set, both below the bar. The first version missed the target, at 84.1% saved and 91.8% quality ([report](data/benchmark_report_cross_vendor_classified_public.md)). It is a personal project and has not served any customer or company traffic.
+
+![Scatter of cost against quality for the router and its baselines on 300 public tasks: Claude Haiku 5.5 alone costs about a sixth of the router and scores about the same, and the router sits on the no-skill line between Haiku and Sonnet. This is the older task set; on the held-out set the router beat Haiku.](docs/img/cost_quality_public_fresh2.svg)
+
+*Cost against quality on the same 300 tasks, for the router and each model alone. The router is no better than one cheap model; details in [`docs/BASELINES.md`](docs/BASELINES.md).*
 
 ## The problem
 
@@ -142,25 +146,71 @@ python redteam.py heuristic
 
 ## Measured results
 
-**The default rule: 300 public tasks, target met.** One real run ([report](data/benchmark_report_cross_vendor_classified_agree_consensus_lookup_public_fresh2.md)), compared with sending every task to Claude Opus 4.8. Ranges here are 99%, and the cost includes every discarded answer.
+**The default rule: 300 public tasks, run twice.** Both runs use the same 300 tasks and the same rule, and are compared with sending every task to Claude Opus 4.8. Ranges here are 99%, and the cost includes every discarded answer.
 
-| Tasks | Number | Cost cut [99% range] | Quality vs Opus [99% range] |
-|---|---|---|---|
-| All | 300 | **86.4%** [80.8, 90.7] | **98.7%** [95.1, 102.4] |
-| Reasoning | 48 | 84.1% [67.7, 92.4] | 97.8% [90.9, 100.0] |
-| Extraction | 84 | 87.5% [82.8, 91.4] | 98.7% [89.9, 108.3] |
-| Classification | 96 | 71.0% [59.2, 81.9] | 98.7% [90.9, 106.8] |
-| Short writing | 72 | 94.8% [87.8, 97.3] | 99.3% [94.3, 104.2] |
-| Hard | 24 | 80.0% [56.7, 92.9] | 95.2% [80.0, 100.0] |
-| Hard set, 40 tasks (separate run) | 40 | 83.5% [70.0, 93.8] | 90.8% [75.0, 105.7] |
+- **25 Nov 2026, final code** (run group `20261125T100819-172ebd73`, [report](data/benchmark_report_cross_vendor_classified_agree_consensus_lookup_public_fresh2.md)): 86.7% cheaper, 98.4% of the quality. The 95% bar is passed on the average, but the low end of the quality range is 94.2%, so I cannot say it passes with 99% certainty.
+- **5 Nov 2026, first run** (run group `20261105T192443-526ca924`, [report](data/benchmark_report_cross_vendor_classified_agree_consensus_lookup_public_fresh2_20261105.md)): 86.4% cheaper, 98.7% of the quality, low end 95.1%.
+
+| Tasks | Number | Cost cut, 25 Nov [99% range] | Quality vs Opus, 25 Nov [99% range] | Cost cut, 5 Nov [99% range] | Quality vs Opus, 5 Nov [99% range] |
+|---|---|---|---|---|---|
+| All | 300 | **86.7%** [81.4, 90.9] | **98.4%** [94.2, 102.6] | 86.4% [80.8, 90.7] | 98.7% [95.1, 102.4] |
+| Reasoning | 48 | 82.0% [65.0, 92.6] | 95.7% [83.3, 106.8] | 84.1% [67.7, 92.4] | 97.8% [90.9, 100.0] |
+| Extraction | 84 | 86.1% [81.1, 90.3] | 100.0% [91.9, 109.0] | 87.5% [82.8, 91.4] | 98.7% [89.9, 108.3] |
+| Classification | 96 | 73.2% [62.0, 83.5] | 101.3% [93.9, 109.6] | 71.0% [59.2, 81.9] | 98.7% [90.9, 106.8] |
+| Short writing | 72 | 94.9% [88.4, 97.3] | 95.1% [87.8, 101.9] | 94.8% [87.8, 97.3] | 99.3% [94.3, 104.2] |
+| Hard | 24 | 76.4% [50.8, 92.5] | 90.9% [68.2, 115.8] | 80.0% [56.7, 92.9] | 95.2% [80.0, 100.0] |
+| Hard set, 40 tasks (separate run) | 40 | 83.5% [70.0, 93.8] | 90.8% [75.0, 105.7] | | |
+
+**What got worse on the rerun, and what I know about why.**
+
+- On the 24 hard tasks, quality kept fell from 95.2% to 90.9%. That is below the 95% bar.
+- Reasoning slipped from 97.8% to 95.7%, and short writing from 99.3% to 95.1%.
+- 10 of the 300 tasks had an Opus answer cut off at the 1,024-token limit (6 of them also had a cut-off router answer). All 10 are short-writing tasks, and they hit the limit in the frontier arm as well, so the cap is not only a router problem. I have not checked how much of the short-writing drop it explains.
+- The overall cost cut and quality kept barely moved (86.4% to 86.7%, 98.7% to 98.4%). Classification and extraction did not get worse.
+- What I do not know: why. It is the same tasks and the same rule, but every model answered afresh. The difference could be ordinary run-to-run variation, or the providers changing their models, and one rerun cannot separate the two. Every 5 Nov figure does fall inside the matching 25 Nov range, but these ranges only cover which tasks I happened to pick. They do not cover a model answering differently on a second try, so that is not proof that nothing changed.
+- A stopped attempt: earlier on 25 Nov a run (`20261125T091407-21c5e8e3`) got through all 300 router answers but only 69 of the 300 frontier-only answers and wrote no report. The cause is not recorded. The full run above replayed those cached router answers.
+- The ranges in the 25 Nov columns come from [`experiments/rerun_ranges.py`](experiments/rerun_ranges.py), which I wrote afterwards. The script behind the 5 Nov columns is not in the repository and that run's database is not on disk, so those figures are quoted from the committed 5 Nov report and notes, not recomputed.
 
 On 24 Nov 2026 I ran the default rule on the 40-task public hard set on its own ([report](data/benchmark_report_cross_vendor_classified_agree_consensus_lookup_public_hard.md), run group `20261124T181625-fda70f0c`). It cut cost 83.5% but kept 90.8% of quality, below the 95% bar, so on hard work alone the rule does not meet the target. The cheap models agreed on 33 of 40 tasks, and that agreement was wrong often enough to lose the bar: agreement is not correctness. 4 answers (2 per arm, one task in both) hit the 1,024-token ceiling and scored 0. The run cost $0.29.
 
 - **How it routes.** A free nearest-match lookup picks the task type. Reasoning and extraction go to Haiku 5.5 and DeepSeek, and the DeepSeek answer is kept if they agree. If they differ on reasoning, GPT-4o mini votes, and Sonnet 5.5 decides when it sides with neither. Extraction skips the vote. Classification goes to GPT-4o mini and DeepSeek, then Opus if they differ. Short writing follows the rules table. If a provider failover makes both cheap answers come from the same model, that is not treated as agreement and the decider answers.
+- **Two opt-in switches, both off by default.** `run_benchmark.py --retry-truncated` asks a cut-off answer once more with a 4,096-token ceiling, in both arms. `run_benchmark.py --hard-vote` makes GPT-4o mini join the vote on reasoning tasks the lookup calls hard. Neither is the default, because neither earned it on the tests (see "Hard tasks" below and [`docs/HARD_TASK_RULE.md`](docs/HARD_TASK_RULE.md)).
+- **A third opt-in switch, also off by default: Haiku for classification.** `run_benchmark.py --haiku-classification` (or `default_policy(haiku_classification=True)` in Python) sends tasks the lookup types as classification to Haiku 5.5 alone, with no cross-check and no Opus. On one pre-registered test of 300 new public tasks it cost 38.6% of the default rule with quality +0.020 (99% range -0.007 to +0.050). That is one run on one kind of classification (Banking77), so it stays opt-in ([`docs/HAIKU_CLASSIFICATION_ONLY_TEST.md`](docs/HAIKU_CLASSIFICATION_ONLY_TEST.md)).
+- **`run_baselines.py` is for comparing the router with single models, a random pick and an oracle** on one task file ([`docs/BASELINES.md`](docs/BASELINES.md)). `--from-run-group GROUP` rebuilds its report from an earlier run in the run log, with no model call.
 - **Chain of Draft was tested and left out.** On 96 reasoning tasks it saved more (92.0% against 80.4%), but quality fell from 98.9% to 95.6%, and on 48 hard tasks to 90.5% ([test](experiments/cheap_tier_draft.py)).
-- **To repeat the run,** use `python run_benchmark.py --tasks data/public/benchmark/tasks_public_fresh2.json`. Use `--classic` for the hand-label setup behind the July report.
+- **To repeat the run,** use `python run_benchmark.py --tasks data/public/benchmark/tasks_public_fresh2.json` (the 25 Nov report overwrites the report file at that path, so keep a copy of the one you want to compare; the 5 Nov report is saved with a `_20261105` suffix). To rebuild the 25 Nov ranges from the run log, use `python experiments/rerun_ranges.py --run-group 20261125T100819-172ebd73`. Use `--classic` for the hand-label setup behind the July report.
 
-The benchmark rows below came from real API calls, and each links to its committed report. Row-level data for them is in [`data/bi/fact_runs.csv`](data/bi/fact_runs.csv). The confidence intervals are explained in [`docs/ANALYSIS.md`](docs/ANALYSIS.md).
+### Against single models, a random pick and an oracle
+
+This is the result that goes against the router. On the older 300 tasks I ran each model alone, with thinking off for Haiku 5.5 and Sonnet 5.5 (run groups `20261125T100819-172ebd73` for the router and Opus, `20261125T112519-7e7a0b1a` for the single models; full write-up in [`docs/BASELINES.md`](docs/BASELINES.md)). Haiku 5.5 alone matches the router's quality at about a sixth of its cost. The router also cannot be told apart from a no-skill coin toss between Haiku and Sonnet at the same cost (+0.001, 99% range -0.038 to +0.039). It clearly beats only GPT-4o mini and DeepSeek Chat. An oracle that picks the best model after the fact scores higher at under a third of the router's cost, so the five models together hold more skill than the router finds. Against all-Opus the router saves about 87%. Against the best cheap single model it does not pay for itself on these tasks.
+
+| Arm | Cost | Mean quality | Quality kept vs Opus |
+|---|---:|---:|---:|
+| Haiku 5.5 alone | $0.0396 | 0.867 | 97.9% |
+| GPT-4o mini alone | $0.0310 | 0.792 | 89.5% |
+| DeepSeek Chat alone | $0.0687 | 0.819 | 92.4% |
+| Sonnet 5.5 alone | $0.8690 | 0.882 | 99.5% |
+| Opus 4.8 alone | $1.8119 | 0.886 | 100.0% |
+| **Router** | **$0.2404** | **0.872** | **98.4%** |
+| Random pick of the five | $0.5640 | 0.849 | 95.9% |
+| Oracle, cheapest model that matches Opus | $0.0684 | 0.921 | 103.9% |
+| Oracle, best answer any model gave | $0.0717 | 0.951 | 107.4% |
+
+One run per arm, 1,024-token output limit for all, list prices. Part of the oracle's lead is luck, since it collects every lucky hit.
+
+### Held-out exam
+
+I froze a new 300-task file (`tasks_public_fresh4.json`) before any run on it, with no rule ever tuned or chosen on it, and ran the default rule once ([plan and result](docs/HELD_OUT_EXAM.md), [report](data/benchmark_report_cross_vendor_classified_agree_consensus_lookup_public_fresh4.md)). Result: 86.9% cheaper [82.2, 90.5], 98.5% of Opus quality [93.9, 103.2], 99% ranges. The bar is met on the average, not with 99% certainty. Classification was the weakest group (97.1% kept, 66.5% cheaper). The 24 hard tasks kept 95.5% [81.0, 100.0], too few to settle anything. The run stopped once on its spend cap and was restarted from cached answers (run group `20261125T115927-4ae66304`; first attempt `20261125T114359-b93d9c84`), so no answer was chosen between attempts. This exam had no single-model arms, so it says nothing about the Haiku finding above. An exploratory arm with both switches on (run group `20261125T120300-4ac70616`) gave 87.6% [82.9, 91.1] and 98.2% [93.7, 102.8], and is not the headline.
+
+### Hard tasks: two options tested, neither adopted
+
+The default rule keeps the cheap answer when Haiku and DeepSeek agree, and that is wrong often enough on hard tasks to miss the bar. I looked offline for a free signal that separates right from wrong agreement and found none: on the tuning data only 3 of 122 agreements were wrong, and Opus was wrong on the same 3 ([`docs/HARD_TASK_RULE.md`](docs/HARD_TASK_RULE.md)). That is a null result. I then built two switches, `--retry-truncated` and `--hard-vote`, and tried them on the 40-task hard set. None of three runs met the 95% bar: 92.1% (default, run group `20261125T112819-22fb023a`), 89.7% (with retry, `20261125T112840-8d981be2`) and 92.3% (retry and vote, `20261125T113027-522b9f94`) of quality kept. On the held-out set the vote changed no score. Both switches stay off. The hard set had been used when the rule was picked, so those three runs were not on untouched data.
+
+### Against the newest Opus
+
+Claude Opus 5.5 cannot run without thinking, so the comparison is not like-for-like ([`docs/CURRENT_FRONTIER.md`](docs/CURRENT_FRONTIER.md), run group `20261125T115253-edfcede0`). As it comes, it cost $3.2893 on the 300 tasks against $1.8119 for Opus 4.8, and scored 0.909 against 0.886. Against it the router is 92.7% cheaper [89.5, 95.1] and keeps 95.9% of the quality [90.9, 101.0]. The saving is bigger only because this Opus is dearer. The quality bar is met on the average but the low end is 90.9%.
+
+The older benchmark rows below came from real API calls, and each links to its committed report. Row-level data for them is in [`data/bi/fact_runs.csv`](data/bi/fact_runs.csv). The confidence intervals are explained in [`docs/ANALYSIS.md`](docs/ANALYSIS.md).
 
 **The first public test: 300 public tasks, target missed.** The tasks, the plan and the target were [fixed before any paid call](docs/BENCHMARK_PLAN.md). Both runs use the three-vendor roster and a real classifier, and are compared with sending every task to Claude Opus 4.8.
 
@@ -243,21 +293,28 @@ None of the following is evidence of anything. It exists so the project runs for
 
 **What the default rule has not proven.**
 
-- **Quality on hard tasks alone.** The 24 hard tasks reached 95.2%, but the worst end of the range is 80.0%. Reasoning and extraction on their own also fall below 95% at the worst end of this run. The groups are small. The separate 40-task hard-set run confirmed the gap: 90.8% of quality.
-- **It is not a brand-new test.** The rule was picked on other tasks, but these 300 had already been used to confirm it. On the 40-task hard set it was run on 24 Nov 2026 and missed the quality bar (90.8%); see Measured results.
+- **Against the best cheap single model the answer depends on the task set.** On the older 300 tasks it did not beat Haiku 5.5 alone; on the 300 held-out tasks it did (0.833 against 0.776, range of the difference +0.013 to +0.101). Two sets, two answers, one run each. The older-set detail: Haiku 5.5 alone scored 0.867 at $0.0396; the router scored 0.872 at $0.2404, and the two cannot be told apart. The router is also not distinguishable from a no-skill coin toss between two models at the same cost ([`docs/BASELINES.md`](docs/BASELINES.md)). Its real result is the saving against all-Opus, which is the baseline I chose.
+- **No evidence yet that it would win on other workloads.** Every comparison is on public benchmark tasks. A different mix, or a different price gap, could give a different answer, in either direction.
+- **There is a large gap to an oracle.** Picking the best model after the fact costs under a third of the router and scores higher (0.951 against 0.872). The router does not yet know, before answering, which cheap model will get a task right. Part of that gap is luck that an oracle collects, so it is a ceiling, not a target.
+- **Hard tasks are still below the bar, and I found no signal to fix it.** On the 40-task hard set none of three runs reached 95% quality kept (92.1%, 89.7%, 92.3%). The 24 hard tasks inside the 300 kept 90.9% on the 25 Nov rerun. The offline search for a free signal was a null result, and the two switches I built did not help ([`docs/HARD_TASK_RULE.md`](docs/HARD_TASK_RULE.md)). The 24 hard tasks in the held-out exam kept 95.5%, but the range is 81.0 to 100.0.
+- **The pass bar holds on averages, not at the low end.** Every 99% quality range in this wave dips below 95%: 94.2% (25 Nov rerun), 93.9% (held-out exam), 93.7% (held-out exploratory arm) and 90.9% against Opus 5.5. Only the 5 Nov run had a low end above it (95.1%). So I cannot say with 99% certainty that the rule clears the bar.
+- **Test sets were not untouched before the published runs.** The hard set was used when the rule was picked, and the older 300 tasks (`tasks_public_fresh2.json`) were looked at before R15, though by the scripts' own labels not used to choose the rule (the exact wording is in [`docs/HARD_TASK_RULE.md`](docs/HARD_TASK_RULE.md)). The held-out exam is the only clean test, and I ran it once. It did not include single-model arms.
+- **One run per arm.** The 99% ranges cover which tasks I picked, not a model answering differently on a second try. The rerun already differed from the first run on hard tasks, and I do not know why.
+- **The judge is the softest score.** Short writing is scored by Claude Opus 4.8, which may favour its own style. See "The benchmark is small" below.
+- **The Opus 5.5 comparison is not like-for-like.** That model cannot run without thinking, so its arm thinks, has an 8,192-token ceiling and costs more ([`docs/CURRENT_FRONTIER.md`](docs/CURRENT_FRONTIER.md)).
 - **Agreement is checked on a final `Answer:` line.** On a reasoning or extraction prompt without one, the router now adds an instruction asking the cheap models to end with that line, then runs the agreement check. The live effect of this is unmeasured: no paid re-run was done. Free-form answers may agree less often, so more of these prompts may end at Sonnet 5.5.
-- **By default the lookup has only seen benchmark tasks.** It knows four task types, and it rates almost all writing as medium, so hard writing goes to DeepSeek rather than Opus. The server can opt in to adding live requests that were rated good through `/v1/feedback` or by a judge (`--lookup-from-log`); what that does to real traffic is unmeasured.
+- **By default the lookup has only seen benchmark tasks.** It knows four task types, and it rates almost all writing as medium, so hard writing goes to DeepSeek rather than Opus. The server can opt in to adding live requests that were rated good through `/v1/feedback` or by a judge (`--lookup-from-log`); what that does to real traffic is unmeasured, and the rebuild itself (it needs 50 rated rows) has not been seen working live.
 
-**The newest parts are untested with real models.**
+**The newest parts have barely been tested with real models.** A small live smoke test on 25 Nov 2026 cost $0.0125 in total ([`docs/LIVE_SMOKE.md`](docs/LIVE_SMOKE.md)). It shows that some paths run, not how good they are.
 
 - The web app and RAG demo have only been run in free demo mode. **No real paid call has gone through either of them.** Paid mode is covered by stubbed tests only.
 - Quality scores in the web app are simulated in demo mode. In paid mode they would be a model's estimate with no answer key, from a model other than the one that answered where possible, and labelled `self-check` when no other model is available. They are not the benchmark's score.
 - RAG retrieval is 10/13 first place and 12/13 in the top 4 on a small set I wrote after reading the pages, so its wording matches the documents. On 66 reworded questions from random pages it falls to 27/66 and 44/66, so expect real users to get the wrong passages often. I wrote both sets, and a page that also answers a question but was not listed counts as a miss.
 - **RAG answer quality has not been measured.**
-- **Shadow mode's saving is an estimate.** It prices the router's best case at list prices on the frontier answer's token counts, and no real request has gone through shadow mode yet.
-- `awr bench` (bring your own workload) has only been run in mock mode. Its live path is covered by stubbed tests only; no paid run has been made with it.
+- **Shadow mode's saving is an estimate.** It prices the router's best case at list prices on the frontier answer's token counts. Three real requests have gone through it (the smoke test), which shows it runs and nothing about the real saving.
+- **`awr bench` (bring your own workload) was tested live on 4 rows only**, on 25 Nov 2026 for $0.0060. With 4 rows it gave no verdict and its ranges mean nothing. Everything else about it is covered by mock runs and stubbed tests.
 - **The OpenAI-compatible server routes a conversation on its last turns.** The task type and difficulty are decided on the last user message plus up to 2 earlier messages (`ROUTE_WINDOW_MESSAGES`); the model still gets the whole conversation. This was checked only with the offline mock, and what the window does to routing quality is not measured. With `--lookup-from-log`, the run log keeps the whole conversation while the label was decided on the last turns, so a lookup rebuilt from multi-turn rows learns from a different text than it is later asked about; this is not fixed.
-- **The server's `stream=true` is buffered.** The default rule compares two full cheap answers before it chooses, so the server sends the finished answer in streaming chunks afterwards. Streaming clients work, but the first token comes no sooner. Checked only with the offline mock.
+- **The server's `stream=true` is buffered.** The default rule compares two full cheap answers before it chooses, so the server sends the finished answer in streaming chunks afterwards. Streaming clients work, but the first token comes no sooner. Confirmed live with curl on 2 requests; the OpenAI Python SDK path has not been tried (the SDK is not installed here).
 
 **Degraded routing is now flagged.** Every result carries `degraded: true` when the LLM classifier fell back to the keyword heuristic or a provider failover happened, and all three entry points (`/route`, the OpenAI-compatible server's `x_router`, the MCP paid result) pass it on, so a caller can tell the routing was not what the policy intended; the web app then shows no quality score. This and 13 other design problems are listed in [PR #2](https://github.com/phillthereal/ai-workload-router/pull/2). Two more affect cost: failed calls are not costed, and the HTTP server's daily budget can overshoot under concurrent requests.
 
@@ -279,12 +336,14 @@ None of the following is evidence of anything. It exists so the project runs for
 
 ## What I'd do next
 
-1. **Run one small, capped real call** through the web app and the RAG `--paid` path, so the paid paths have been proven once. It would cost cents, and it was deliberately left out of this round.
-2. **Stop the classifier falling back silently** on the opt-in classifier path. Today a downgrade is flagged in the result (`degraded`), not prevented.
-3. **Improve RAG retrieval and measure answer quality:** look at why reworded questions miss, write answers in advance, and add a "not found" threshold.
-4. **Count the cost of failed calls** and reserve the worst case before each call, so reported spend matches what a provider bills.
-5. **Grow the eval:** more tasks from one real workload, human scores against the judges.
-6. **For real users:** add authentication, per-client limits, and a spend store that works across machines (today's `data/spend.db` is shared only on one machine).
+1. **Find a signal that beats Haiku alone, or simplify.** Either find a way to tell, before answering, which cheap model will get a task right (the oracle gap says that skill exists), or drop the router's default to one cheap model with escalation to a stronger one. I have not tried either, and I do not know which would hold up.
+2. **Run one small, capped real call** through the web app and the RAG `--paid` path, so those paid paths have been proven once. It would cost cents, and it was deliberately left out of this round.
+3. **See the live lookup rebuild work** (50 rated rows) and stream through the OpenAI SDK, the two live paths the smoke test did not reach.
+4. **Stop the classifier falling back silently** on the opt-in classifier path. Today a downgrade is flagged in the result (`degraded`), not prevented.
+5. **Improve RAG retrieval and measure answer quality:** look at why reworded questions miss, write answers in advance, and add a "not found" threshold.
+6. **Count the cost of failed calls** and reserve the worst case before each call, so reported spend matches what a provider bills.
+7. **Grow the eval:** more tasks from one real workload, more hard tasks with known answers, human scores against the judges.
+8. **For real users:** add authentication, per-client limits, and a spend store that works across machines (today's `data/spend.db` is shared only on one machine).
 
 ## Other ways to use it
 
@@ -324,3 +383,4 @@ AWR_FORCE_MOCK=1 python serve.py --port 8787
 - [`docs/IMPROVEMENT_ROUND_2026-10.md`](docs/IMPROVEMENT_ROUND_2026-10.md): six ideas tested against a bar set in advance, most of which failed.
 - [`docs/DOCKER.md`](docs/DOCKER.md): every environment variable and the Docker limits.
 - [`docs/DESIGN_DECISIONS.md`](docs/DESIGN_DECISIONS.md): the design trade-offs, what was rejected, and what would change if real users depended on it.
+- Wave 4, the hard questions: [`docs/BASELINES.md`](docs/BASELINES.md) (the router against single models, a random pick and an oracle), [`docs/HARD_TASK_RULE.md`](docs/HARD_TASK_RULE.md) (hard tasks: a null result and two opt-in switches), [`docs/HELD_OUT_EXAM.md`](docs/HELD_OUT_EXAM.md) (the held-out exam), [`docs/CURRENT_FRONTIER.md`](docs/CURRENT_FRONTIER.md) (against Opus 5.5) and [`docs/LIVE_SMOKE.md`](docs/LIVE_SMOKE.md) (a small live test of shadow mode, streaming and `awr bench`).

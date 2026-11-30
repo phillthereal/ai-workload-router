@@ -63,7 +63,7 @@ Mean list cost per answer on these tasks (saved token counts): Haiku + DeepSeek 
 
 Recommendation: run the $0.02 retry check, implement the retry (item 1), and leave the agreement rule as it is until there are more hard tasks with known answers. Say plainly that the hard-set bar may not be met by any free signal.
 
-## Phase 2 decisions (orchestrator, 25 Nov 2026)
+## Phase 2 decisions (25 Nov 2026)
 
 Phase 1 was accepted as a null finding. The default rule stays exactly as it is. Two options were built, both off by default everywhere:
 
