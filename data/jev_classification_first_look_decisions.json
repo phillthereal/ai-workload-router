@@ -1,0 +1,770 @@
+{
+ "b77-1002": {
+  "choice": "top_up_reverted",
+  "cost_usd": 9.2358e-05,
+  "input_tokens": 2199,
+  "model": "jev-1.14.0",
+  "p": 0.97,
+  "rulebook": "1954094fbc23"
+ },
+ "b77-1069": {
+  "choice": "balance_not_updated_after_cheque_or_cash_deposit",
+  "cost_usd": 9.2484e-05,
+  "input_tokens": 2202,
+  "model": "jev-1.14.0",
+  "p": 0.99,
+  "rulebook": "1954094fbc23"
+ },
+ "b77-1075": {
+  "choice": "balance_not_updated_after_cheque_or_cash_deposit",
+  "cost_usd": 9.3576e-05,
+  "input_tokens": 2228,
+  "model": "jev-1.14.0",
+  "p": 0.99,
+  "rulebook": "1954094fbc23"
+ },
+ "b77-109": {
+  "choice": "exchange_rate",
+  "cost_usd": 9.2106e-05,
+  "input_tokens": 2193,
+  "model": "jev-1.14.0",
+  "p": 1.0,
+  "rulebook": "1954094fbc23"
+ },
+ "b77-1092": {
+  "choice": "compromised_card",
+  "cost_usd": 9.3534e-05,
+  "input_tokens": 2227,
+  "model": "jev-1.14.0",
+  "p": 0.63,
+  "rulebook": "1954094fbc23"
+ },
+ "b77-1105": {
+  "choice": "card_payment_not_recognised",
+  "cost_usd": 9.3114e-05,
+  "input_tokens": 2217,
+  "model": "jev-1.14.0",
+  "p": 0.77,
+  "rulebook": "1954094fbc23"
+ },
+ "b77-1111": {
+  "choice": "card_payment_not_recognised",
+  "cost_usd": 9.282000000000001e-05,
+  "input_tokens": 2210,
+  "model": "jev-1.14.0",
+  "p": 0.99,
+  "rulebook": "1954094fbc23"
+ },
+ "b77-1124": {
+  "choice": "edit_personal_details",
+  "cost_usd": 9.219e-05,
+  "input_tokens": 2195,
+  "model": "jev-1.14.0",
+  "p": 1.0,
+  "rulebook": "1954094fbc23"
+ },
+ "b77-1190": {
+  "choice": "why_verify_identity",
+  "cost_usd": 9.223200000000001e-05,
+  "input_tokens": 2196,
+  "model": "jev-1.14.0",
+  "p": 0.99,
+  "rulebook": "1954094fbc23"
+ },
+ "b77-1207": {
+  "choice": "unable_to_verify_identity",
+  "cost_usd": 9.219e-05,
+  "input_tokens": 2195,
+  "model": "jev-1.14.0",
+  "p": 0.93,
+  "rulebook": "1954094fbc23"
+ },
+ "b77-1218": {
+  "choice": "unable_to_verify_identity",
+  "cost_usd": 9.214800000000001e-05,
+  "input_tokens": 2194,
+  "model": "jev-1.14.0",
+  "p": 0.98,
+  "rulebook": "1954094fbc23"
+ },
+ "b77-1323": {
+  "choice": "topping_up_by_card",
+  "cost_usd": 9.240000000000001e-05,
+  "input_tokens": 2200,
+  "model": "jev-1.14.0",
+  "p": 0.68,
+  "rulebook": "1954094fbc23"
+ },
+ "b77-1385": {
+  "choice": "disposable_card_limits",
+  "cost_usd": 9.240000000000001e-05,
+  "input_tokens": 2200,
+  "model": "jev-1.14.0",
+  "p": 1.0,
+  "rulebook": "1954094fbc23"
+ },
+ "b77-1395": {
+  "choice": "disposable_card_limits",
+  "cost_usd": 9.2358e-05,
+  "input_tokens": 2199,
+  "model": "jev-1.14.0",
+  "p": 1.0,
+  "rulebook": "1954094fbc23"
+ },
+ "b77-1398": {
+  "choice": "disposable_card_limits",
+  "cost_usd": 9.2316e-05,
+  "input_tokens": 2198,
+  "model": "jev-1.14.0",
+  "p": 1.0,
+  "rulebook": "1954094fbc23"
+ },
+ "b77-1423": {
+  "choice": "compromised_card",
+  "cost_usd": 9.252600000000002e-05,
+  "input_tokens": 2203,
+  "model": "jev-1.14.0",
+  "p": 1.0,
+  "rulebook": "1954094fbc23"
+ },
+ "b77-1439": {
+  "choice": "compromised_card",
+  "cost_usd": 9.227400000000002e-05,
+  "input_tokens": 2197,
+  "model": "jev-1.14.0",
+  "p": 1.0,
+  "rulebook": "1954094fbc23"
+ },
+ "b77-1450": {
+  "choice": "atm_support",
+  "cost_usd": 9.214800000000001e-05,
+  "input_tokens": 2194,
+  "model": "jev-1.14.0",
+  "p": 1.0,
+  "rulebook": "1954094fbc23"
+ },
+ "b77-1452": {
+  "choice": "atm_support",
+  "cost_usd": 9.219e-05,
+  "input_tokens": 2195,
+  "model": "jev-1.14.0",
+  "p": 1.0,
+  "rulebook": "1954094fbc23"
+ },
+ "b77-1482": {
+  "choice": "direct_debit_payment_not_recognised",
+  "cost_usd": 9.223200000000001e-05,
+  "input_tokens": 2196,
+  "model": "jev-1.14.0",
+  "p": 1.0,
+  "rulebook": "1954094fbc23"
+ },
+ "b77-1550": {
+  "choice": "passcode_forgotten",
+  "cost_usd": 9.219e-05,
+  "input_tokens": 2195,
+  "model": "jev-1.14.0",
+  "p": 1.0,
+  "rulebook": "1954094fbc23"
+ },
+ "b77-1556": {
+  "choice": "passcode_forgotten",
+  "cost_usd": 9.214800000000001e-05,
+  "input_tokens": 2194,
+  "model": "jev-1.14.0",
+  "p": 0.74,
+  "rulebook": "1954094fbc23"
+ },
+ "b77-1572": {
+  "choice": "declined_cash_withdrawal",
+  "cost_usd": 9.2568e-05,
+  "input_tokens": 2204,
+  "model": "jev-1.14.0",
+  "p": 1.0,
+  "rulebook": "1954094fbc23"
+ },
+ "b77-1576": {
+  "choice": "declined_cash_withdrawal",
+  "cost_usd": 9.227400000000002e-05,
+  "input_tokens": 2197,
+  "model": "jev-1.14.0",
+  "p": 1.0,
+  "rulebook": "1954094fbc23"
+ },
+ "b77-1596": {
+  "choice": "declined_cash_withdrawal",
+  "cost_usd": 9.223200000000001e-05,
+  "input_tokens": 2196,
+  "model": "jev-1.14.0",
+  "p": 1.0,
+  "rulebook": "1954094fbc23"
+ },
+ "b77-1608": {
+  "choice": "pending_card_payment",
+  "cost_usd": 9.219e-05,
+  "input_tokens": 2195,
+  "model": "jev-1.14.0",
+  "p": 0.96,
+  "rulebook": "1954094fbc23"
+ },
+ "b77-1623": {
+  "choice": "pending_card_payment",
+  "cost_usd": 9.2064e-05,
+  "input_tokens": 2192,
+  "model": "jev-1.14.0",
+  "p": 0.81,
+  "rulebook": "1954094fbc23"
+ },
+ "b77-1637": {
+  "choice": "pending_card_payment",
+  "cost_usd": 9.324000000000001e-05,
+  "input_tokens": 2220,
+  "model": "jev-1.14.0",
+  "p": 1.0,
+  "rulebook": "1954094fbc23"
+ },
+ "b77-17": {
+  "choice": "card_arrival",
+  "cost_usd": 9.219e-05,
+  "input_tokens": 2195,
+  "model": "jev-1.14.0",
+  "p": 0.97,
+  "rulebook": "1954094fbc23"
+ },
+ "b77-171": {
+  "choice": "extra_charge_on_statement",
+  "cost_usd": 9.2484e-05,
+  "input_tokens": 2202,
+  "model": "jev-1.14.0",
+  "p": 0.87,
+  "rulebook": "1954094fbc23"
+ },
+ "b77-1723": {
+  "choice": "declined_transfer",
+  "cost_usd": 9.2064e-05,
+  "input_tokens": 2192,
+  "model": "jev-1.14.0",
+  "p": 0.99,
+  "rulebook": "1954094fbc23"
+ },
+ "b77-1725": {
+  "choice": "declined_card_payment",
+  "cost_usd": 9.3702e-05,
+  "input_tokens": 2231,
+  "model": "jev-1.14.0",
+  "p": 0.65,
+  "rulebook": "1954094fbc23"
+ },
+ "b77-176": {
+  "choice": "extra_charge_on_statement",
+  "cost_usd": 9.240000000000001e-05,
+  "input_tokens": 2200,
+  "model": "jev-1.14.0",
+  "p": 1.0,
+  "rulebook": "1954094fbc23"
+ },
+ "b77-1789": {
+  "choice": "Refund_not_showing_up",
+  "cost_usd": 9.2358e-05,
+  "input_tokens": 2199,
+  "model": "jev-1.14.0",
+  "p": 1.0,
+  "rulebook": "1954094fbc23"
+ },
+ "b77-1807": {
+  "choice": "declined_card_payment",
+  "cost_usd": 9.198000000000001e-05,
+  "input_tokens": 2190,
+  "model": "jev-1.14.0",
+  "p": 1.0,
+  "rulebook": "1954094fbc23"
+ },
+ "b77-1829": {
+  "choice": "declined_card_payment",
+  "cost_usd": 9.227400000000002e-05,
+  "input_tokens": 2197,
+  "model": "jev-1.14.0",
+  "p": 1.0,
+  "rulebook": "1954094fbc23"
+ },
+ "b77-1874": {
+  "choice": "pending_transfer",
+  "cost_usd": 9.219e-05,
+  "input_tokens": 2195,
+  "model": "jev-1.14.0",
+  "p": 0.65,
+  "rulebook": "1954094fbc23"
+ },
+ "b77-1907": {
+  "choice": "terminate_account",
+  "cost_usd": 9.2064e-05,
+  "input_tokens": 2192,
+  "model": "jev-1.14.0",
+  "p": 1.0,
+  "rulebook": "1954094fbc23"
+ },
+ "b77-1991": {
+  "choice": "transaction_charged_twice",
+  "cost_usd": 9.2022e-05,
+  "input_tokens": 2191,
+  "model": "jev-1.14.0",
+  "p": 1.0,
+  "rulebook": "1954094fbc23"
+ },
+ "b77-200": {
+  "choice": "pending_cash_withdrawal",
+  "cost_usd": 9.2316e-05,
+  "input_tokens": 2198,
+  "model": "jev-1.14.0",
+  "p": 0.99,
+  "rulebook": "1954094fbc23"
+ },
+ "b77-2157": {
+  "choice": "change_pin",
+  "cost_usd": 9.240000000000001e-05,
+  "input_tokens": 2200,
+  "model": "jev-1.14.0",
+  "p": 1.0,
+  "rulebook": "1954094fbc23"
+ },
+ "b77-2164": {
+  "choice": "declined_transfer",
+  "cost_usd": 9.2064e-05,
+  "input_tokens": 2192,
+  "model": "jev-1.14.0",
+  "p": 0.87,
+  "rulebook": "1954094fbc23"
+ },
+ "b77-2288": {
+  "choice": "failed_transfer",
+  "cost_usd": 9.219e-05,
+  "input_tokens": 2195,
+  "model": "jev-1.14.0",
+  "p": 0.91,
+  "rulebook": "1954094fbc23"
+ },
+ "b77-2299": {
+  "choice": "failed_transfer",
+  "cost_usd": 9.2106e-05,
+  "input_tokens": 2193,
+  "model": "jev-1.14.0",
+  "p": 0.97,
+  "rulebook": "1954094fbc23"
+ },
+ "b77-2306": {
+  "choice": "failed_transfer",
+  "cost_usd": 9.378600000000001e-05,
+  "input_tokens": 2233,
+  "model": "jev-1.14.0",
+  "p": 0.72,
+  "rulebook": "1954094fbc23"
+ },
+ "b77-2329": {
+  "choice": "transfer_into_account",
+  "cost_usd": 9.2358e-05,
+  "input_tokens": 2199,
+  "model": "jev-1.14.0",
+  "p": 0.91,
+  "rulebook": "1954094fbc23"
+ },
+ "b77-2407": {
+  "choice": "getting_spare_card",
+  "cost_usd": 9.227400000000002e-05,
+  "input_tokens": 2197,
+  "model": "jev-1.14.0",
+  "p": 0.96,
+  "rulebook": "1954094fbc23"
+ },
+ "b77-2462": {
+  "choice": "top_up_by_cash_or_cheque",
+  "cost_usd": 9.227400000000002e-05,
+  "input_tokens": 2197,
+  "model": "jev-1.14.0",
+  "p": 1.0,
+  "rulebook": "1954094fbc23"
+ },
+ "b77-2469": {
+  "choice": "card_acceptance",
+  "cost_usd": 9.227400000000002e-05,
+  "input_tokens": 2197,
+  "model": "jev-1.14.0",
+  "p": 0.4,
+  "rulebook": "1954094fbc23"
+ },
+ "b77-247": {
+  "choice": "fiat_currency_support",
+  "cost_usd": 9.219e-05,
+  "input_tokens": 2195,
+  "model": "jev-1.14.0",
+  "p": 0.93,
+  "rulebook": "1954094fbc23"
+ },
+ "b77-2527": {
+  "choice": "virtual_card_not_working",
+  "cost_usd": 9.223200000000001e-05,
+  "input_tokens": 2196,
+  "model": "jev-1.14.0",
+  "p": 1.0,
+  "rulebook": "1954094fbc23"
+ },
+ "b77-2552": {
+  "choice": "virtual_card_not_working",
+  "cost_usd": 9.223200000000001e-05,
+  "input_tokens": 2196,
+  "model": "jev-1.14.0",
+  "p": 0.98,
+  "rulebook": "1954094fbc23"
+ },
+ "b77-2573": {
+  "choice": "wrong_exchange_rate_for_cash_withdrawal",
+  "cost_usd": 9.2358e-05,
+  "input_tokens": 2199,
+  "model": "jev-1.14.0",
+  "p": 0.95,
+  "rulebook": "1954094fbc23"
+ },
+ "b77-26": {
+  "choice": "card_arrival",
+  "cost_usd": 9.2568e-05,
+  "input_tokens": 2204,
+  "model": "jev-1.14.0",
+  "p": 0.99,
+  "rulebook": "1954094fbc23"
+ },
+ "b77-2627": {
+  "choice": "get_disposable_virtual_card",
+  "cost_usd": 9.223200000000001e-05,
+  "input_tokens": 2196,
+  "model": "jev-1.14.0",
+  "p": 1.0,
+  "rulebook": "1954094fbc23"
+ },
+ "b77-2676": {
+  "choice": "top_up_failed",
+  "cost_usd": 9.2316e-05,
+  "input_tokens": 2198,
+  "model": "jev-1.14.0",
+  "p": 0.65,
+  "rulebook": "1954094fbc23"
+ },
+ "b77-2694": {
+  "choice": "pending_transfer",
+  "cost_usd": 9.2484e-05,
+  "input_tokens": 2202,
+  "model": "jev-1.14.0",
+  "p": 0.92,
+  "rulebook": "1954094fbc23"
+ },
+ "b77-2696": {
+  "choice": "pending_transfer",
+  "cost_usd": 9.294600000000001e-05,
+  "input_tokens": 2213,
+  "model": "jev-1.14.0",
+  "p": 0.72,
+  "rulebook": "1954094fbc23"
+ },
+ "b77-2720": {
+  "choice": "compromised_card",
+  "cost_usd": 9.2484e-05,
+  "input_tokens": 2202,
+  "model": "jev-1.14.0",
+  "p": 0.56,
+  "rulebook": "1954094fbc23"
+ },
+ "b77-2844": {
+  "choice": "activate_my_card",
+  "cost_usd": 9.240000000000001e-05,
+  "input_tokens": 2200,
+  "model": "jev-1.14.0",
+  "p": 1.0,
+  "rulebook": "1954094fbc23"
+ },
+ "b77-2847": {
+  "choice": "activate_my_card",
+  "cost_usd": 9.2316e-05,
+  "input_tokens": 2198,
+  "model": "jev-1.14.0",
+  "p": 1.0,
+  "rulebook": "1954094fbc23"
+ },
+ "b77-2880": {
+  "choice": "cash_withdrawal_charge",
+  "cost_usd": 9.219e-05,
+  "input_tokens": 2195,
+  "model": "jev-1.14.0",
+  "p": 1.0,
+  "rulebook": "1954094fbc23"
+ },
+ "b77-2929": {
+  "choice": "card_about_to_expire",
+  "cost_usd": 9.2862e-05,
+  "input_tokens": 2211,
+  "model": "jev-1.14.0",
+  "p": 0.98,
+  "rulebook": "1954094fbc23"
+ },
+ "b77-293": {
+  "choice": "card_delivery_estimate",
+  "cost_usd": 9.227400000000002e-05,
+  "input_tokens": 2197,
+  "model": "jev-1.14.0",
+  "p": 0.97,
+  "rulebook": "1954094fbc23"
+ },
+ "b77-300": {
+  "choice": "card_delivery_estimate",
+  "cost_usd": 9.2106e-05,
+  "input_tokens": 2193,
+  "model": "jev-1.14.0",
+  "p": 0.95,
+  "rulebook": "1954094fbc23"
+ },
+ "b77-3022": {
+  "choice": "verify_my_identity",
+  "cost_usd": 9.227400000000002e-05,
+  "input_tokens": 2197,
+  "model": "jev-1.14.0",
+  "p": 1.0,
+  "rulebook": "1954094fbc23"
+ },
+ "b77-3079": {
+  "choice": "country_support",
+  "cost_usd": 9.227400000000002e-05,
+  "input_tokens": 2197,
+  "model": "jev-1.14.0",
+  "p": 0.75,
+  "rulebook": "1954094fbc23"
+ },
+ "b77-324": {
+  "choice": "automatic_top_up",
+  "cost_usd": 9.219e-05,
+  "input_tokens": 2195,
+  "model": "jev-1.14.0",
+  "p": 1.0,
+  "rulebook": "1954094fbc23"
+ },
+ "b77-356": {
+  "choice": "automatic_top_up",
+  "cost_usd": 9.223200000000001e-05,
+  "input_tokens": 2196,
+  "model": "jev-1.14.0",
+  "p": 1.0,
+  "rulebook": "1954094fbc23"
+ },
+ "b77-362": {
+  "choice": "card_not_working",
+  "cost_usd": 9.2358e-05,
+  "input_tokens": 2199,
+  "model": "jev-1.14.0",
+  "p": 1.0,
+  "rulebook": "1954094fbc23"
+ },
+ "b77-377": {
+  "choice": "declined_card_payment",
+  "cost_usd": 9.252600000000002e-05,
+  "input_tokens": 2203,
+  "model": "jev-1.14.0",
+  "p": 1.0,
+  "rulebook": "1954094fbc23"
+ },
+ "b77-391": {
+  "choice": "card_not_working",
+  "cost_usd": 9.2064e-05,
+  "input_tokens": 2192,
+  "model": "jev-1.14.0",
+  "p": 0.99,
+  "rulebook": "1954094fbc23"
+ },
+ "b77-393": {
+  "choice": "card_not_working",
+  "cost_usd": 9.2484e-05,
+  "input_tokens": 2202,
+  "model": "jev-1.14.0",
+  "p": 0.94,
+  "rulebook": "1954094fbc23"
+ },
+ "b77-403": {
+  "choice": "exchange_via_app",
+  "cost_usd": 9.219e-05,
+  "input_tokens": 2195,
+  "model": "jev-1.14.0",
+  "p": 0.95,
+  "rulebook": "1954094fbc23"
+ },
+ "b77-413": {
+  "choice": "exchange_via_app",
+  "cost_usd": 9.214800000000001e-05,
+  "input_tokens": 2194,
+  "model": "jev-1.14.0",
+  "p": 0.77,
+  "rulebook": "1954094fbc23"
+ },
+ "b77-456": {
+  "choice": "lost_or_stolen_card",
+  "cost_usd": 9.219e-05,
+  "input_tokens": 2195,
+  "model": "jev-1.14.0",
+  "p": 0.99,
+  "rulebook": "1954094fbc23"
+ },
+ "b77-463": {
+  "choice": "lost_or_stolen_card",
+  "cost_usd": 9.219e-05,
+  "input_tokens": 2195,
+  "model": "jev-1.14.0",
+  "p": 0.97,
+  "rulebook": "1954094fbc23"
+ },
+ "b77-479": {
+  "choice": "lost_or_stolen_card",
+  "cost_usd": 9.227400000000002e-05,
+  "input_tokens": 2197,
+  "model": "jev-1.14.0",
+  "p": 1.0,
+  "rulebook": "1954094fbc23"
+ },
+ "b77-512": {
+  "choice": "age_limit",
+  "cost_usd": 9.219e-05,
+  "input_tokens": 2195,
+  "model": "jev-1.14.0",
+  "p": 1.0,
+  "rulebook": "1954094fbc23"
+ },
+ "b77-526": {
+  "choice": "pin_blocked",
+  "cost_usd": 9.227400000000002e-05,
+  "input_tokens": 2197,
+  "model": "jev-1.14.0",
+  "p": 0.62,
+  "rulebook": "1954094fbc23"
+ },
+ "b77-529": {
+  "choice": "pin_blocked",
+  "cost_usd": 9.252600000000002e-05,
+  "input_tokens": 2203,
+  "model": "jev-1.14.0",
+  "p": 1.0,
+  "rulebook": "1954094fbc23"
+ },
+ "b77-545": {
+  "choice": "pin_blocked",
+  "cost_usd": 9.269400000000002e-05,
+  "input_tokens": 2207,
+  "model": "jev-1.14.0",
+  "p": 1.0,
+  "rulebook": "1954094fbc23"
+ },
+ "b77-550": {
+  "choice": "pin_blocked",
+  "cost_usd": 9.227400000000002e-05,
+  "input_tokens": 2197,
+  "model": "jev-1.14.0",
+  "p": 1.0,
+  "rulebook": "1954094fbc23"
+ },
+ "b77-573": {
+  "choice": "contactless_not_working",
+  "cost_usd": 9.2652e-05,
+  "input_tokens": 2206,
+  "model": "jev-1.14.0",
+  "p": 1.0,
+  "rulebook": "1954094fbc23"
+ },
+ "b77-579": {
+  "choice": "contactless_not_working",
+  "cost_usd": 9.227400000000002e-05,
+  "input_tokens": 2197,
+  "model": "jev-1.14.0",
+  "p": 1.0,
+  "rulebook": "1954094fbc23"
+ },
+ "b77-616": {
+  "choice": "top_up_by_bank_transfer_charge",
+  "cost_usd": 9.2568e-05,
+  "input_tokens": 2204,
+  "model": "jev-1.14.0",
+  "p": 1.0,
+  "rulebook": "1954094fbc23"
+ },
+ "b77-677": {
+  "choice": "pending_top_up",
+  "cost_usd": 9.214800000000001e-05,
+  "input_tokens": 2194,
+  "model": "jev-1.14.0",
+  "p": 0.95,
+  "rulebook": "1954094fbc23"
+ },
+ "b77-73": {
+  "choice": "card_linking",
+  "cost_usd": 9.2106e-05,
+  "input_tokens": 2193,
+  "model": "jev-1.14.0",
+  "p": 0.99,
+  "rulebook": "1954094fbc23"
+ },
+ "b77-732": {
+  "choice": "top_up_limits",
+  "cost_usd": 9.223200000000001e-05,
+  "input_tokens": 2196,
+  "model": "jev-1.14.0",
+  "p": 1.0,
+  "rulebook": "1954094fbc23"
+ },
+ "b77-751": {
+  "choice": "top_up_limits",
+  "cost_usd": 9.223200000000001e-05,
+  "input_tokens": 2196,
+  "model": "jev-1.14.0",
+  "p": 1.0,
+  "rulebook": "1954094fbc23"
+ },
+ "b77-813": {
+  "choice": "card_payment_fee_charged",
+  "cost_usd": 9.227400000000002e-05,
+  "input_tokens": 2197,
+  "model": "jev-1.14.0",
+  "p": 1.0,
+  "rulebook": "1954094fbc23"
+ },
+ "b77-903": {
+  "choice": "supported_cards_and_currencies",
+  "cost_usd": 9.2652e-05,
+  "input_tokens": 2206,
+  "model": "jev-1.14.0",
+  "p": 0.7,
+  "rulebook": "1954094fbc23"
+ },
+ "b77-930": {
+  "choice": "getting_virtual_card",
+  "cost_usd": 9.223200000000001e-05,
+  "input_tokens": 2196,
+  "model": "jev-1.14.0",
+  "p": 0.98,
+  "rulebook": "1954094fbc23"
+ },
+ "b77-951": {
+  "choice": "getting_virtual_card",
+  "cost_usd": 9.214800000000001e-05,
+  "input_tokens": 2194,
+  "model": "jev-1.14.0",
+  "p": 0.99,
+  "rulebook": "1954094fbc23"
+ },
+ "b77-956": {
+  "choice": "getting_virtual_card",
+  "cost_usd": 9.219e-05,
+  "input_tokens": 2195,
+  "model": "jev-1.14.0",
+  "p": 0.71,
+  "rulebook": "1954094fbc23"
+ },
+ "b77-991": {
+  "choice": "card_acceptance",
+  "cost_usd": 9.223200000000001e-05,
+  "input_tokens": 2196,
+  "model": "jev-1.14.0",
+  "p": 0.93,
+  "rulebook": "1954094fbc23"
+ }
+}
