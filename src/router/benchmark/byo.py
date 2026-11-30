@@ -51,9 +51,9 @@ NO_REFERENCE_RUBRIC = (
     "No reference answer was given. Score how correct, complete and suited to the "
     "task the candidate answer is."
 )  # (chosen) section 2
-# Remove STUBBED_ONLY_NOTE after the first approved paid run of `awr bench`.
-STUBBED_ONLY_NOTE = ("The live path of awr bench has been exercised by stubbed tests only; "
-                     "no paid run has been made with it.")
+# Wording updated after the one live smoke run (25 Nov 2026, 4 rows); see docs/LIVE_SMOKE.md.
+STUBBED_ONLY_NOTE = ("The live path of awr bench has been exercised live once, on 4 rows, on "
+                     "25 Nov 2026; see docs/LIVE_SMOKE.md.")
 PREFLIGHT_PROMPT, PREFLIGHT_OUTPUT_TOKENS = "Reply with OK.", 16
 """What guards._preflight sends to every model it tests."""
 PLACEHOLDER_TEXT = "run in progress\n"

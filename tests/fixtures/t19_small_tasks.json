@@ -1,0 +1,70 @@
+{
+ "version": 2,
+ "_comment": "8 tasks copied from data/tasks.json (2 per type) for the no-flags golden run in tests/test_hard_task_options.py",
+ "tasks": [
+  {
+   "id": "cls-001",
+   "task_type": "classification",
+   "difficulty": "easy",
+   "prompt": "Is this product review positive or negative? Review: 'This product is amazing! Best purchase ever.'",
+   "reference": "positive",
+   "scoring": "exact_match"
+  },
+  {
+   "id": "cls-002",
+   "task_type": "classification",
+   "difficulty": "hard",
+   "prompt": "Classify the user intent (complaint, inquiry, praise, or request). Text: 'I've been trying to use your service for hours and it's really slow, not sure if I'm doing something wrong or if there's an issue on your end.'",
+   "reference": "complaint or inquiry",
+   "scoring": "rubric_judge"
+  },
+  {
+   "id": "ext-001",
+   "task_type": "extraction",
+   "difficulty": "easy",
+   "prompt": "Extract the company name from this sentence: 'Apple Inc. announced a new product line today.'",
+   "reference": "Apple Inc.",
+   "scoring": "exact_match"
+  },
+  {
+   "id": "ext-002",
+   "task_type": "extraction",
+   "difficulty": "medium",
+   "prompt": "Extract all mentioned locations and dates from: 'The conference will be held in San Francisco on March 15-17, 2024, and then moves to Berlin on April 5.'",
+   "reference": "Locations: San Francisco, Berlin; Dates: March 15-17 2024, April 5",
+   "scoring": "rubric_judge"
+  },
+  {
+   "id": "gen-001",
+   "task_type": "short_generation",
+   "difficulty": "easy",
+   "prompt": "Rewrite this sentence in a more formal tone: 'Hey, I just wanted to check if you got my email about the meeting.'",
+   "reference": "A good answer rewrites the casual tone to formal, maintaining the meaning: something like 'I wanted to confirm receipt of my email regarding the meeting.'",
+   "scoring": "rubric_judge"
+  },
+  {
+   "id": "gen-002",
+   "task_type": "short_generation",
+   "difficulty": "medium",
+   "prompt": "Summarize the following in 1-2 sentences: 'The recent study found that people who exercise regularly have better cognitive function, improved mood, and lower rates of depression. Exercise also increases blood flow to the brain and promotes the growth of new neurons.'",
+   "reference": "A good summary captures the key benefits (cognitive function, mood, mental health) and the mechanisms (increased blood flow, neurogenesis).",
+   "scoring": "rubric_judge"
+  },
+  {
+   "id": "rsn-001",
+   "task_type": "reasoning",
+   "difficulty": "easy",
+   "prompt": "If all cats are animals and Fluffy is a cat, is Fluffy an animal? Explain your reasoning.",
+   "reference": "A correct answer applies logical deduction: Yes, because Fluffy is a cat and all cats are animals, therefore Fluffy must be an animal.",
+   "scoring": "rubric_judge"
+  },
+  {
+   "id": "rsn-002",
+   "task_type": "reasoning",
+   "difficulty": "hard",
+   "prompt": "Three people (Alice, Bob, Carol) each own a different colored car (red, blue, green). Alice's car is not blue. Bob's car is not green. The green car owner has a name starting with 'C'. Who owns the green car and what color is Bob's car? Show your reasoning.",
+   "reference": "Correct answer: Carol owns the green car and Bob's car is blue (with Alice's being red). The reasoning should show elimination of possibilities based on the constraints.",
+   "scoring": "rubric_judge"
+  }
+ ]
+}

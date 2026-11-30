@@ -48,6 +48,27 @@ ANSWER_ONLY = "\nReply with only that final line, with no explanation."
 """Added to extraction prompts in _consensus: a passage answer needs no working."""
 FINAL_LINE = "\nEnd with one line of the form 'Answer: <your final answer>'."
 """Added by RulesPolicy.run to consensus prompts that lack an `Answer:` line, so agreement can be checked."""
+DEFAULT_CEILING = 1024
+"""Output-token ceiling the adapters use when no max_tokens is passed and thinking is off."""
+RETRY_MAX_TOKENS = 4096
+"""Ceiling for the one retry of a cut-off answer (Router(retry_truncated=True), off by default)."""
+HARD_VOTE_MODEL = "gpt-4o-mini"
+"""The third vote the opt-in hard vote was designed and tested with (the cross_vendor budget model)."""
+
+
+def _cut_off(model: str, response: Response, effort: Optional[str], max_tokens: Optional[int]) -> bool:
+    """True if `response` stopped at the default 1,024-token ceiling.
+
+    OpenAI-compatible adapters (DeepSeek, GPT-4o mini) never set `truncated`, and cache files
+    from before the flag existed lack it, so reaching the ceiling in output tokens also counts.
+    Only the default ceiling qualifies: a caller-chosen max_tokens, or an Anthropic call with
+    thinking on (8,192-token ceiling), is left alone.
+    """
+    if max_tokens is not None:
+        return False
+    if get_model(model).provider == "anthropic" and effort not in (None, EFFORT_OFF):
+        return False
+    return response.truncated or response.output_tokens >= DEFAULT_CEILING
 
 
 @dataclass
@@ -122,6 +143,8 @@ class Ctx:
         self.effort_policy = router.effort_policy
         self.events: list[str] = []
         self.latency_ms = 0.0  # sum of all successful call latencies
+        self.discarded_usd = 0.0
+        """Cost of cut-off answers replaced by a retry (Router(retry_truncated=True)); Router.complete charges it."""
 
     def call(
         self, model: str, prompt: str, effort: Optional[str] = None,
@@ -154,6 +177,8 @@ class Ctx:
                     self.latency_ms += response.latency_ms
                     if i:
                         self.events.append(f"failover: answered by {m}")
+                    if self.router.retry_truncated and _cut_off(m, response, use_effort, max_tokens):
+                        response = self._retry(m, prompt, use_effort, response, extra)
                     return response
                 last_error = response.error or "unsuccessful response (error/refusal)"
             except Exception as exc:  # noqa: BLE001 - any provider/adapter failure
@@ -162,6 +187,37 @@ class Ctx:
                 last_error = type(exc).__name__
             self.events.append(f"provider error on {m} ({last_error})")
         raise ProviderError(f"all tiers failed, last error: {last_error}")
+
+    def _retry(self, model: str, prompt: str, effort: Optional[str], first: Response,
+               extra: dict[str, Any]) -> Response:
+        """Ask `model` once more at RETRY_MAX_TOKENS; on a real answer, keep it and charge the cut-off one.
+
+        A retry that raises or comes back unsuccessful never replaces the cut-off answer: that
+        answer is returned, nothing extra is charged, and the trace says "provider error", which
+        stops a capped benchmark run as any other provider failure does. A simulated retry (the
+        offline mock fallback of an uncapped run) never replaces a real cut-off answer either: the
+        real answer is kept, nothing extra is charged, and the trace says so.
+        """
+        try:
+            second = get_adapter(model, self.router.allow_mock_fallback, **extra).complete(
+                prompt, effort=effort, max_tokens=RETRY_MAX_TOKENS)
+        except Exception as exc:  # noqa: BLE001 - type name only, as in call()
+            self.events.append(f"provider error on {model} ({type(exc).__name__}, retry): kept the cut-off answer")
+            return first
+        if not second.success:
+            self.events.append(f"provider error on {model} (retry): kept the cut-off answer")
+            return first
+        if second.simulated and not first.simulated:
+            self.events.append(f"retry on {model} was simulated: kept the real cut-off answer")
+            return first
+        self.latency_ms += second.latency_ms
+        self.discarded_usd += self.cost(first)
+        again = second.truncated or second.output_tokens >= RETRY_MAX_TOKENS
+        self.events.append(
+            f"retry: {model} cut off at {DEFAULT_CEILING} tokens, asked again at {RETRY_MAX_TOKENS}: "
+            + ("Answer: line" if "Answer:" in (second.text or "") else "no Answer: line")
+            + (", cut off again" if again else ""))
+        return second
 
     def cost(self, response: Response) -> float:
         """USD cost of `response`, priced on the model that actually answered."""
@@ -208,6 +264,9 @@ class FrontierOnlyPolicy:
     """Baseline: always answer on the roster's frontier model."""
 
     name = "frontier_only"
+    discards_are_answer_cost = True
+    """A cut-off answer replaced by a retry is added to answer cost, not routing cost: this arm
+    has no routing, and its cost_usd is the baseline total the report and the ranges read."""
 
     def report_tags(self) -> list[str]:
         """No tags: this is the baseline."""
@@ -242,7 +301,8 @@ class RulesPolicy:
     def __init__(self, use_labels: bool = True,
                  prompt_version: str = DEFAULT_PROMPT_VERSION,
                  agree_on: tuple[str, ...] = (), frontier_on: tuple[str, ...] = (),
-                 consensus_on: tuple[str, ...] = (), lookup: Optional[Lookup] = None) -> None:
+                 consensus_on: tuple[str, ...] = (), lookup: Optional[Lookup] = None,
+                 hard_vote: bool = False, haiku_classification: bool = False) -> None:
         self.use_labels = use_labels
         self.prompt_version = check_version(prompt_version)
         self.agree_on = agree_on
@@ -253,6 +313,10 @@ class RulesPolicy:
         """Task types answered by _consensus instead of the rules table."""
         self.lookup = lookup
         """If set, predicts type and difficulty for free in place of labels or the classifier."""
+        self.hard_vote = hard_vote
+        """Opt-in: in _consensus, a reasoning task predicted hard also needs GPT-4o mini to agree."""
+        self.haiku_classification = haiku_classification
+        """Opt-in: a task typed classification is answered by Haiku 5.5 alone (see _haiku_alone)."""
 
     def report_tags(self) -> list[str]:
         """Tag reports 'classified' for predicted labels, plus any per-type routing overrides."""
@@ -260,7 +324,21 @@ class RulesPolicy:
                 + (["agree"] if self.agree_on else [])
                 + (["pinned"] if self.frontier_on else [])
                 + (["consensus"] if self.consensus_on else [])
-                + (["lookup"] if self.lookup else []))
+                + (["lookup"] if self.lookup else [])
+                + (["hardvote"] if self.hard_vote else [])
+                + (["haikucls"] if self.haiku_classification else []))
+
+    def _haiku_alone(self, c: Classification, gated: Any) -> bool:
+        """Opt-in: Haiku 5.5 alone, thinking off, answers a task typed classification.
+
+        A pin to the frontier (frontier_on) and a gated route both win over it. Tested once on 300
+        new public tasks (docs/HAIKU_CLASSIFICATION_ONLY_TEST.md); off by default.
+        """
+        return (self.haiku_classification and c.task_type == "classification"
+                and c.task_type not in self.frontier_on and not gated)
+
+    def _hard_vote_applies(self, c: Classification) -> bool:
+        return self.hard_vote and c.task_type == "reasoning" and c.difficulty == "hard"
 
     def before_run_group(self, run_group: str) -> None:
         """No-op: this policy has no per-run state."""
@@ -283,6 +361,14 @@ class RulesPolicy:
         d = route_task(task, roster_name=ctx.roster_name, effort_policy=ctx.effort_policy,
                        task_type=c.task_type, difficulty=c.difficulty,
                        tier_override="frontier" if c.task_type in self.frontier_on else None)
+        if self._haiku_alone(c, d.gated_models):
+            return _answer(
+                prompt, CONSENSUS_FIRST, EFFORT_OFF, ctx, routing_cost=c.cost_usd,
+                trace=[f"classified {c.task_type}/{c.difficulty} (model={c.model})",
+                       f"haiku-classification: {CONSENSUS_FIRST} alone, no cross-check"],
+                classifier_agreed=c.agreed_with_label, classifier_fell_back=c.fell_back,
+                task_type=c.task_type, difficulty=c.difficulty,
+            )
         # Agreement is checked on a committed final line. Ask for one if the prompt has none.
         if c.task_type in self.consensus_on and not d.gated_models:
             if "Answer:" in prompt:
@@ -308,8 +394,12 @@ class RulesPolicy:
                        task_type=c.task_type, difficulty=c.difficulty,
                        tier_override="frontier" if c.task_type in self.frontier_on else None)
         consensus = False
-        if c.task_type in self.consensus_on and not d.gated_models:
+        if self._haiku_alone(c, d.gated_models):
+            calls, keep = [CONSENSUS_FIRST], CONSENSUS_FIRST
+        elif c.task_type in self.consensus_on and not d.gated_models:
             calls, keep = [CONSENSUS_FIRST, ctx.roster.mid], ctx.roster.mid
+            if self._hard_vote_applies(c):
+                calls.append(ctx.roster.budget)
             consensus = True
         elif c.task_type in self.agree_on and not d.gated_models:
             calls, keep = [ctx.roster.budget, ctx.roster.mid], ctx.roster.mid
@@ -367,6 +457,19 @@ class RulesPolicy:
                 keep = ctx.call(CONSENSUS_LAST, prompt, EFFORT_OFF)
                 calls.append(keep)
                 why = f"no agreement -> {keep.model}"
+        elif self._hard_vote_applies(c):
+            # Opt-in hard vote: on a task predicted hard, two agreeing cheap models are not enough.
+            vote = ctx.call(ctx.roster.budget, prompt)
+            calls.append(vote)
+            independent = vote.model not in (low.model, mid.model)
+            if independent and _agree(vote, mid):
+                why = f"{low.model}, {mid.model} and {vote.model} agree (hard vote)"
+            else:
+                keep = ctx.call(CONSENSUS_LAST, prompt, EFFORT_OFF)
+                calls.append(keep)
+                why = (f"hard vote: {vote.model} differs -> {keep.model}" if independent else
+                       f"hard vote: {vote.model} answered after a failover: no independent third vote "
+                       f"-> {keep.model}")
         return Result(
             text=keep.text, model=keep.model, answer_cost_usd=ctx.cost(keep),
             routing_cost_usd=c.cost_usd + sum(ctx.cost(r) for r in calls if r is not keep),
@@ -380,10 +483,17 @@ class RulesPolicy:
 
 
 def default_policy(prompt_version: str = DEFAULT_PROMPT_VERSION,
-                   lookup: Optional[Lookup] = None) -> RulesPolicy:
-    """The router's default: free lookup, classification by agreement, the rest by consensus."""
+                   lookup: Optional[Lookup] = None, hard_vote: bool = False,
+                   haiku_classification: bool = False) -> RulesPolicy:
+    """The router's default: free lookup, classification by agreement, the rest by consensus.
+
+    `hard_vote=True` adds the opt-in hard vote (see RulesPolicy._consensus); it is off by default.
+    `haiku_classification=True` sends classification to Haiku 5.5 alone instead of the agreement
+    check (see RulesPolicy._haiku_alone); it is off by default.
+    """
     return RulesPolicy(use_labels=False, prompt_version=prompt_version, agree_on=("classification",),
-                       consensus_on=("reasoning", "extraction"), lookup=lookup or shared_lookup())
+                       consensus_on=("reasoning", "extraction"), lookup=lookup or shared_lookup(),
+                       hard_vote=hard_vote, haiku_classification=haiku_classification)
 
 
 class LearnedPolicy(RulesPolicy):
@@ -466,10 +576,14 @@ class Router:
         log_to: Union[None, bool, str, Path] = None,
         use_cache: bool = True,
         max_tier: str = "frontier",
+        retry_truncated: bool = False,
     ) -> None:
         # use_cache=False: no record/replay disk cache. max_tier caps failover
         # (e.g. "mid" stops a failover climbing to the frontier). Defaults = old behaviour.
+        # retry_truncated=True: an answer cut off at the default 1,024-token ceiling is asked
+        # once more at RETRY_MAX_TOKENS, and the cut-off answer is charged (see complete()).
         self.use_cache = use_cache
+        self.retry_truncated = retry_truncated
         self.max_tier = max_tier
         self.policy = policy
         self.roster = get_roster(roster_name)
@@ -500,6 +614,11 @@ class Router:
         ctx = Ctx(self)
         start = time.monotonic()
         result = self.policy.run(prompt, task, ctx)
+        if ctx.discarded_usd:  # only with retry_truncated: the cut-off answers a retry replaced
+            if getattr(self.policy, "discards_are_answer_cost", False):
+                result.answer_cost_usd += ctx.discarded_usd
+            else:
+                result.routing_cost_usd += ctx.discarded_usd
         result.trace.extend(ctx.events)
         result.degraded = result.classifier_fell_back or any(
             e.startswith("failover:") or "provider error" in e for e in ctx.events)
