@@ -94,4 +94,4 @@ What happened on the 96 classification tasks, the only ones that changed: Haiku 
 
 Read plainly: the setting cut the router's cost to about a third and the measured quality loss is small (under one point overall), but this test cannot rule out a loss of more than three points, and that was the rule. The earlier test on `fresh6` went the other way (+0.020). Two tests, opposite signs, both inside each other's ranges: the honest summary is "much cheaper, quality about the same, not shown to be safe as a default". The default rule is unchanged.
 
-Both arms scored lower on classification here (0.760) than on earlier files, and so did Opus (0.760). That is this batch of Banking77 messages, not the setting.
+The default rule scored 0.760 on classification here, and Opus 4.8 alone scored the same 0.760, so the lower classification scores in this file come from this batch of Banking77 messages, not from the setting.

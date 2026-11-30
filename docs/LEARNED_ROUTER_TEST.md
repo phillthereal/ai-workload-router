@@ -74,3 +74,42 @@ Hard cap $3.00, approved by the owner on 29 Nov 2026. Expected about $1.60, near
 - One run per arm. The oracle gap mixes skill and luck.
 - 265 tasks, public datasets the models may have seen, and the 1,024-token answer limit cuts some answers short.
 - The test file is shared with the Haiku-default test. Both plans were fixed before any model answered it.
+
+## Result (30 Nov 2026)
+
+**The learned router did not pass. It is cheaper than the default rule and beat Haiku 5.5 alone, but it was not shown to keep the default rule's quality, and it did not clearly beat the cheapest comparable single model.**
+
+Run once, no stop, no restart. Single-model run group `20261130T081206-5474ee66` (real spend $1.1778); default rule and Opus 4.8 rows from `20261130T080056-28a98709`. Full tables: [`data/learned_router_test_public_fresh7.md`](../data/learned_router_test_public_fresh7.md) and [`data/baseline_ladder_public_fresh7.md`](../data/baseline_ladder_public_fresh7.md).
+
+| Arm, 265 tasks | Cost | Mean quality |
+|---|---:|---:|
+| GPT-4o mini alone | $0.0245 | 0.726 |
+| Claude Haiku 5.5 alone | $0.0307 | 0.788 |
+| DeepSeek alone | $0.0530 | 0.788 |
+| Secondary selector (per-type table) | $0.0689 | 0.820 |
+| **Primary selector (logistic regression)** | **$0.1232** | **0.822** |
+| Default rule | $0.2232 | 0.833 |
+| Claude Sonnet 5.5 alone | $0.6499 | 0.853 |
+| Claude Opus 4.8 alone | $1.3851 | 0.832 |
+| Oracle (hindsight ceiling) | $0.0374 | 0.855 |
+
+| Rule, primary selector | Needed | Got | |
+|---|---|---|---|
+| 1. Against the default rule | cost at most 60%, and low end of the range above -0.03 | cost 55.2%; difference -0.011, range -0.050 to +0.027 | **failed** on quality |
+| 2. Against Haiku 5.5 alone | low end above 0 | +0.035, range +0.002 to +0.072 | passed |
+| 3. Against the best single model at or below its cost (DeepSeek) | low end above 0 | +0.034, range -0.021 to +0.093 | **failed** |
+| 4. Against the oracle | none | oracle is +0.032 better, range -0.006 to +0.072 | reported |
+
+"The learned router works" needed rules 1 and 2. It got rule 2 only.
+
+What I got wrong beforehand: I said the primary would more likely fail rule 1 on cost. It passed on cost (55.2%) and failed on quality instead.
+
+What the numbers say, plainly:
+
+- The primary selector sits between the cheap single models and the default rule: about half the default rule's cost, about one point lower in quality, and the test cannot rule out a five-point loss.
+- The simple per-type table did almost as well as the fitted model (0.820 against 0.822) at just over half its cost. The fitting bought nothing measurable. That matches what the cross-validation showed and what the 2026 studies report.
+- On this file the default rule clearly earned its cost over the cheap single models: Haiku 5.5 and DeepSeek alone both scored 0.788 against its 0.833. That is the same picture as the held-out exam (`fresh4`) and the opposite of `fresh2`, where Haiku alone matched it.
+- The default rule matched Opus 4.8 alone (0.833 against 0.832) at 16% of its cost. Sonnet 5.5 alone scored highest (0.853) at 47% of Opus's cost.
+- The oracle picked GPT-4o mini on 196 of 265 tasks. Most tasks are answered correctly by the cheapest model; nobody knows in advance which ones, and that is the whole difficulty.
+
+Nothing becomes the default on this test.
