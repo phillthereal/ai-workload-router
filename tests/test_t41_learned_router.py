@@ -15,6 +15,8 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path[:0] = [str(ROOT / "src"), str(ROOT / "experiments"), str(ROOT)]
 
 import t41_learned_router as t41  # noqa: E402
+from router.benchmark.baselines import single_model_effort  # noqa: E402
+from router.config import get_model  # noqa: E402
 
 DS, HAIKU, MINI, SONNET, DEFAULT, OPUS = t41.DS, t41.HAIKU, t41.MINI, t41.SONNET, t41.DEFAULT, t41.OPUS
 TYPES = t41.TYPES
@@ -168,6 +170,7 @@ class TestOracle(unittest.TestCase):
 # --- score ------------------------------------------------------------------------------------
 
 N = 40
+OPUS_PRICE = get_model(OPUS).cost_for_tokens(1000, 100)
 
 
 def make_tasks():
@@ -180,12 +183,17 @@ def make_rows(vals, simulated=0):
     g, s = [], []
     for i in range(N):
         v = vals(i)
-        base = {"task_id": f"t{i}", "task_type": TYPES[i % 4], "simulated": simulated, "routing_cost_usd": 0.0}
+        # every column the score checks, with the values a strict default-policy run logs
+        base = {"task_id": f"t{i}", "task_type": TYPES[i % 4], "simulated": simulated, "routing_cost_usd": 0.0,
+                "success": 1, "quality_source": None, "effort": None, "roster": t41.DEFAULT_ROSTER,
+                "input_tokens": 1000, "output_tokens": 100, "shadow": None, "jev_confidence": None,
+                "jev_escalated": None}
         g.append({**base, "strategy": "router", "model": "mid", "cost_usd": v[DEFAULT][0] - 0.0001,
                   "routing_cost_usd": 0.0001, "quality_score": v[DEFAULT][1]})
-        g.append({**base, "strategy": "frontier_only", "model": OPUS, "cost_usd": v[OPUS][0], "quality_score": v[OPUS][1]})
+        g.append({**base, "strategy": "frontier_only", "model": OPUS, "cost_usd": OPUS_PRICE, "quality_score": v[OPUS][1]})
         for m in t41.ROSTER:
-            s.append({**base, "strategy": f"single:{m}", "model": m, "cost_usd": v[m][0], "quality_score": v[m][1]})
+            s.append({**base, "strategy": f"single:{m}", "model": m, "cost_usd": v[m][0], "quality_score": v[m][1],
+                      "effort": single_model_effort(m)})
     return g, s
 
 
@@ -292,7 +300,8 @@ class TestScore(unittest.TestCase):
         self.assertIn("_simulated_", t41.output_paths(False, "x", Path("/x"))["md"].name)
         self.assertNotIn("simulated", t41.output_paths(True, "x", Path("/x"))["md"].name)
         self.assertIn("SIMULATED", t41.format_markdown(res, {"tasks": "x", "router_group": "G",
-                                                              "singles_group": "S", "model_sha256": "h"}))
+                                                              "singles_group": "S", "model_sha256": "h",
+                                                              "tasks_sha256": "t"}))
 
     def test_wrong_answering_model_refused(self):
         g, s = make_rows(vals_a)
@@ -307,25 +316,135 @@ class TestScore(unittest.TestCase):
         self.assertEqual(a["comparisons"], b["comparisons"])
 
 
+class TestRunLogChecks(unittest.TestCase):
+    """Rows a strict, default-policy run would not log are refused."""
+
+    def _refused(self, change, pattern):
+        g, s = make_rows(vals_a)
+        change(g, s)
+        with self.assertRaisesRegex(ValueError, pattern):
+            t41.build_score(make_tasks(), make_picks(lambda i: DS), g, s)
+
+    @staticmethod
+    def _row(rows, strategy, task="t1"):
+        return next(r for r in rows if r["strategy"] == strategy and r["task_id"] == task)
+
+    def test_clean_rows_pass(self):
+        g, s = make_rows(vals_a)
+        self._row(g, "router")["quality_source"] = "judge"  # NULL and 'judge' both mean the offline judge
+        self.assertEqual(t41.build_score(make_tasks(), make_picks(lambda i: DS), g, s)["status"], "LIVE")
+
+    def test_haiku_or_sonnet_with_thinking_refused(self):
+        self._refused(lambda g, s: self._row(s, f"single:{HAIKU}").update(effort="high"), "effort")
+        self._refused(lambda g, s: self._row(s, f"single:{SONNET}").update(effort=None), "effort")
+        self._refused(lambda g, s: self._row(s, f"single:{DS}").update(effort="off"), "effort")
+
+    def test_failed_answer_or_other_score_source_refused(self):
+        self._refused(lambda g, s: self._row(s, f"single:{MINI}").update(success=0), "success")
+        self._refused(lambda g, s: self._row(g, "router").update(quality_source="user"), "scored by")
+        self._refused(lambda g, s: self._row(g, "frontier_only").update(quality_source="pending"), "scored by")
+
+    def test_frontier_must_be_opus_48_without_retry(self):
+        self._refused(lambda g, s: self._row(g, "frontier_only").update(model="claude-opus-5-5"), "not claude-opus-4-8")
+        self._refused(lambda g, s: self._row(g, "frontier_only").update(effort="medium"), "effort")
+        self._refused(lambda g, s: self._row(g, "frontier_only").update(cost_usd=OPUS_PRICE * 2), "retry-truncated")
+
+    def test_router_must_be_default_roster_and_policy(self):
+        self._refused(lambda g, s: self._row(g, "router").update(roster="claude_tiers"), "roster")
+        self._refused(lambda g, s: self._row(s, f"single:{DS}").update(roster="claude_tiers"), "roster")
+        self._refused(lambda g, s: self._row(g, "router").update(jev_confidence=0.95), "Jev")
+        self._refused(lambda g, s: self._row(g, "router").update(shadow="{}"), "shadow")
+
+    def test_missing_column_refused(self):
+        self._refused(lambda g, s: self._row(g, "router").pop("effort"), "lacks columns")
+
+    def test_truncated_answers_counted_per_arm(self):
+        g, s = make_rows(vals_a)
+        for i in (0, 1, 2):
+            self._row(s, f"single:{HAIKU}", f"t{i}")["output_tokens"] = 1024
+        self._row(g, "router", "t5")["output_tokens"] = 2000
+        res = t41.build_score(make_tasks(), make_picks(lambda i: HAIKU if i < 2 else DS), g, s)
+        self.assertEqual(res["arms"][HAIKU]["truncated"], 3)
+        self.assertEqual(res["arms"]["primary"]["truncated"], 2)
+        self.assertEqual(res["arms"][DEFAULT]["truncated"], 1)
+        self.assertEqual(res["arms"][DS]["truncated"], 0)
+
+
+class TestIntegrity(unittest.TestCase):
+    def test_hashes_must_match(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = Path(tmp)
+            (tmp / "tasks.json").write_text("tasks")
+            (tmp / "model.json").write_text("model")
+            good = {"tasks_sha256": t41.sha256_file(tmp / "tasks.json"),
+                    "model_sha256": t41.sha256_file(tmp / "model.json")}
+            self.assertEqual(t41.check_integrity(good, tmp / "tasks.json", tmp / "model.json"),
+                             (good["tasks_sha256"], good["model_sha256"]))
+            with self.assertRaisesRegex(ValueError, "another task file"):
+                t41.check_integrity({**good, "tasks_sha256": "x"}, tmp / "tasks.json", tmp / "model.json")
+            with self.assertRaisesRegex(ValueError, "another model file"):
+                t41.check_integrity({**good, "model_sha256": "x"}, tmp / "tasks.json", tmp / "model.json")
+            with self.assertRaises(ValueError):
+                t41.check_integrity({"picks": []}, tmp / "tasks.json", tmp / "model.json")
+
+
+class TestTrainingGuards(unittest.TestCase):
+    def test_training_file_named_like_the_test_file_refused(self):
+        data = {"x": {"task_file": "tasks_public_fresh7", "task_type": "classification", "pool_a": True,
+                      "wide": True, "choices": {}}}
+        with tempfile.TemporaryDirectory() as tmp, self.assertRaisesRegex(ValueError, "test file"):
+            t41.training_features(data, Path(tmp))
+
+    def test_lookup_leaves_the_tasks_own_file_out(self):
+        labelled = json.loads((ROOT / "src/router/lookup_tasks.json").read_text())
+        task = {"id": "q", "prompt": labelled[0]["prompt"]}
+        feats, rows = t41.file_features([task])
+        self.assertEqual(rows, len(labelled) - 1)
+        self.assertLess(feats["q"]["lk_top1"], 0.999)
+        with_itself = t41.task_features(task, t41.public_lookup())
+        self.assertGreater(with_itself["lk_top1"], 0.999)
+
+    def test_training_features_use_the_file_minus_itself(self):
+        public = json.loads((ROOT / "data/public/benchmark/tasks_public_fresh2.json").read_text())["tasks"]
+        tid = public[0]["id"]
+        data = {tid: {"task_file": "tasks_public_fresh2", "task_type": public[0]["task_type"], "pool_a": True,
+                      "wide": True, "choices": {}}}
+        feats = t41.training_features(data)
+        self.assertLess(feats[tid]["lk_top1"], 0.999)  # its own (identical) prompt was left out of the lookup
+
+
 class TestScoreCommandLine(unittest.TestCase):
-    def _setup(self, tmp, simulated=0):
+    def _setup(self, tmp, simulated=0, picks_tasks_sha=None):
         tmp = Path(tmp)
-        (tmp / "tasks_public_synth.json").write_text(json.dumps({"version": 2, "tasks": make_tasks()}))
-        (tmp / "picks.json").write_text(json.dumps({"model_sha256": "h", **make_picks(lambda i: DS)}))
+        tasks_path = tmp / "tasks_public_synth.json"
+        tasks_path.write_text(json.dumps({"version": 2, "tasks": make_tasks()}))
+        (tmp / "model.json").write_text("{}")
+        picks = {"tasks_sha256": picks_tasks_sha or t41.sha256_file(tasks_path),
+                 "model_sha256": t41.sha256_file(tmp / "model.json"), **make_picks(lambda i: DS)}
+        (tmp / "picks.json").write_text(json.dumps(picks))
         db = tmp / "runs.db"
+        cols = ("run_group", "task_type", *t41.ROW_COLUMNS)
         conn = sqlite3.connect(db)
-        conn.execute("CREATE TABLE runs (run_group TEXT, strategy TEXT, task_id TEXT, task_type TEXT, model TEXT, "
-                     "cost_usd REAL, routing_cost_usd REAL, quality_score REAL, simulated INTEGER)")
+        conn.execute(f"CREATE TABLE runs ({', '.join(cols)})")
         g, s = make_rows(vals_a, simulated)
-        for grp, rows in (("G", g), ("S", s)):
+        other, _ = make_rows(vals_b)  # another run group over the same tasks: must be ignored
+        for grp, rows in (("G", g), ("S", s), ("X", other)):
             for r in rows:
-                conn.execute("INSERT INTO runs VALUES (?,?,?,?,?,?,?,?,?)",
-                             (grp, r["strategy"], r["task_id"], r["task_type"], r["model"], r["cost_usd"],
-                              r["routing_cost_usd"], r["quality_score"], r["simulated"]))
+                conn.execute(f"INSERT INTO runs VALUES ({', '.join('?' * len(cols))})",
+                             (grp, *(r[c] for c in cols[1:])))
         conn.commit()
         conn.close()
-        return tmp, ["score", "--tasks", str(tmp / "tasks_public_synth.json"), "--picks", str(tmp / "picks.json"),
+        return tmp, ["score", "--tasks", str(tasks_path), "--picks", str(tmp / "picks.json"),
+                     "--model", str(tmp / "model.json"),
                      "--router-run-group", "G", "--singles-run-group", "S", "--db", str(db)]
+
+    def test_fetch_keeps_only_the_run_group(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp, _ = self._setup(tmp)
+            rows = t41._fetch(str(tmp / "runs.db"), "G")
+            self.assertEqual(len(rows), 2 * N)
+            self.assertEqual({r["run_group"] for r in rows}, {"G"})
+            self.assertEqual(t41._fetch(str(tmp / "runs.db"), "nope"), [])
 
     def test_writes_into_the_given_folder_only(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -335,8 +454,20 @@ class TestScoreCommandLine(unittest.TestCase):
                 t41.main(args, data_dir=out)
             self.assertEqual(sorted(p.name for p in out.iterdir()),
                              ["learned_router_test_public_synth.json", "learned_router_test_public_synth.md"])
-            self.assertIn("Pass rule", buf.getvalue())
-            self.assertNotIn("SIMULATED", buf.getvalue())
+            text = buf.getvalue()
+            self.assertIn("Pass rule", text)
+            self.assertNotIn("SIMULATED", text)
+            self.assertIn(t41.sha256_file(tmp / "tasks_public_synth.json"), text)
+            self.assertIn(t41.sha256_file(tmp / "model.json"), text)
+            res = json.loads((out / "learned_router_test_public_synth.json").read_text())
+            self.assertAlmostEqual(res["arms"][DEFAULT]["cost"], N * 0.01)  # group X (vals_b) not mixed in
+
+    def test_picks_from_another_task_file_refused(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp, args = self._setup(tmp, picks_tasks_sha="0" * 64)
+            with contextlib.redirect_stdout(io.StringIO()), self.assertRaisesRegex(SystemExit, "another task file"):
+                t41.main(args, data_dir=tmp / "out")
+            self.assertFalse((tmp / "out").exists())
 
     def test_simulated_cli(self):
         with tempfile.TemporaryDirectory() as tmp:

@@ -21,6 +21,9 @@ Counts: 5,391 rows; pool A 331 tasks; wide pool 1,371 tasks; all four roster mod
 462 tasks. Built from the T41 analysis matrix (`build_dataset.py` of the offline analysis), keeping exactly the
 rows that analysis used.
 
+The CSV was assembled offline from the run logs and stored answers of earlier tests by a script that is not
+in the repo, so it cannot be rebuilt from the repo alone. The `wide` column is 1 on every row.
+
 ## Sources
 
 - `runs.db:<run group>`: rows of the project's run logs (copies in the T16 to T28 and rerun worktrees),

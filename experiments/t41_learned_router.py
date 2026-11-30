@@ -23,7 +23,8 @@ score  assembles each selector's result from the run log: per task, the row of t
        --singles-run-group for each model, frontier_only rows for Opus 4.8). Reports what the plan's
        "What will be reported" and "Pass rule" sections list and writes data/learned_router_test_<tag>.md
        and .json. Simulated rows are refused unless --allow-simulated, and then only `_simulated_`
-       names are written.
+       names are written. It also refuses rows a strict default-policy run would not log (CHECKED
+       below) and a picks file made from another task file or model file.
 
 The decision rule for both selectors: estimate each choice's quality for the task, then take the cheapest
 choice (lowest training mean cost in the predicted type) whose estimate is within delta of the best.
@@ -47,7 +48,9 @@ from typing import Any, Iterable, Optional
 ROOT = Path(__file__).resolve().parent.parent
 sys.path[:0] = [str(ROOT / "src"), str(ROOT)]
 
+from router.benchmark.baselines import single_model_effort  # noqa: E402
 from router.benchmark.stats import bootstrap  # noqa: E402
+from router.config import DEFAULT_ROSTER, get_model  # noqa: E402
 from router.lookup import Lookup, _bag, public_lookup  # noqa: E402
 
 DATA_DIR = ROOT / "data"
@@ -72,6 +75,10 @@ L2, ITERS, LR = 1.0, 200, 1.0              # the analysis script's fitting setti
 CV_FOLDS, CV_REPEATS, CV_SEED0 = 10, 5, 1000
 ALPHA = 0.01
 TOL = 1e-12
+OUTPUT_CAP = 1024  # run_baselines.OUTPUT_CAP: an answer that used all of it was most likely cut off
+ROW_COLUMNS = ("strategy", "task_id", "model", "cost_usd", "routing_cost_usd", "quality_score", "simulated",
+               "success", "quality_source", "effort", "roster", "input_tokens", "output_tokens",
+               "shadow", "jev_confidence", "jev_escalated")
 
 # Pass rule (docs/LEARNED_ROUTER_TEST.md, fixed before the run)
 RULE1_MAX_COST_SHARE = 0.60
@@ -444,6 +451,67 @@ def verdict(sel: str, arms: dict[str, dict], q: dict[str, list[float]]) -> dict[
             "rule4_oracle_minus_selector": r4, "works": r1["passed"] and r2["passed"]}
 
 
+CHECKED = [
+    "every row: run log columns present, success = 1, quality_source NULL or 'judge' (no user/verifier/pending score)",
+    f"every row: roster = '{DEFAULT_ROSTER}' (the default roster)",
+    "single:<model> rows: answered by that model, with the effort baselines.single_model_effort sends "
+    "(Haiku 5.5 and Sonnet 5.5 thinking off, the others none)",
+    f"frontier_only rows: model {OPUS}, no effort, and cost equal to the list price of the logged tokens "
+    "(a --retry-truncated run logs a discarded cut-off answer's cost on top)",
+    "router rows: strategy 'router', no Jev fields and no shadow field (so no Jev or shadow policy)",
+]
+NOT_CHECKABLE = [
+    "judge fallbacks: the run log does not record them; a --max-spend run (run_benchmark.py and run_baselines.py) "
+    "stops on one instead of logging it, as run_baselines.py --from-run-group also assumes",
+    "--haiku-classification and --hard-vote on the router run: no run log column records them (strategy stays "
+    "'router'); the router run group must be arm (a) of docs/HAIKU_DEFAULT_TEST.md, the default rule",
+]
+
+
+def check_rows(source: dict[str, dict[str, dict]]) -> None:
+    """Refuse rows that a strict, default-policy run would not have logged (see CHECKED). Raises ValueError."""
+    for c, rows in source.items():
+        for t, r in rows.items():
+            missing = [k for k in ROW_COLUMNS if k not in r]
+            if missing:
+                raise ValueError(f"the run log lacks columns {missing}")
+            where = f"{r['strategy']} row for task {t}"
+            if not r["success"]:
+                raise ValueError(f"{where} has success = 0")
+            if r["quality_source"] not in (None, "judge"):
+                raise ValueError(f"{where} was scored by '{r['quality_source']}', not the offline judge")
+            if r["roster"] != DEFAULT_ROSTER:
+                raise ValueError(f"{where} used roster '{r['roster']}', not '{DEFAULT_ROSTER}'")
+            if c in ROSTER:
+                if r["model"] != c:
+                    raise ValueError(f"{where} was answered by {r['model']}")
+                if r["effort"] != single_model_effort(c):
+                    raise ValueError(f"{where} has effort {r['effort']!r}; run_baselines sends "
+                                     f"{single_model_effort(c)!r}")
+            elif c == OPUS:
+                if r["model"] != OPUS:
+                    raise ValueError(f"{where} was answered by {r['model']}, not {OPUS}")
+                if r["effort"] is not None:
+                    raise ValueError(f"{where} has effort {r['effort']!r}; the Opus 4.8 baseline sends none")
+                price = get_model(OPUS).cost_for_tokens(r["input_tokens"], r["output_tokens"])
+                if abs(price - r["cost_usd"]) > 1e-9:
+                    raise ValueError(f"{where} costs {r['cost_usd']} but its tokens cost {price} "
+                                     "(a --retry-truncated run?)")
+            elif c == DEFAULT:
+                if r["shadow"] is not None or r["jev_confidence"] is not None or r["jev_escalated"] is not None:
+                    raise ValueError(f"{where} carries Jev or shadow fields, so it is not the default rule")
+
+
+def check_integrity(picks_doc: dict, tasks_path: Path, model_path: Path) -> tuple[str, str]:
+    """The picks file must come from this task file and this model file. Returns (tasks, model) SHA-256."""
+    tasks_sha, model_sha = sha256_file(tasks_path), sha256_file(model_path)
+    if picks_doc.get("tasks_sha256") != tasks_sha:
+        raise ValueError(f"the picks file was made from another task file ({picks_doc.get('tasks_sha256')} != {tasks_sha})")
+    if picks_doc.get("model_sha256") != model_sha:
+        raise ValueError(f"the picks file was made with another model file ({picks_doc.get('model_sha256')} != {model_sha})")
+    return tasks_sha, model_sha
+
+
 def build_score(tasks: list[dict], picks_doc: dict, router_rows: list[dict], singles_rows: list[dict],
                 allow_simulated: bool = False) -> dict[str, Any]:
     """Every number of the plan's report, from the run log rows. Raises ValueError on any mismatch."""
@@ -456,13 +524,6 @@ def build_score(tasks: list[dict], picks_doc: dict, router_rows: list[dict], sin
     router = index_rows(router_rows, "router", allow_simulated)
     opus = index_rows(router_rows, "frontier_only", allow_simulated)
     singles = {m: index_rows(singles_rows, f"single:{m}", allow_simulated) for m in ROSTER}
-    for m, rows in singles.items():
-        bad = [t for t, r in rows.items() if r["model"] != m]
-        if bad:
-            raise ValueError(f"single:{m} row for task {bad[0]} was answered by {rows[bad[0]]['model']}")
-    opus_models = {r["model"] for t, r in opus.items() if t in pk}
-    if len(opus_models) > 1:
-        raise ValueError(f"frontier_only rows come from {len(opus_models)} models, expected one")
     source = {DEFAULT: router, OPUS: opus, **singles}
     picked = {(p["id"], p[s]) for p in pk.values() for s in ("primary", "secondary")}
     for t in ids:
@@ -470,6 +531,7 @@ def build_score(tasks: list[dict], picks_doc: dict, router_rows: list[dict], sin
             if t not in rows:
                 why = " (a selector picked it)" if (t, c) in picked else ""
                 raise ValueError(f"task {t} has no row for {c}{why}")
+    check_rows({c: {t: rows[t] for t in ids} for c, rows in source.items()})
     per_task = []
     for t in ids:
         r = router[t]
@@ -479,16 +541,20 @@ def build_score(tasks: list[dict], picks_doc: dict, router_rows: list[dict], sin
         ora = oracle_choice(vals, o[1])
         per_task.append({"id": t, "task_type": next(x["task_type"] for x in tasks if x["id"] == t),
                          "primary": pk[t]["primary"], "secondary": pk[t]["secondary"], "oracle": ora,
-                         "values": {**{c: list(v) for c, v in vals.items()}, OPUS: list(o)}})
+                         "values": {**{c: list(v) for c, v in vals.items()}, OPUS: list(o)},
+                         "output_tokens": {c: rows[t]["output_tokens"] for c, rows in source.items()}})
     arm_names = ["primary", "secondary", DEFAULT, *ROSTER, OPUS, "oracle"]
     cost: dict[str, list[float]] = {a: [] for a in arm_names}
     q: dict[str, list[float]] = {a: [] for a in arm_names}
+    trunc: dict[str, int] = {a: 0 for a in arm_names}
     for x in per_task:
         for a in arm_names:
             c = x[a] if a in ("primary", "secondary", "oracle") else a
             cost[a].append(x["values"][c][0])
             q[a].append(x["values"][c][1])
-    arms = {a: {"cost": sum(cost[a]), "quality": _mean(q[a]), "n": len(q[a])} for a in arm_names}
+            trunc[a] += x["output_tokens"][c] >= OUTPUT_CAP
+    arms = {a: {"cost": sum(cost[a]), "quality": _mean(q[a]), "n": len(q[a]), "truncated": trunc[a]}
+            for a in arm_names}
     comparisons = {}
     for sel in ("primary", "secondary"):
         comparisons[sel] = {f"vs {c}": _diff(q[sel], q[c]) for c in [DEFAULT, *ROSTER]}
@@ -497,7 +563,7 @@ def build_score(tasks: list[dict], picks_doc: dict, router_rows: list[dict], sin
     used = [r for r in used if r["task_id"] in pk]
     return {
         "status": "SIMULATED" if any(r["simulated"] for r in used) else "LIVE",
-        "n": len(ids), "frontier_model": next(iter(opus_models)) if opus_models else None,
+        "n": len(ids), "frontier_model": OPUS, "checked": CHECKED, "not_checkable": NOT_CHECKABLE,
         "arms": arms, "comparisons": comparisons,
         "verdict_primary": verdict("primary", arms, q),
         "secondary_rules_for_reference": verdict("secondary", arms, q),
@@ -522,12 +588,15 @@ def format_markdown(res: dict[str, Any], meta: dict[str, str]) -> str:
               "Plan: `docs/LEARNED_ROUTER_TEST.md`  ", f"Tasks: `{meta['tasks']}` ({res['n']} tasks)  ",
               f"Default rule and Opus 4.8: run group `{meta['router_group']}`  ",
               f"Single models: run group `{meta['singles_group']}`  ",
-              f"Model file SHA-256: `{meta['model_sha256']}`", "",
+              f"Task file SHA-256: `{meta['tasks_sha256']}`  ",
+              f"Model file SHA-256: `{meta['model_sha256']}` (both equal the picks file's)", "",
               "Costs are totals at list prices; the default rule's include routing cost. Ranges are 99%, paired "
               "bootstrap over tasks (`router.benchmark.stats.bootstrap`, alpha 0.01, default seed).", "",
-              "## Every arm", "", "| Arm | Total cost | Mean quality | n |", "|---|---:|---:|---:|"]
+              "## Every arm", "", "| Arm | Total cost | Mean quality | n | truncated |", "|---|---:|---:|---:|---:|"]
     for k, x in a.items():
-        lines.append(f"| {nm[k]} | ${x['cost']:.4f} | {x['quality']:.3f} | {x['n']} |")
+        lines.append(f"| {nm[k]} | ${x['cost']:.4f} | {x['quality']:.3f} | {x['n']} | {x['truncated']} |")
+    lines += ["", f"Truncated = answers that used the whole {OUTPUT_CAP:,}-token output cap (as run_baselines.py "
+              "counts them), for each arm's own rows."]
     for sel in ("primary", "secondary"):
         lines += ["", f"## {nm[sel]}: difference in mean quality", "",
                   "| Comparison | Difference | 99% range |", "|---|---:|---|"]
@@ -557,6 +626,9 @@ def format_markdown(res: dict[str, Any], meta: dict[str, str]) -> str:
               "| Selector | " + " | ".join(NAMES[c] for c in CHOICES) + " |", "|---|" + "---:|" * len(CHOICES)]
     for sel, cnt in res["pick_counts"].items():
         lines.append(f"| {nm[sel]} | " + " | ".join(str(cnt[c]) for c in CHOICES) + " |")
+    lines += ["", "## Run log checks", "", "Checked on every row used (the score refuses otherwise):", ""]
+    lines += [f"- {c}" for c in res["checked"]]
+    lines += ["", "Not checkable from the run log:", ""] + [f"- {c}" for c in res["not_checkable"]]
     lines.append("")
     return "\n".join(lines)
 
@@ -652,13 +724,14 @@ def main(argv: Optional[list[str]] = None, data_dir: Optional[Path] = None) -> N
         return
     picks_doc = json.loads(ppath.read_text())
     try:
+        tasks_sha, model_sha = check_integrity(picks_doc, Path(args.tasks), model_path)
         res = build_score(tasks, picks_doc, _fetch(args.db, args.router_run_group),
                           _fetch(args.db, args.singles_run_group), args.allow_simulated)
     except ValueError as exc:
         raise SystemExit(f"STOPPED: {exc}") from None
     meta = {"tasks": Path(args.tasks).name, "router_group": args.router_run_group,
-            "singles_group": args.singles_run_group, "model_sha256": picks_doc.get("model_sha256", "?")}
-    res["meta"] = {**meta, "picks_file": ppath.name, "tasks_sha256": sha256_file(Path(args.tasks))}
+            "singles_group": args.singles_run_group, "model_sha256": model_sha, "tasks_sha256": tasks_sha}
+    res["meta"] = {**meta, "picks_file": ppath.name}
     text = format_markdown(res, meta)
     print(text)
     if not args.no_write:
